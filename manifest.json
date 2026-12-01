@@ -1,0 +1,1 @@
+{"name": "Calendrier de l'avent du QG", "short_name": "Calendrier QG", "start_url": "./", "display": "standalone", "background_color": "#FFED00", "theme_color": "#FFED00", "icons": [{"src": "img/icone-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "img/icone-512.png", "sizes": "512x512", "type": "image/png"}]}
