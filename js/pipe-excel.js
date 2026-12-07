@@ -66,11 +66,11 @@ async function construirePipeExcel(L, STATUTS){
   ws.dataValidations.add(`M${N1}:M${N2}`,{type:"date",operator:"greaterThan",allowBlank:true,formulae:[new Date(Date.UTC(2020,0,1))]});
   ws.dataValidations.add(`E${N1}:E${N2}`,{type:"decimal",operator:"greaterThanOrEqual",allowBlank:true,formulae:[0]});
   // couleurs automatiques
-  ws.addConditionalFormatting({ref:`F${N1}:F${N2}`,rules:STATUTS.map((s,i)=>({type:"expression",priority:i+1,formulae:[`$F${N1}="${s}"`],style:{fill:fond(ST[s][0]),font:{bold:true,color:{argb:ST[s][1]}}}}))});
-  ws.addConditionalFormatting({ref:`G${N1}:K${N2}`,rules:[
-    {type:"expression",priority:1,formulae:[`G${N1}="✓ Fait"`],style:{fill:fond(C.rose),font:{bold:true,color:{argb:C.creme}}}},
-    {type:"expression",priority:2,formulae:[`G${N1}="À faire"`],style:{fill:fond(C.jaune),font:{bold:true,color:{argb:C.bleu}}}}]});
-  ws.addConditionalFormatting({ref:`N${N1}:N${N2}`,rules:[{type:"expression",priority:1,formulae:[`N${N1}="À relancer"`],style:{fill:fond(C.orange),font:{bold:true,color:{argb:C.creme}}}}]});
+  /* règles « la cellule est égale à » : les plus compatibles (Excel, Google Sheets, Numbers) */
+  const egal = (v,i,bg,fg)=>({type:"cellIs",operator:"equal",priority:i,formulae:[`"${v}"`],style:{fill:fond(bg),font:{bold:true,color:{argb:fg}}}});
+  ws.addConditionalFormatting({ref:`F${N1}:F${N2}`,rules:STATUTS.map((s,i)=>egal(s,i+1,ST[s][0],ST[s][1]))});
+  ws.addConditionalFormatting({ref:`G${N1}:K${N2}`,rules:[egal("✓ Fait",1,C.rose,C.creme),egal("À faire",2,C.jaune,C.bleu)]});
+  ws.addConditionalFormatting({ref:`N${N1}:N${N2}`,rules:[egal("À relancer",1,C.orange,C.creme)]});
   ws.addConditionalFormatting({ref:`M${N1}:M${N2}`,rules:[{type:"expression",priority:1,formulae:[`$N${N1}="À relancer"`],style:{font:{bold:true,color:{argb:C.orange}}}}]});
   ws.addConditionalFormatting({ref:`A${N1}:A${N2}`,rules:[{type:"expression",priority:1,formulae:[`$F${N1}="Pas intéressé"`],style:{font:{strike:true,color:{argb:"FF888888"}}}}]});
 

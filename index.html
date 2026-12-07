@@ -1089,7 +1089,7 @@ function outilPipe(box){
     for(let k=0;k<30;k++) lignes.push(["","","","","","","","","",""]);
     return [tete,...lignes].map(l=>l.map(q).join(sep)).join("\r\n");
   };
-  const chargerExcel = ()=>window.ExcelJS ? Promise.resolve() : new Promise((ok,ko)=>{ const sc = document.createElement("script"); sc.src = "js/exceljs.min.js"; sc.onload = ()=>{ const s2 = document.createElement("script"); s2.src = "js/pipe-excel.js?v=2"; s2.onload = ok; s2.onerror = ko; document.head.appendChild(s2); }; sc.onerror = ko; document.head.appendChild(sc); });
+  const chargerExcel = ()=>window.ExcelJS ? Promise.resolve() : new Promise((ok,ko)=>{ const sc = document.createElement("script"); sc.src = "js/exceljs.min.js"; sc.onload = ()=>{ const s2 = document.createElement("script"); s2.src = "js/pipe-excel.js?v=3"; s2.onload = ok; s2.onerror = ko; document.head.appendChild(s2); }; sc.onerror = ko; document.head.appendChild(sc); });
   box.querySelector("#pDl").addEventListener("click",async e=>{
     const btn = e.target; btn.textContent = "Préparation du fichier..."; btn.disabled = true;
     let blob, nom = "mon-pipe-de-vente-2027.xlsx";
@@ -2475,7 +2475,7 @@ setInterval(tout, 60000);
 </script>
 <script>
 /* mise à jour automatique : si une nouvelle version est en ligne, on la charge (adresse différente = pas de vieux cache) */
-(function(){ const VERSION = "2026-12-07d";
+(function(){ const VERSION = "2026-12-07e";
   const verifier = ()=>fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(j=>{
     if(j && j.v && j.v!==VERSION && !location.search.includes("v="+j.v)) location.replace(location.pathname+"?v="+encodeURIComponent(j.v)+location.hash);
   }).catch(()=>{});
