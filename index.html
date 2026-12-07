@@ -1024,7 +1024,7 @@ function outilPipe(box){
     <div id="pBord" class="p-bord" aria-live="polite"></div>
     <div id="pKan"></div>
     <div class="q-btns p-cadeau"><button type="button" class="btn rose" id="pDl">Télécharger mon pipe</button><button type="button" class="btn fin" id="pCopie">Copier mon pipe</button></div>
-    <p class="aparte" id="pAide">(un tableau avec tes contacts et les colonnes utiles, à ouvrir dans Excel ou Google Sheets)</p>`;
+    <p class="aparte" id="pAide">(un vrai tableur en couleurs, avec menus déroulants et tableau de bord, à ouvrir dans Excel ou Google Sheets)</p>`;
   const depuis = d=>{ const j = Math.round((new Date(auj())-new Date(d))/864e5); return j<=0?"depuis aujourd'hui":j===1?"depuis hier":`depuis ${j} jours`; };
   const dateFr = r=>new Date(r+"T12:00").toLocaleDateString("fr-FR",{day:"numeric",month:"short"});
   const rendre = ()=>{
@@ -1089,9 +1089,14 @@ function outilPipe(box){
     for(let k=0;k<30;k++) lignes.push(["","","","","","","","","",""]);
     return [tete,...lignes].map(l=>l.map(q).join(sep)).join("\r\n");
   };
+  const chargerExcel = ()=>window.ExcelJS ? Promise.resolve() : new Promise((ok,ko)=>{ const sc = document.createElement("script"); sc.src = "js/exceljs.min.js"; sc.onload = ()=>{ const s2 = document.createElement("script"); s2.src = "js/pipe-excel.js?v=2"; s2.onload = ok; s2.onerror = ko; document.head.appendChild(s2); }; sc.onerror = ko; document.head.appendChild(sc); });
   box.querySelector("#pDl").addEventListener("click",async e=>{
-    const blob = new Blob(["﻿"+tableau(";")],{type:"text/csv;charset=utf-8"});
-    const ok = await enregistrerFichier("mon-pipe-de-vente-2027.csv", blob);
+    const btn = e.target; btn.textContent = "Préparation du fichier..."; btn.disabled = true;
+    let blob, nom = "mon-pipe-de-vente-2027.xlsx";
+    try{ await chargerExcel(); blob = await construirePipeExcel(L, STATUTS); }
+    catch(_){ blob = new Blob(["﻿"+tableau(";")],{type:"text/csv;charset=utf-8"}); nom = "mon-pipe-de-vente-2027.csv"; }
+    btn.disabled = false; btn.textContent = "Télécharger mon pipe";
+    const ok = await enregistrerFichier(nom, blob);
     if(ok){ e.target.textContent = "Téléchargé"; box.querySelector("#pAide").textContent = "(sur iPhone, choisis « Enregistrer dans Fichiers » ; tu peux aussi l'envoyer par mail ou WhatsApp)"; }
     else box.querySelector("#pAide").textContent = "(si rien ne s'est passé : utilise « Copier mon pipe », puis colle-le dans une feuille Google Sheets ou Excel)";
   });
@@ -2470,7 +2475,7 @@ setInterval(tout, 60000);
 </script>
 <script>
 /* mise à jour automatique : si une nouvelle version est en ligne, on la charge (adresse différente = pas de vieux cache) */
-(function(){ const VERSION = "2026-12-07c";
+(function(){ const VERSION = "2026-12-07d";
   const verifier = ()=>fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(j=>{
     if(j && j.v && j.v!==VERSION && !location.search.includes("v="+j.v)) location.replace(location.pathname+"?v="+encodeURIComponent(j.v)+location.hash);
   }).catch(()=>{});
