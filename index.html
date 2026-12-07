@@ -130,16 +130,46 @@ main{position:relative;z-index:1;max-width:620px;margin:0 auto;padding:28px 18px
 .a-tech h4{margin:0 0 4px;font:800 22px/1.2 Lexend,sans-serif;color:var(--bleu)}
 .a-tech .cite{font:800 18px/1.4 Lexend,sans-serif;color:var(--rose);margin:10px 0}
 .a-num{margin:0;font:800 44px/1 Lexend,sans-serif;color:var(--rose)}
-.p-form{display:flex;flex-direction:column;gap:10px}
-.p-form .btn{align-self:flex-start}
-.p-liste{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
-.p-liste li{display:grid;grid-template-columns:1fr auto auto;grid-template-areas:"nom mt sup" "st st st";gap:6px 10px;align-items:center;border:1.5px solid var(--bleu);border-radius:18px;padding:10px 12px}
-.p-nom{grid-area:nom;font:800 17px/1.2 Lexend,sans-serif;color:var(--bleu)}
-.p-mt{grid-area:mt;font:800 17px/1.2 Lexend,sans-serif;color:var(--rose);white-space:nowrap}
-.p-liste select{grid-area:st;min-height:40px;padding:6px 14px}
-.p-sup{grid-area:sup;width:36px;height:36px;border-radius:50%;border:1.5px solid var(--bleu);background:none;color:var(--bleu);font:700 18px/1 Lexend,sans-serif;cursor:pointer}
-.p-cadeau{margin-top:8px}
-.p-rel{display:block;font:italic 400 13px/1.2 Epilogue,sans-serif;color:var(--rose)}
+.p-form{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px;align-items:end}
+.p-form .full{grid-column:1/-1}
+.p-form label{display:flex;flex-direction:column;gap:4px;font:700 13px/1.2 Lexend,sans-serif;color:var(--bleu)}
+.p-form .btn{grid-column:1/-1;justify-self:start}
+.p-bord{margin:18px 0 6px}
+.p-chiffres{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline}
+.p-chiffres .gros{font:800 44px/1 Lexend,sans-serif;color:var(--rose)}
+.p-chiffres .lab{font:800 17px/1.2 Lexend,sans-serif;color:var(--bleu)}
+.p-chiffres .sig{font:700 15px/1.3 Epilogue,sans-serif;color:var(--bleu)}
+.p-barre{display:flex;height:16px;border-radius:999px;overflow:hidden;border:1.5px solid var(--bleu);margin:10px 0 6px;background:#fff}
+.p-barre span{display:block;height:100%;transition:width .5s ease}
+.p-leg{display:flex;flex-wrap:wrap;gap:4px 12px;font:600 12px/1.3 Epilogue,sans-serif;color:#222}
+.p-leg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:-1px;border:1px solid rgba(0,0,0,.15)}
+.p-alerte{margin:12px 0 0;padding:10px 14px;border:1.5px solid var(--orange);border-radius:16px;font:600 14px/1.4 Epilogue,sans-serif;color:#222}
+.p-alerte strong{font-family:Lexend,sans-serif;color:var(--orange)}
+.p-kanban{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 12px;margin:12px -4px 0;-webkit-overflow-scrolling:touch}
+.p-col{flex:0 0 78%;max-width:260px;scroll-snap-align:start;border:1.5px solid var(--bleu);border-radius:20px;padding:10px;display:flex;flex-direction:column;gap:8px;min-height:140px;background:rgba(255,255,255,.55)}
+.p-col h4{margin:0;display:flex;justify-content:space-between;align-items:center;gap:8px;font:800 15px/1.2 Lexend,sans-serif}
+.p-col h4 .pill{padding:5px 12px 6px;border-radius:999px;white-space:nowrap}
+.p-col h4 small{font:700 13px/1.2 Lexend,sans-serif;color:var(--bleu);white-space:nowrap}
+.p-vide{font:italic 400 13px/1.4 Epilogue,sans-serif;color:#666;margin:4px 2px}
+.p-carte{border-radius:14px;background:#fff;border:1.5px solid rgba(0,56,255,.25);border-left:7px solid var(--c);padding:8px 10px;display:flex;flex-direction:column;gap:6px;animation:pIn .35s ease}
+.p-carte.flash{animation:pFlash .8s ease}
+@keyframes pIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes pFlash{0%{transform:scale(.94)}40%{transform:scale(1.04)}100%{transform:scale(1)}}
+.p-haut{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.p-nom{font:800 16px/1.2 Lexend,sans-serif;color:var(--bleu);word-break:break-word}
+.p-mt{font:800 16px/1.2 Lexend,sans-serif;color:var(--rose);white-space:nowrap}
+.p-info{font:400 12px/1.3 Epilogue,sans-serif;color:#555}
+.p-info.tard{color:var(--orange);font-weight:700}
+.p-act{display:flex;gap:6px;align-items:center}
+.p-act button{min-width:36px;height:34px;border-radius:999px;border:1.5px solid var(--bleu);background:none;color:var(--bleu);font:800 14px/1 Lexend,sans-serif;cursor:pointer;padding:0 10px}
+.p-act button.go{flex:1;background:var(--bleu);color:var(--creme)}
+.p-act button.go.signe{background:var(--rose);border-color:var(--rose)}
+.p-act button:disabled{opacity:.3}
+.p-edit{display:grid;grid-template-columns:1fr 1fr;gap:6px;border-top:1px dashed rgba(0,56,255,.3);padding-top:8px}
+.p-edit label{display:flex;flex-direction:column;gap:3px;font:700 12px/1.2 Lexend,sans-serif;color:var(--bleu)}
+.p-edit input{min-height:36px;padding:4px 10px;font-size:15px}
+.p-edit .p-sup{grid-column:1/-1;justify-self:start;border:none;background:none;color:var(--orange);font:700 13px/1 Lexend,sans-serif;text-decoration:underline;cursor:pointer;padding:4px 0}
+.p-glisse{font:italic 400 12px/1.3 Epilogue,sans-serif;color:var(--bleu);margin:2px 0 0}
 .q-pos{margin:0;font:italic 14px/1.3 Epilogue,sans-serif;color:var(--bleu)}
 .q-q{margin:0;font:800 21px/1.3 Lexend,sans-serif;color:var(--bleu);text-wrap:balance}
 .q-choix{display:flex;flex-direction:column;gap:8px}
@@ -976,47 +1006,91 @@ function outilAnti(box){
   });
 }
 const STATUTS = ["À contacter","Contacté","En conversation","RDV planifié","Signé","Pas intéressé"];
+const ST_COUL = {"À contacter":["#E8D4FF","#0038FF"],"Contacté":["#FFED00","#0038FF"],"En conversation":["#F72900","#FFF5E3"],"RDV planifié":["#0038FF","#FFF5E3"],"Signé":["#FF008F","#FFF5E3"],"Pas intéressé":["#d9d6cf","#333"]};
+const ST_SUITE = {"À contacter":"Contacté","Contacté":"Conversation","En conversation":"RDV","RDV planifié":"Signé"};
 function outilPipe(box){
   let L = []; try{ L = JSON.parse(localStorage.getItem("qg-pipe")||"[]"); }catch(e){}
+  const auj = ()=>new Date().toISOString().slice(0,10);
+  L.forEach(p=>{ if(!p.d) p.d = auj(); });
   const save = ()=>{ try{ localStorage.setItem("qg-pipe",JSON.stringify(L)); }catch(e){} };
-  const f = n=>n.toLocaleString("fr-FR")+" €";
+  const f = n=>(n||0).toLocaleString("fr-FR")+" €";
+  let ouvert = -1, flash = -1;
   box.innerHTML = `<div class="p-form">
-      <label class="o-lab" for="pNom">Prénom</label><input id="pNom" type="text" placeholder="Ex. : Julie">
-      <label class="o-lab" for="pMt">Montant possible (€)</label><input id="pMt" type="number" inputmode="numeric" min="0" placeholder="Ex. : 900">
-      <label class="o-lab" for="pSt">Où vous en êtes</label><select id="pSt">${STATUTS.map(x=>`<option>${x}</option>`).join("")}</select>
-      <label class="o-lab" for="pRel">Prochaine relance (facultatif)</label><input id="pRel" type="date">
+      <label class="full">Prénom ou profil<input id="pNom" type="text" placeholder="Ex. : Julie, la fleuriste"></label>
+      <label>Montant possible (€)<input id="pMt" type="number" inputmode="numeric" min="0" placeholder="Ex. : 900"></label>
+      <label>Relance le<input id="pRel" type="date"></label>
+      <label class="full">Où vous en êtes<select id="pSt">${STATUTS.map(x=>`<option>${x}</option>`).join("")}</select></label>
       <button type="button" class="btn bleu" id="pAdd">Ajouter au pipe</button></div>
-    <div id="pListe"></div><div id="pTot" aria-live="polite"></div>
+    <div id="pBord" class="p-bord" aria-live="polite"></div>
+    <div id="pKan"></div>
     <div class="q-btns p-cadeau"><button type="button" class="btn rose" id="pDl">Télécharger mon pipe</button><button type="button" class="btn fin" id="pCopie">Copier mon pipe</button></div>
     <p class="aparte" id="pAide">(un tableau avec tes contacts et les colonnes utiles, à ouvrir dans Excel ou Google Sheets)</p>`;
+  const depuis = d=>{ const j = Math.round((new Date(auj())-new Date(d))/864e5); return j<=0?"depuis aujourd'hui":j===1?"depuis hier":`depuis ${j} jours`; };
+  const dateFr = r=>new Date(r+"T12:00").toLocaleDateString("fr-FR",{day:"numeric",month:"short"});
   const rendre = ()=>{
-    box.querySelector("#pListe").innerHTML = L.length ? `<ul class="p-liste">${L.map((p,i)=>`<li>
-      <span class="p-nom">${esc(p.n)}${p.r?`<small class="p-rel">relance le ${new Date(p.r+"T12:00").toLocaleDateString("fr-FR",{day:"numeric",month:"long"})}</small>`:""}</span><span class="p-mt">${f(p.m)}</span>
-      <select data-i="${i}" aria-label="Statut de ${esc(p.n)}">${STATUTS.map(x=>`<option${x===p.s?" selected":""}>${x}</option>`).join("")}</select>
-      <button type="button" class="p-sup" data-i="${i}" aria-label="Retirer ${esc(p.n)}">×</button></li>`).join("")}</ul>` : "";
-    const jeu = L.filter(p=>p.s!=="Signé"&&p.s!=="Pas intéressé").reduce((a,p)=>a+p.m,0);
-    const sig = L.filter(p=>p.s==="Signé").reduce((a,p)=>a+p.m,0);
-    const t = box.querySelector("#pTot");
-    t.innerHTML = L.length ? `<p class="o-grand"><span>${f(jeu)}</span> en jeu dans ton pipe</p>
-      ${sig?`<p class="o-detail">Déjà signé : ${f(sig)}</p>`:""}
+    const actifs = L.filter(p=>p.s!=="Signé"&&p.s!=="Pas intéressé");
+    const jeu = actifs.reduce((a,p)=>a+(p.m||0),0), sig = L.filter(p=>p.s==="Signé").reduce((a,p)=>a+(p.m||0),0);
+    const tot = STATUTS.filter(x=>x!=="Pas intéressé").map(x=>[x,L.filter(p=>p.s===x).reduce((a,p)=>a+(p.m||0),0)]);
+    const somme = tot.reduce((a,[,v])=>a+v,0);
+    const relances = actifs.filter(p=>p.r && p.r<=auj());
+    box.querySelector("#pBord").innerHTML = L.length ? `<div class="p-chiffres"><span class="gros">${f(jeu)}</span><span class="lab">en jeu</span></div>
+      <p class="p-chiffres"><span class="sig">Signé : <strong>${f(sig)}</strong></span><span class="sig">${L.length} contact${L.length>1?"s":""} · ${L.filter(p=>p.s==="Signé").length} signé${L.filter(p=>p.s==="Signé").length>1?"s":""}</span></p>
+      ${somme?`<div class="p-barre" role="img" aria-label="Répartition des montants par étape">${tot.filter(([,v])=>v).map(([x,v])=>`<span style="width:${v/somme*100}%;background:${ST_COUL[x][0]}"></span>`).join("")}</div>
+      <div class="p-leg">${tot.filter(([,v])=>v).map(([x,v])=>`<span><i style="background:${ST_COUL[x][0]}"></i>${x} ${f(v)}</span>`).join("")}</div>`:""}
+      ${relances.length?`<p class="p-alerte"><strong>À relancer aujourd'hui :</strong> ${relances.map(p=>esc(p.n)).join(", ")}</p>`:""}
       <p class="o-score">${L.length<3?`Encore ${3-L.length} personne${3-L.length>1?"s":""} pour finir l'exercice.`:"Imagine ce chiffre avec toutes les personnes que tu croises dans l'année. C'est ça, ton pipe 2027."}</p>` : "";
+    box.querySelector("#pKan").innerHTML = L.length ? `<p class="p-glisse">Fais glisser vers la droite pour voir toutes les étapes →</p><div class="p-kanban">${STATUTS.map(st=>{
+      const items = L.map((p,i)=>[p,i]).filter(([p])=>p.s===st), [bg,fg] = ST_COUL[st];
+      return `<section class="p-col" aria-label="${st}"><h4><span class="pill" style="background:${bg};color:${fg}">${st}</span><small>${items.length} · ${f(items.reduce((a,[p])=>a+(p.m||0),0))}</small></h4>
+        ${items.length?items.map(([p,i])=>{ const k = STATUTS.indexOf(p.s), tard = p.r && p.r<=auj() && k<4;
+          return `<article class="p-carte${i===flash?" flash":""}" style="--c:${bg}">
+            <div class="p-haut"><span class="p-nom">${esc(p.n)}</span><span class="p-mt">${f(p.m)}</span></div>
+            <span class="p-info${tard?" tard":""}">${p.r&&k<4?`relance le ${dateFr(p.r)}${tard?" (c'est le moment)":""} · `:""}${depuis(p.d)}</span>
+            <div class="p-act"><button type="button" data-a="prec" data-i="${i}" ${k===0||k===5?"disabled":""} aria-label="Étape précédente">‹</button>
+              ${ST_SUITE[p.s]?`<button type="button" class="go${p.s==="RDV planifié"?" signe":""}" data-a="suiv" data-i="${i}">${ST_SUITE[p.s]} ›</button>`:`<button type="button" data-a="react" data-i="${i}" style="flex:1">${p.s==="Pas intéressé"?"Remettre en contact":"Bravo !"}</button>`}
+              <button type="button" data-a="edit" data-i="${i}" aria-label="Modifier ${esc(p.n)}" aria-expanded="${ouvert===i}">✎</button></div>
+            ${ouvert===i?`<div class="p-edit">
+              <label>Montant (€)<input type="number" inputmode="numeric" min="0" data-e="m" data-i="${i}" value="${p.m||""}"></label>
+              <label>Relance le<input type="date" data-e="r" data-i="${i}" value="${p.r||""}"></label>
+              ${p.s!=="Pas intéressé"?`<button type="button" class="p-sup" data-a="perdu" data-i="${i}">Pas intéressé</button>`:""}
+              <button type="button" class="p-sup" data-a="sup" data-i="${i}">Retirer du pipe</button></div>`:""}
+          </article>`; }).join(""):`<p class="p-vide">Personne ici pour l'instant.</p>`}
+      </section>`; }).join("")}</div>` : "";
+    flash = -1;
   };
+  const allerA = st=>{ const k = box.querySelector(".p-kanban"), col = k && [...k.querySelectorAll(".p-col")][STATUTS.indexOf(st)];
+    if(col) k.scrollTo({left: col.offsetLeft - k.offsetLeft - 2, behavior:"smooth"}); };
+  const changer = (i,st)=>{ const avant = L[i].s; L[i].s = st; L[i].d = auj(); flash = i; save(); rendre();
+    if(st==="Signé" && avant!=="Signé") paillettes(50);
+    allerA(st); };
   box.querySelector("#pAdd").addEventListener("click",()=>{
     const n = box.querySelector("#pNom").value.trim(), m = +box.querySelector("#pMt").value || 0, st = box.querySelector("#pSt").value, r = box.querySelector("#pRel").value;
     if(!n){ box.querySelector("#pNom").focus(); return; }
-    L.push({n,m,s:st,r}); save(); box.querySelector("#pNom").value=""; box.querySelector("#pMt").value=""; box.querySelector("#pRel").value=""; rendre();
+    L.push({n,m,s:st,r,d:auj()}); flash = L.length-1; save(); box.querySelector("#pNom").value=""; box.querySelector("#pMt").value=""; box.querySelector("#pRel").value=""; rendre();
+    allerA(st);
   });
-  box.addEventListener("change",e=>{ if(e.target.matches(".p-liste select")){ L[+e.target.dataset.i].s = e.target.value; save(); rendre(); } });
-  box.addEventListener("click",e=>{ const b = e.target.closest(".p-sup"); if(b){ L.splice(+b.dataset.i,1); save(); rendre(); } });
+  box.querySelector("#pKan").addEventListener("click",e=>{
+    const b = e.target.closest("button[data-a]"); if(!b) return; const i = +b.dataset.i, k = STATUTS.indexOf(L[i].s);
+    if(b.dataset.a==="suiv") changer(i,STATUTS[k+1]);
+    else if(b.dataset.a==="prec") changer(i,STATUTS[Math.max(0,k-1)]);
+    else if(b.dataset.a==="react") { if(L[i].s==="Pas intéressé") changer(i,"À contacter"); else paillettes(30); }
+    else if(b.dataset.a==="perdu"){ ouvert = -1; changer(i,"Pas intéressé"); }
+    else if(b.dataset.a==="edit"){ ouvert = ouvert===i ? -1 : i; rendre(); }
+    else if(b.dataset.a==="sup"){ L.splice(i,1); ouvert = -1; save(); rendre(); }
+  });
+  box.querySelector("#pKan").addEventListener("change",e=>{
+    const el = e.target.closest("[data-e]"); if(!el) return; const i = +el.dataset.i;
+    if(el.dataset.e==="m") L[i].m = +el.value||0; else L[i].r = el.value; save(); rendre();
+  });
   const tableau = (sep)=>{
     const q = v=>{ v = String(v??""); return /[";\n,]/.test(v) ? `"${v.replace(/"/g,'""')}"` : v; };
     const tete = ["Prénom / profil","Contact","Source","Date 1er contact","Montant possible (€)","Statut","Prochaine étape","Date de relance","Résultat","Notes"];
-    const lignes = L.map(p=>[p.n,"","","",p.m||"",p.s,"",p.r?p.r.split("-").reverse().join("/"):"","",""]);
+    const lignes = L.map(p=>[p.n,"","","",p.m||"",p.s,ST_SUITE[p.s]||"",p.r?p.r.split("-").reverse().join("/"):"","",""]);
     for(let k=0;k<30;k++) lignes.push(["","","","","","","","","",""]);
     return [tete,...lignes].map(l=>l.map(q).join(sep)).join("\r\n");
   };
   box.querySelector("#pDl").addEventListener("click",async e=>{
-    const blob = new Blob(["\ufeff"+tableau(";")],{type:"text/csv;charset=utf-8"});
+    const blob = new Blob(["﻿"+tableau(";")],{type:"text/csv;charset=utf-8"});
     const ok = await enregistrerFichier("mon-pipe-de-vente-2027.csv", blob);
     if(ok){ e.target.textContent = "Téléchargé"; box.querySelector("#pAide").textContent = "(sur iPhone, choisis « Enregistrer dans Fichiers » ; tu peux aussi l'envoyer par mail ou WhatsApp)"; }
     else box.querySelector("#pAide").textContent = "(si rien ne s'est passé : utilise « Copier mon pipe », puis colle-le dans une feuille Google Sheets ou Excel)";
@@ -2396,7 +2470,7 @@ setInterval(tout, 60000);
 </script>
 <script>
 /* mise à jour automatique : si une nouvelle version est en ligne, on la charge (adresse différente = pas de vieux cache) */
-(function(){ const VERSION = "2026-12-07b";
+(function(){ const VERSION = "2026-12-07c";
   const verifier = ()=>fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(j=>{
     if(j && j.v && j.v!==VERSION && !location.search.includes("v="+j.v)) location.replace(location.pathname+"?v="+encodeURIComponent(j.v)+location.hash);
   }).catch(()=>{});
