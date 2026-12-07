@@ -2394,5 +2394,14 @@ tout();
 setInterval(tout, 60000);
 }
 </script>
+<script>
+/* mise à jour automatique : si une nouvelle version est en ligne, on la charge (adresse différente = pas de vieux cache) */
+(function(){ const VERSION = "2026-12-07b";
+  const verifier = ()=>fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(j=>{
+    if(j && j.v && j.v!==VERSION && !location.search.includes("v="+j.v)) location.replace(location.pathname+"?v="+encodeURIComponent(j.v)+location.hash);
+  }).catch(()=>{});
+  verifier(); document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible") verifier(); });
+})();
+</script>
 </body>
 </html>
