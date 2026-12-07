@@ -1017,8 +1017,9 @@ function outilPipe(box){
   };
   box.querySelector("#pDl").addEventListener("click",async e=>{
     const blob = new Blob(["\ufeff"+tableau(";")],{type:"text/csv;charset=utf-8"});
-    try{ const d = await claude.use("downloads"); if(!d) throw 0; await d.save({filename:"mon-pipe-de-vente-2027.csv",data:blob}); e.target.textContent = "Téléchargé"; }
-    catch(_){ box.querySelector("#pAide").textContent = "(le téléchargement ne marche pas ici : utilise « Copier mon pipe », puis colle-le dans une feuille Google Sheets ou Excel)"; }
+    const ok = await enregistrerFichier("mon-pipe-de-vente-2027.csv", blob);
+    if(ok){ e.target.textContent = "Téléchargé"; box.querySelector("#pAide").textContent = "(sur iPhone, choisis « Enregistrer dans Fichiers » ; tu peux aussi l'envoyer par mail ou WhatsApp)"; }
+    else box.querySelector("#pAide").textContent = "(si rien ne s'est passé : utilise « Copier mon pipe », puis colle-le dans une feuille Google Sheets ou Excel)";
   });
   box.querySelector("#pCopie").addEventListener("click",async e=>{ try{ await navigator.clipboard.writeText(tableau("\t")); e.target.textContent = "Copié : colle-le dans un tableur"; }catch(_){ e.target.textContent = "Copie impossible ici"; } });
   rendre();
@@ -1965,6 +1966,15 @@ function outilPlan(box){
     sel = sel.includes(i) ? sel.filter(x=>x!==i) : (sel.length<3 ? [...sel,i] : sel); rendre(); });
   rendre();
 }
+/* enregistre un fichier sur le téléphone : partage natif (iPhone, Android), sinon téléchargement classique */
+async function enregistrerFichier(nom, blob){
+  try{ const f = new File([blob], nom, {type: blob.type});
+    if(navigator.canShare && navigator.canShare({files:[f]})){ await navigator.share({files:[f], title:nom}); return true; } }
+  catch(e){ if(e && e.name==="AbortError") return false; }
+  try{ const u = URL.createObjectURL(blob), a = document.createElement("a");
+    a.href = u; a.download = nom; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(()=>URL.revokeObjectURL(u), 4000); return true; }catch(e){ return false; }
+}
 const lire = (k,d)=>{ try{ const v = localStorage.getItem("qg-m-"+k); return v===null ? d : JSON.parse(v); }catch(e){ return d; } };
 const ecrire = (k,v)=>{ try{ localStorage.setItem("qg-m-"+k, JSON.stringify(v)); }catch(e){} };
 /* garde les champs d'une case d'une visite à l'autre : restaure, puis réenregistre à chaque frappe */
@@ -2085,8 +2095,9 @@ function outilRecap(box){
         <p class="aparte" id="rcAide">(sur téléphone, tu peux aussi appuyer longuement sur l'image pour l'enregistrer. Publie-la en story et identifie-moi : je repartage toutes les stories)</p>`;
       const dl = o.querySelector("#rcDl");
       dl.addEventListener("click",async ()=>{
-        try{ const d = await claude.use("downloads"); if(!d) throw 0; await d.save({filename:"mon-decembre-au-QG.png",data:blob}); dl.textContent = "Enregistrée"; }
-        catch(_){ o.querySelector("#rcAide").textContent = "(l'enregistrement direct ne marche pas ici : appuie longuement sur l'image pour l'enregistrer)"; }
+        const ok = await enregistrerFichier("mon-decembre-au-QG.png", blob);
+        if(ok){ dl.textContent = "Enregistrée"; o.querySelector("#rcAide").textContent = "(sur iPhone, choisis « Enregistrer l'image » ; tu peux aussi la partager directement en story)"; }
+        else o.querySelector("#rcAide").textContent = "(si rien ne s'est passé : appuie longuement sur l'image pour l'enregistrer)";
       });
       o.querySelector("#rcRe").addEventListener("click",()=>{ const b = box.querySelector("#rcStory"); b.dataset.re = "1"; b.click(); delete b.dataset.re; });
       paillettes(50);
