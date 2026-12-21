@@ -63,7 +63,7 @@
 </section>
 <script>
 (function(){var data=window.QG_ANNUAIRE||[];var R=document.getElementById('q-results'),E=document.getElementById('q-empty'),qm=document.getElementById('q-metier'),qv=document.getElementById('q-ville');
-function norm(s){return (s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
+function norm(s){return (s||'').toLowerCase().normalize('NFD').replace(new RegExp('['+String.fromCharCode(768)+'-'+String.fromCharCode(879)+']','g'),'')}
 function esc(s){var d=document.createElement('div');d.textContent=s||'';return d.innerHTML}
 function render(){var m=norm(qm.value),v=norm(qv.value);var list=data.filter(function(f){return norm(f.metier).includes(m)&&norm(f.ville).includes(v)});
 R.innerHTML=list.map(function(f){return '<div class="fiche">'+(f.photo?'<img class="av" src="'+esc(f.photo)+'" alt="">':'')+'<h3>'+esc(f.nom)+'</h3><div class="meta">'+esc(f.metier)+' · '+esc(f.ville)+'</div><p>'+esc(f.texte)+'</p>'+(f.lien?'<a class="btn b-bleu" style="padding:12px 20px;font-size:15px" href="'+esc(f.lien)+'" target="_blank" rel="noopener">Voir son activité <span class="ar">↗</span></a>':'')+'</div>'}).join('');
