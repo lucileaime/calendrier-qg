@@ -45,6 +45,16 @@
 .qg .mempty{text-align:center;background:#fff;border-radius:40px;padding:70px 40px;margin-top:30px}
 .qg .mempty h3{color:var(--bleu);font-size:30px}
 @media(max-width:900px){.qg .mgrid,.qg .talent .wrap,.qg .prop .box2{grid-template-columns:1fr}.qg .slide .img{height:340px}.qg .slide .box{position:relative;right:auto;bottom:auto;width:100%;margin-top:-40px}.qg .une .arr{top:140px}.qg .une .arr.l{left:6px}.qg .une .arr.r{right:6px}.qg .prop .box2{padding:36px 26px}}
+.qg .exbox{background:var(--orange);color:var(--creme);border-radius:48px;padding:60px;display:grid;grid-template-columns:1.1fr 1fr;gap:50px;align-items:center}
+.qg .exbox h2{color:var(--creme)}
+.qg .b-ghost2{background:transparent;color:var(--creme)!important;box-shadow:inset 0 0 0 2px var(--creme)}.qg .b-ghost2:hover{background:var(--creme);color:var(--orange)!important}
+.qg .exsteps{display:flex;flex-direction:column;gap:14px}
+.qg .exs{display:flex;gap:16px;align-items:center;background:var(--creme);color:var(--bleu);border-radius:22px;padding:18px 20px;transition:transform .3s}
+.qg .exs:nth-child(2){transform:translateX(26px)}.qg .exs:hover{transform:translateX(10px) rotate(-1deg)}
+.qg .exs span{flex:none;width:44px;height:44px;border-radius:50%;background:var(--rose);color:var(--creme);font-family:'Lexend',sans-serif;font-weight:800;display:flex;align-items:center;justify-content:center}
+.qg .exs b{display:block;font-family:'Lexend',sans-serif;font-size:18px}
+.qg .exs small{color:var(--noir);font-size:14px}
+@media(max-width:900px){.qg .exbox{grid-template-columns:1fr;padding:36px 24px}.qg .exs:nth-child(2){transform:none}}
 </style>
 
 <section class="mhero">
@@ -79,6 +89,24 @@
       <h2 id="talent-title"></h2>
       <p id="talent-txt"></p>
       <a class="btn b-jaune" id="talent-link" href="#">Lire son portrait <span class="ar">↗</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="sec expx">
+  <div class="wrap">
+    <div class="exbox">
+      <div>
+        <div class="kick" style="color:var(--jaune)" data-r>Les experts du QG</div>
+        <h2 data-r="2">Des experts <span class="h j">dans leur domaine</span></h2>
+        <p data-r="3" style="font-size:19px">Dans le mag, des articles d'experts pour aller plus loin sur un sujet. Et pour les membres du QG, une masterclass par trimestre, au minimum, où un expert partage son savoir-faire en direct.</p>
+        <div data-r="4" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:24px"><a class="btn b-jaune" href="/le-qg/">Découvrir le QG <span class="ar">↗</span></a><a class="btn b-ghost2" href="mailto:lucileaime3.0@gmail.com?subject=Intervenir%20au%20QG%20des%20ind%C3%A9p">Tu es expert ? Écris-moi <span class="ar">↗</span></a></div>
+      </div>
+      <div class="exsteps" data-r="2">
+        <div class="exs"><span>1</span><div><b>Un article dans le mag</b><small>Ton expertise, expliquée simplement</small></div></div>
+        <div class="exs"><span>2</span><div><b>Une masterclass pour les membres</b><small>Une par trimestre, au minimum</small></div></div>
+        <div class="exs"><span>3</span><div><b>Les questions des indépendants</b><small>En direct, pendant la masterclass</small></div></div>
+      </div>
     </div>
   </div>
 </section>

@@ -20,6 +20,36 @@
 .qg .join .card{background:rgba(255,245,227,.14);color:var(--creme)}
 .qg .join .card h3{color:var(--jaune)}
 @media(max-width:900px){.qg .dgrid{grid-template-columns:1fr}.qg .dsearch{flex-direction:column;border-radius:28px}.qg .dsearch .sep{display:none}}
+.qg .fiche{position:relative}
+.qg .fiche .mb{position:absolute;top:18px;right:18px;background:var(--jaune);color:var(--bleu);font-family:'Lexend',sans-serif;font-weight:800;font-size:11px;padding:5px 10px;border-radius:999px}
+.qg .av2{display:flex;align-items:center;justify-content:center;background:var(--parme);color:var(--bleu);font-family:'Hemis','Lexend',sans-serif;font-size:30px}
+.qg .dlist{max-width:900px;margin:40px auto 0}
+.qg .dlist .lt{color:var(--bleu);font-size:20px}
+.qg .dlist .row{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:12px;background:#fff;border-radius:16px;padding:14px 20px;margin-bottom:8px;font-size:16px;transition:transform .2s}
+.qg .dlist .row:hover{transform:translateX(6px)}
+.qg .dlist .row b{font-family:'Lexend',sans-serif;color:var(--bleu)}
+.qg .dlist .row .v{color:var(--rose);font-weight:600;text-align:right}
+.qg .tgrid{display:grid;grid-template-columns:1fr 1.1fr;gap:26px;margin-top:50px;max-width:1000px;margin-left:auto;margin-right:auto;align-items:start}
+.qg .tier{border-radius:34px;padding:36px 32px;position:relative}
+.qg .t-free{background:#fff}
+.qg .t-mem{background:var(--bleu);color:var(--creme);transform:rotate(1deg)}
+.qg .tname{font-family:'Hemis','Lexend',sans-serif;font-size:40px;line-height:1;color:var(--rose)}
+.qg .t-mem .tname{color:var(--jaune)}
+.qg .tprice{font-family:'Lexend',sans-serif;font-weight:800;font-size:20px;margin:8px 0 16px;color:var(--bleu)}
+.qg .t-mem .tprice{color:var(--creme)}
+.qg .tier ul{padding-left:20px;margin:0 0 20px}
+.qg .tier li{margin-bottom:8px}
+.qg .trib{position:absolute;top:-14px;right:26px;background:var(--rose);color:var(--creme);font-family:'Lexend',sans-serif;font-weight:800;font-size:12px;letter-spacing:.08em;padding:7px 14px;border-radius:999px;transform:rotate(4deg)}
+.qg .fform{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.qg .fform input{font-family:'Lexend',sans-serif;font-size:15px;border:2px solid var(--parme);border-radius:14px;padding:11px 14px;outline:none;color:var(--bleu);background:var(--creme);min-width:0}
+.qg .fform input:focus{border-color:var(--rose)}
+.qg .fform input[name=email]{grid-column:1/-1}
+.qg .fform .hp{position:absolute;left:-9999px;opacity:0;height:0;width:0}
+.qg .fform .cons{grid-column:1/-1;font-size:13px;display:flex;gap:8px;align-items:flex-start;margin:4px 0}
+.qg .fform .btn{grid-column:1/-1;justify-content:center}
+.qg .fmsg{grid-column:1/-1;font-weight:600;color:var(--rose);margin:4px 0 0;font-size:15px}
+.qg .fform.sent input,.qg .fform.sent .cons{opacity:.5}
+@media(max-width:900px){.qg .tgrid{grid-template-columns:1fr}.qg .dlist .row{grid-template-columns:1fr}.qg .dlist .row .v{text-align:left}}
 </style>
 
 <section class="dhero">
@@ -41,32 +71,60 @@
 <section class="sec" style="padding-top:0">
   <div class="wrap">
     <div class="dgrid" id="q-results"></div>
+    <div class="dlist" id="q-list"></div>
     <div class="empty" id="q-empty" data-r>
-      <h3>Les premières fiches arrivent le 4 janvier</h3>
-      <p>L'annuaire se remplit à l'ouverture du QG. Chaque membre qui le souhaite y aura sa fiche : son métier, sa ville et un lien vers son activité.</p>
-      <a class="btn b-bleu" href="/le-qg/">Avoir ma fiche dans l'annuaire <span class="ar">↗</span></a>
+      <h3>L'annuaire se remplit en ce moment</h3>
+      <p>Sois parmi les premiers indépendants à y apparaître : ta fiche simple est gratuite.</p>
+      <a class="btn b-rose" href="#ajouter">Ajouter ma fiche gratuite <span class="ar">↗</span></a>
     </div>
   </div>
 </section>
 
-<section class="sec join">
-  <div class="wrap center">
-    <div class="kick" style="color:var(--jaune)" data-r>Tu es indépendant ?</div>
-    <h2 data-r="2">Mets ton activité <span class="h j">en vitrine</span></h2>
-    <div class="grid3">
-      <div class="card" data-r><h3>Ta fiche visible</h3><p style="margin:0">Ton métier, ta ville et ton lien, visibles par tous les visiteurs du site.</p></div>
-      <div class="card" data-r="2"><h3>Trouvé par métier et ville</h3><p style="margin:0">Les visiteurs te trouvent quand ils cherchent ton métier près de chez eux.</p></div>
-      <div class="card" data-r="3"><h3>Recommandé par les membres</h3><p style="margin:0">Les autres membres pensent à toi quand un client cherche ton métier.</p></div>
+<section class="sec tiers" id="ajouter">
+  <div class="wrap">
+    <div class="center narrow">
+      <div class="kick" data-r>Tu es indépendant ?</div>
+      <h2 data-r="2">Mets ton activité <span class="h">en vitrine</span></h2>
     </div>
-    <a class="btn b-jaune" href="/le-qg/" style="margin-top:40px" data-r="4">Rejoindre le QG <span class="ar">↗</span></a>
+    <div class="tgrid">
+      <div class="tier t-free" data-r>
+        <div class="tname">Fiche simple</div>
+        <div class="tprice">Gratuite</div>
+        <ul><li>Ton prénom, ton métier, ta ville</li><li>Visible dans l'annuaire, partout en France</li><li>En échange de ton e-mail</li></ul>
+        <form id="fiche-form" class="fform">
+          <input name="prenom" placeholder="Ton prénom" required maxlength="40">
+          <input name="metier" placeholder="Ton métier" required maxlength="60">
+          <input name="ville" placeholder="Ta ville" required maxlength="60">
+          <input name="email" type="email" placeholder="Ton e-mail" required maxlength="120">
+          <input name="site_web_hp" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <label class="cons"><input type="checkbox" name="consent" value="1" required> J'accepte que mon prénom, mon métier et ma ville apparaissent dans l'annuaire, et de recevoir les e-mails du QG des indép'. Je peux me désinscrire à tout moment.</label>
+          <button class="btn b-rose" type="submit">Ajouter ma fiche <span class="ar">↗</span></button>
+          <p id="fiche-msg" class="fmsg"></p>
+        </form>
+      </div>
+      <div class="tier t-mem" data-r="2">
+        <span class="trib">Membres du QG</span>
+        <div class="tname">Fiche membre</div>
+        <div class="tprice">Incluse dans le QG</div>
+        <ul><li>Une grande fiche, en tête des résultats</li><li>Ta photo et ta présentation</li><li>Un lien direct vers ton activité</li><li>Recommandé par les autres membres</li><li><b>À l'année : 2 mises en avant par an sur le site et sur l'Instagram du QG des indép'</b></li></ul>
+        <a class="btn b-jaune" href="/le-qg/#tarifs">Rejoindre le QG <span class="ar">↗</span></a>
+      </div>
+    </div>
   </div>
 </section>
 <script>
-(function(){var data=window.QG_ANNUAIRE||[];var R=document.getElementById('q-results'),E=document.getElementById('q-empty'),qm=document.getElementById('q-metier'),qv=document.getElementById('q-ville');
+(function(){var data=[];var R=document.getElementById('q-results'),L=document.getElementById('q-list'),E=document.getElementById('q-empty'),qm=document.getElementById('q-metier'),qv=document.getElementById('q-ville');
 function norm(s){return (s||'').toLowerCase().normalize('NFD').replace(new RegExp('['+String.fromCharCode(768)+'-'+String.fromCharCode(879)+']','g'),'')}
 function esc(s){var d=document.createElement('div');d.textContent=s||'';return d.innerHTML}
 function render(){var m=norm(qm.value),v=norm(qv.value);var list=data.filter(function(f){return [norm(f.metier).includes(m),norm(f.ville).includes(v)].every(Boolean)});
-R.innerHTML=list.map(function(f){return '<div class="fiche">'+(f.photo?'<img class="av" src="'+esc(f.photo)+'" alt="">':'')+'<h3>'+esc(f.nom)+'</h3><div class="meta">'+esc(f.metier)+' · '+esc(f.ville)+'</div><p>'+esc(f.texte)+'</p>'+(f.lien?'<a class="btn b-bleu" style="padding:12px 20px;font-size:15px" href="'+esc(f.lien)+'" target="_blank" rel="noopener">Voir son activité <span class="ar">↗</span></a>':'')+'</div>'}).join('');
+var mem=list.filter(function(f){return f.type==='membre'}),sim=list.filter(function(f){return f.type!=='membre'});
+R.innerHTML=mem.map(function(f){return '<div class="fiche"><span class="mb">Membre du QG</span>'+(f.photo?'<img class="av" src="'+esc(f.photo)+'" alt="">':'<div class="av av2">'+esc((f.nom||'?').charAt(0))+'</div>')+'<h3>'+esc(f.nom)+'</h3><div class="meta">'+esc(f.metier)+' · '+esc(f.ville)+'</div><p>'+esc(f.texte)+'</p>'+(f.lien?'<a class="btn b-bleu" style="padding:12px 20px;font-size:15px" href="'+esc(f.lien)+'" target="_blank" rel="noopener">Voir son activité <span class="ar">↗</span></a>':'')+'</div>'}).join('');
+L.innerHTML=sim.length?'<h3 class="lt">Les autres indépendants</h3>'+sim.map(function(f){return '<div class="row"><b>'+esc(f.nom)+'</b><span>'+esc(f.metier)+'</span><span class="v">'+esc(f.ville)+'</span></div>'}).join(''):'';
 E.style.display=list.length?'none':'block'}
-qm.addEventListener('input',render);qv.addEventListener('input',render);render()})();
+qm.addEventListener('input',render);qv.addEventListener('input',render);
+fetch('/wp-json/qg/v1/fiches').then(function(r){return r.json()}).then(function(d){data=Array.isArray(d)?d:[];render()}).catch(render);
+var F=document.getElementById('fiche-form'),M=document.getElementById('fiche-msg');
+if(F){F.addEventListener('submit',function(e){e.preventDefault();var fd=new FormData(F);var o={};fd.forEach(function(v,k){o[k]=v});M.textContent='Envoi en cours...';
+fetch('/wp-json/qg/v1/fiche',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(o)}).then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j}})}).then(function(x){if(x.ok){F.reset();F.classList.add('sent');M.textContent='Merci ! Ta fiche est enregistrée. Elle apparaîtra dans l’annuaire après validation.'}else{M.textContent=(x.j?x.j.message:'')||'Une erreur est survenue, réessaie.'}}).catch(function(){M.textContent='Une erreur est survenue, réessaie.'})})}
+})();
 </script>
