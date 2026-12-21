@@ -343,7 +343,7 @@ body .wp-site-blocks,body .is-layout-constrained,body main{padding:0!important;m
 (function(){var data=window.QG_ANNUAIRE||[];var R=document.getElementById('q-results'),E=document.getElementById('q-empty'),qm=document.getElementById('q-metier'),qv=document.getElementById('q-ville');
 function norm(s){return (s||'').toLowerCase().normalize('NFD').replace(new RegExp('['+String.fromCharCode(768)+'-'+String.fromCharCode(879)+']','g'),'')}
 function esc(s){var d=document.createElement('div');d.textContent=s||'';return d.innerHTML}
-function render(){var m=norm(qm.value),v=norm(qv.value);var list=data.filter(function(f){return norm(f.metier).includes(m)&&norm(f.ville).includes(v)});
+function render(){var m=norm(qm.value),v=norm(qv.value);var list=data.filter(function(f){return [norm(f.metier).includes(m),norm(f.ville).includes(v)].every(Boolean)});
 R.innerHTML=list.map(function(f){return '<div class="fiche">'+(f.photo?'<img class="av" src="'+esc(f.photo)+'" alt="">':'')+'<h3>'+esc(f.nom)+'</h3><div class="meta">'+esc(f.metier)+' · '+esc(f.ville)+'</div><p>'+esc(f.texte)+'</p>'+(f.lien?'<a class="btn b-bleu" style="padding:12px 20px;font-size:15px" href="'+esc(f.lien)+'" target="_blank" rel="noopener">Voir son activité <span class="ar">↗</span></a>':'')+'</div>'}).join('');
 E.style.display=list.length?'none':'block'}
 qm.addEventListener('input',render);qv.addEventListener('input',render);render()})();
@@ -362,7 +362,7 @@ qm.addEventListener('input',render);qv.addEventListener('input',render);render()
 <script>
 (function(){
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);
-    e.target.querySelectorAll&&e.target.querySelectorAll('[data-count]').forEach(count);
+    if(e.target.querySelectorAll){e.target.querySelectorAll('[data-count]').forEach(count)}
     if(e.target.hasAttribute('data-count'))count(e.target);}})},{threshold:.15});
   document.querySelectorAll('.qg [data-r], .qg [data-steps], .qg .stat').forEach(function(el){io.observe(el)});
   function count(el){if(el.dataset.done)return;el.dataset.done=1;var to=+el.dataset.count,t0=null;function st(t){if(!t0)t0=t;var p=Math.min((t-t0)/1600,1);el.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(st)}requestAnimationFrame(st)}

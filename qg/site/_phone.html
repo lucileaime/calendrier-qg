@@ -114,6 +114,6 @@ ph.querySelectorAll('.tabbar button').forEach(function(b){b.addEventListener('cl
 var cols=ph.querySelectorAll('.col');ph.querySelectorAll('.pc').forEach(function(c){c.addEventListener('click',function(){var i=+c.parentNode.dataset.c;if(i<2){cols[i+1].appendChild(c);c.classList.remove('move');void c.offsetWidth;c.classList.add('move');if(i+1===2)burst(c)}})});
 // démo auto si personne ne touche
 var touched=false;ph.addEventListener('click',function(){touched=true},{capture:true});
-setTimeout(function(){if(!touched&&acts[0]&&!acts[0].classList.contains('done')){acts[0].classList.add('done');burst(acts[0]);upd()}},3500);
+setTimeout(function(){if(!touched){if(!acts[0].classList.contains('done')){acts[0].classList.add('done');burst(acts[0]);upd()}}},3500);
 })();
 </script>

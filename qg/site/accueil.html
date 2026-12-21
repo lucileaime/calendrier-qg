@@ -470,7 +470,7 @@ ph.querySelectorAll('.tabbar button').forEach(function(b){b.addEventListener('cl
 var cols=ph.querySelectorAll('.col');ph.querySelectorAll('.pc').forEach(function(c){c.addEventListener('click',function(){var i=+c.parentNode.dataset.c;if(i<2){cols[i+1].appendChild(c);c.classList.remove('move');void c.offsetWidth;c.classList.add('move');if(i+1===2)burst(c)}})});
 // démo auto si personne ne touche
 var touched=false;ph.addEventListener('click',function(){touched=true},{capture:true});
-setTimeout(function(){if(!touched&&acts[0]&&!acts[0].classList.contains('done')){acts[0].classList.add('done');burst(acts[0]);upd()}},3500);
+setTimeout(function(){if(!touched){if(!acts[0].classList.contains('done')){acts[0].classList.add('done');burst(acts[0]);upd()}}},3500);
 })();
 </script>
 
@@ -588,7 +588,7 @@ setTimeout(function(){if(!touched&&acts[0]&&!acts[0].classList.contains('done'))
 <script>
 (function(){
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);
-    e.target.querySelectorAll&&e.target.querySelectorAll('[data-count]').forEach(count);
+    if(e.target.querySelectorAll){e.target.querySelectorAll('[data-count]').forEach(count)}
     if(e.target.hasAttribute('data-count'))count(e.target);}})},{threshold:.15});
   document.querySelectorAll('.qg [data-r], .qg [data-steps], .qg .stat').forEach(function(el){io.observe(el)});
   function count(el){if(el.dataset.done)return;el.dataset.done=1;var to=+el.dataset.count,t0=null;function st(t){if(!t0)t0=t;var p=Math.min((t-t0)/1600,1);el.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(st)}requestAnimationFrame(st)}
