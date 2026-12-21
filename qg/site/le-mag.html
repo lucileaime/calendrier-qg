@@ -241,6 +241,31 @@ body .wp-site-blocks,body .is-layout-constrained,body main{padding:0!important;m
 .qg .mtrack b:hover{color:var(--jaune)}
 .qg .mtrack i{font-style:normal;color:var(--orange);font-size:30px}
 @media(max-width:900px){.qg .coaster,.qg .pil{grid-template-columns:1fr;gap:28px}.qg .m2{margin-top:0}.qg .coaster .wave{display:none}}
+.qg .endgame{background:var(--bleu);color:var(--creme);padding:110px 0 0;overflow:hidden;border-radius:56px 56px 0 0;margin-top:60px}
+.qg .endgame h2{color:var(--creme)}
+.qg .steps3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin:50px auto 0;max-width:1060px;text-align:left}
+.qg .st{position:relative;display:block;text-decoration:none;background:rgba(255,245,227,.1);border:2px solid rgba(255,245,227,.25);border-radius:30px;padding:30px 28px 34px;color:var(--creme)!important;transition:transform .25s ease-out,background .3s,border-color .3s}
+.qg .st:hover{background:var(--creme);color:var(--bleu)!important;border-color:var(--creme)}
+.qg .st .n{display:inline-flex;width:44px;height:44px;border-radius:50%;background:var(--jaune);color:var(--bleu);font-family:'Lexend',sans-serif;font-weight:800;align-items:center;justify-content:center;margin-bottom:18px}
+.qg .st b{display:block;font-family:'Lexend',sans-serif;font-size:22px;line-height:1.2;margin-bottom:8px}
+.qg .st small{font-size:15px;opacity:.85}
+.qg .st i{position:absolute;right:24px;top:26px;font-style:normal;font-size:24px;transition:transform .25s}
+.qg .st:hover i{transform:translate(4px,-4px) rotate(10deg)}
+.qg .st.hot{background:var(--rose);border-color:var(--rose)}
+.qg .st.hot:hover{background:var(--jaune);border-color:var(--jaune)}
+.qg .bigword{margin-top:90px;overflow:hidden;white-space:nowrap;padding-bottom:20px}
+.qg .bwt{display:inline-flex;align-items:center;gap:40px;animation:qg-ticker 30s linear infinite}
+.qg .bwt span{font-family:'Hemis','Lexend',sans-serif;font-size:clamp(80px,13vw,190px);line-height:1;color:var(--creme)}
+.qg .bwt span:nth-of-type(3n+2){color:var(--jaune)}.qg .bwt span:nth-of-type(3n){color:var(--rose)}
+.qg .bwt em{font-style:normal;color:var(--jaune);font-size:60px}
+.qg .foot2{background:var(--noir);color:var(--creme);padding:70px 0 30px;font-size:15px}
+.qg .foot2 .wrap{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:40px}
+.qg .foot2 img{width:120px;margin-bottom:16px}
+.qg .foot2 h4{font-family:'Lexend',sans-serif;font-weight:700;color:var(--jaune);font-size:14px;letter-spacing:.12em;text-transform:uppercase;margin:0 0 14px}
+.qg .foot2 .fcol a{display:block;color:var(--creme);text-decoration:none;margin-bottom:10px;transition:color .2s,transform .2s}
+.qg .foot2 .fcol a:hover{color:var(--rose);transform:translateX(4px)}
+.qg .foot2 .fbot{display:block;margin-top:50px;padding-top:20px;border-top:1px solid rgba(255,245,227,.15);opacity:.7}
+@media(max-width:900px){.qg .steps3,.qg .foot2 .wrap{grid-template-columns:1fr}.qg .endgame{border-radius:36px 36px 0 0}}
 /* sticky mobile */
 .qg .stick{display:none}
 @media(max-width:900px){
@@ -404,14 +429,29 @@ function renderGrid(c){var list=all.filter(function(p){return c?terms(p).some(fu
 })();
 </script>
 
-<footer class="foot">
-  <div class="wrap">
-    <img src="https://qgdesindep.fr/wp-content/uploads/2026/12/logo-QG-des-indep-creme.png" alt="Le QG des indép'">
-    <div>
-      <a href="/membres/">Espace membres</a><a href="/atelier/">L'atelier</a><a href="/annuaire/">L'annuaire</a><a href="/le-mag/">Le mag</a><a href="/conditions-generales-de-vente/">Conditions de vente</a><a href="https://lucileaime.fr/mentions-legales">Mentions légales</a>
-      <p style="margin:14px 0 0">Une question ? <a href="mailto:lucileaime3.0@gmail.com">lucileaime3.0@gmail.com</a> · © 2026 Lucile Aime</p>
+<section class="endgame">
+  <div class="wrap center">
+    <div class="kick" style="color:var(--jaune)" data-r>Ton premier pas</div>
+    <h2 data-r="2">Par quoi tu <span class="h j">commences</span> aujourd'hui ?</h2>
+    <div class="steps3">
+      <a class="st" href="/atelier/" data-r data-tilt><span class="n">1</span><b>Je télécharge un guide gratuit</b><small>5 guides pour trouver des clients</small><i>↗</i></a>
+      <a class="st" href="/annuaire/" data-r="2" data-tilt><span class="n">2</span><b>Je trouve un indépendant</b><small>Par métier et par ville</small><i>↗</i></a>
+      <a class="st hot" href="/le-qg/#tarifs" data-r="3" data-tilt><span class="n">3</span><b>Je rejoins le QG</b><small>Tarif fondateur jusqu'au 17 janvier</small><i>↗</i></a>
     </div>
   </div>
+  <div class="bigword" aria-hidden="true"><div class="bwt"><span>vendre</span><em>✦</em><span>briller</span><em>✦</em><span>avancer</span><em>✦</em><span>vendre</span><em>✦</em><span>briller</span><em>✦</em><span>avancer</span><em>✦</em></div></div>
+</section>
+<footer class="foot2">
+  <div class="wrap">
+    <div class="fcol brand">
+      <img src="https://qgdesindep.fr/wp-content/uploads/2026/12/logo-QG-des-indep-creme.png" alt="Le QG des indép'">
+      <p>Le site des indépendants qui veulent trouver des clients. Par Lucile Aime, consultante en communication à Lyon.</p>
+    </div>
+    <div class="fcol"><h4>Le site</h4><a href="/le-qg/">Le QG</a><a href="/atelier/">L'atelier</a><a href="/annuaire/">L'annuaire</a><a href="/le-mag/">Le mag</a><a href="/membres/">Espace membres</a></div>
+    <div class="fcol"><h4>Contact</h4><a href="mailto:lucileaime3.0@gmail.com">lucileaime3.0@gmail.com</a><a href="https://lucileaime.fr" target="_blank" rel="noopener">lucileaime.fr</a></div>
+    <div class="fcol"><h4>Infos</h4><a href="/conditions-generales-de-vente/">Conditions de vente</a><a href="https://lucileaime.fr/mentions-legales">Mentions légales</a></div>
+  </div>
+  <div class="wrap fbot">© 2026 Lucile Aime</div>
 </footer>
 </div>
 <script>
