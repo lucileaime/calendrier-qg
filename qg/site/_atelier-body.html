@@ -59,6 +59,13 @@
 .qg .tickets:hover .t3{transform:rotate(-4deg) translate(-24px,10px)}
 .qg .stamp2{position:absolute;right:-14px;top:-18px;background:var(--rose);color:var(--creme);font-family:'Lexend',sans-serif;font-weight:800;font-size:13px;letter-spacing:.1em;padding:10px 14px;border-radius:14px;transform:rotate(12deg);animation:qg-pulse 3.5s ease-in-out infinite}
 @media(max-width:900px){.qg .shop2 .fbox{grid-template-columns:1fr;padding:36px 24px}.qg .tickets{height:340px}.qg .tk-l b{font-size:26px}}
+.qg #qg-ml-form{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.qg #qg-ml-form input[type=email]{font-family:'Lexend',sans-serif;font-size:16px;border:2px solid var(--parme);border-radius:14px;padding:13px 16px;outline:none;color:var(--bleu);background:#fff}
+.qg #qg-ml-form input[type=email]:focus{border-color:var(--rose)}
+.qg #qg-ml-form .hp{position:absolute;left:-9999px;opacity:0;height:0;width:0}
+.qg #qg-ml-form .cons{font-size:12.5px;display:flex;gap:8px;align-items:flex-start;text-align:left}
+.qg #qg-ml-form .btn{justify-content:center}
+.qg .mlmsg{margin:0;font-weight:700;color:var(--rose);font-size:15px}
 /* --- atelier dynamique --- */
 .qg .ahero{padding:40px 0 40px}
 .qg .ahero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:30px;align-items:center;text-align:left}
@@ -211,7 +218,13 @@
     <div class="kick">Ton e-mail</div>
     <h3 id="qg-modal-title">Reçois ton guide</h3>
     <p>Indique ton e-mail : tu le reçois directement dans ta boîte.</p>
-    <div class="ml-slot"><!-- MAILERLITE_FORM --><p style="font-size:14px;opacity:.7">Formulaire en cours de branchement.</p></div>
+    <form class="ml-slot" id="qg-ml-form">
+      <input type="email" name="email" placeholder="Ton e-mail" required maxlength="120">
+      <input name="site_web_hp" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <label class="cons"><input type="checkbox" name="consent" value="1" required> J'accepte de recevoir les guides et les e-mails du QG des indép'. Je peux me désinscrire à tout moment.</label>
+      <button class="btn b-rose" type="submit">Je le reçois <span class="ar">↗</span></button>
+      <p class="mlmsg" id="qg-ml-msg"></p>
+    </form>
   </div>
 </div>
 <script>
@@ -223,6 +236,14 @@ m.querySelector('.x').addEventListener('click',function(){m.classList.remove('on
 <script>
 (function(){var F=document.getElementById('idee-form'),M=document.getElementById('idee-msg');if(!F)return;F.addEventListener('submit',function(e){e.preventDefault();var o={};new FormData(F).forEach(function(v,k){o[k]=v});M.textContent='Envoi en cours...';
 fetch('/wp-json/qg/v1/idee',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(o)}).then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j}})}).then(function(x){if(x.ok){F.reset();M.textContent='Merci ! Ton idée est bien arrivée.'}else{M.textContent=(x.j?x.j.message:'')||'Une erreur est survenue, réessaie.'}}).catch(function(){M.textContent='Une erreur est survenue, réessaie.'})})})();
+</script>
+<script>
+(function(){var F=document.getElementById('qg-ml-form'),M=document.getElementById('qg-ml-msg'),T=document.getElementById('qg-modal-title');if(!F)return;
+F.addEventListener('submit',function(e){e.preventDefault();if(F.site_web_hp.value){return}var mail=F.email.value.trim();M.textContent='Envoi en cours...';
+var formations=T.textContent.indexOf('formations')>-1;
+var p;if(formations){p=fetch('/wp-json/qg/v1/idee',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:mail,idee:'Être prévenu de l’ouverture des formations',consent:'1'})})}
+else{var fd=new FormData();fd.append('fields[email]',mail);fd.append('ml-submit','1');fd.append('anticsrf','true');p=fetch('https://assets.mailerlite.com/jsonp/276064/forms/207493492781352170/subscribe',{method:'POST',body:fd,mode:'no-cors'})}
+p.then(function(){F.reset();M.textContent=formations?'C’est noté ! Tu seras prévenu dès l’ouverture.':'C’est envoyé ! Regarde ta boîte mail : tes guides arrivent dans quelques minutes (pense aux indésirables).'}).catch(function(){M.textContent='Une erreur est survenue, réessaie.'})})})();
 </script>
 <div class="fb" id="qg-fb" role="dialog" aria-modal="true">
   <div class="fb-top"><span id="fb-title">Aperçu du guide</span><button class="x" type="button" aria-label="Fermer">✕</button></div>
