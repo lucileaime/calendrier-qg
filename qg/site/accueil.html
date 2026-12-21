@@ -1,0 +1,302 @@
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;500;600&family=Lexend:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:'Hemis';src:url('/wp-content/uploads/2026/12/Hemis.otf') format('opentype');font-display:swap}
+.qgv{--bleu:#0038FF;--rose:#FF008F;--jaune:#FFED00;--orange:#F72900;--parme:#E8D4FF;--creme:#FFF5E3;--noir:#1A1A1A;font-family:'Epilogue',Arial,sans-serif;color:var(--noir);line-height:1.6;font-size:18px;overflow-x:hidden}
+.qgv *{box-sizing:border-box}
+.qgv img{max-width:100%;height:auto;display:block}
+.qgv h1,.qgv h2{font-family:'Hemis','Lexend',Arial,sans-serif;font-weight:400;line-height:1.1;margin:0 0 20px}
+.qgv h1{font-size:clamp(40px,6vw,72px)}
+.qgv h2{font-size:clamp(32px,4.5vw,54px)}
+.qgv h3{font-family:'Lexend',Arial,sans-serif;font-weight:600;font-size:22px;line-height:1.25;margin:0 0 8px}
+.qgv p{margin:0 0 14px}
+.qgv .sec{padding:90px 24px}
+.qgv .wrap{max-width:1100px;margin:0 auto}
+.qgv .narrow{max-width:760px;margin:0 auto}
+.qgv .center{text-align:center}
+.qgv .kicker{font-family:'Lexend',Arial,sans-serif;font-weight:600;letter-spacing:2px;font-size:14px;text-transform:uppercase;margin-bottom:14px}
+.qgv .deco{width:70px;margin:0 auto 14px}
+.qgv .btn{display:inline-block;font-family:'Lexend',Arial,sans-serif;font-weight:600;font-size:18px;padding:18px 34px;border-radius:999px;text-decoration:none;transition:transform .15s}
+.qgv .btn:hover{transform:translateY(-2px)}
+.qgv .btn-rose{background:var(--rose);color:var(--creme)}
+.qgv .btn-bleu{background:var(--bleu);color:var(--creme)}
+.qgv .btn-jaune{background:var(--jaune);color:var(--bleu)}
+.qgv .small{font-size:15px}
+/* hero */
+.qgv .hero{background:var(--creme);padding:40px 24px 90px}
+.qgv .hero .logo{width:150px;margin:0 auto 40px}
+.qgv .hero-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:50px;align-items:center}
+.qgv .hero h1{color:var(--bleu)}
+.qgv .hero .lead{font-size:20px;margin-bottom:28px}
+.qgv .hero .photo{position:relative;max-width:340px;margin:0 auto}
+.qgv .hero .photo img.p{border-radius:24px}
+.qgv .hero .photo .s1{position:absolute;width:80px;top:-30px;right:-24px}
+.qgv .hero .photo .s2{position:absolute;width:70px;bottom:-26px;left:-26px}
+/* chiffres */
+.qgv .stats{background:var(--bleu);color:var(--jaune);padding:50px 24px}
+.qgv .stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;text-align:center}
+.qgv .stats .n{font-family:'Hemis','Lexend',Arial,sans-serif;font-size:56px;line-height:1}
+.qgv .stats .l{color:var(--creme);font-size:16px;margin-top:8px}
+/* douleur */
+.qgv .pain{background:var(--parme)}
+.qgv .pain h2{color:var(--bleu)}
+.qgv .pain .punch{font-family:'Lexend',Arial,sans-serif;font-weight:600;font-size:22px;color:var(--rose);margin-top:24px}
+/* piliers */
+.qgv .pillars{background:var(--creme)}
+.qgv .pillars h2{color:var(--bleu)}
+.qgv .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:44px}
+.qgv .card{background:#fff;border-radius:24px;padding:32px 28px}
+.qgv .num{font-family:'Hemis','Lexend',Arial,sans-serif;font-size:48px;color:var(--rose);line-height:1;margin-bottom:10px}
+/* inclus */
+.qgv .incl{background:var(--rose);color:var(--creme)}
+.qgv .incl h2{color:var(--creme)}
+.qgv .grid2{display:grid;grid-template-columns:1fr 1fr;gap:30px 50px;margin-top:44px}
+.qgv .incl h3{color:var(--jaune)}
+/* frise */
+.qgv .year{background:var(--creme)}
+.qgv .year h2{color:var(--bleu)}
+.qgv .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:44px}
+.qgv .step{border-top:4px solid var(--bleu);padding-top:18px}
+.qgv .step .when{font-family:'Lexend',Arial,sans-serif;font-weight:600;color:var(--rose);font-size:15px;margin-bottom:6px}
+/* plus */
+.qgv .plus{background:var(--parme)}
+.qgv .plus .card{text-align:center}
+.qgv .plus .card img{width:84px;margin:0 auto 16px}
+.qgv .plus h3{color:var(--bleu)}
+/* cta */
+.qgv .cta{background:var(--bleu);color:var(--creme)}
+.qgv .cta h2{color:var(--creme)}
+/* lucile */
+.qgv .me{background:var(--creme)}
+.qgv .me-grid{display:grid;grid-template-columns:1fr 1.3fr;gap:50px;align-items:center}
+.qgv .me h2{color:var(--bleu)}
+.qgv .me img.p{border-radius:24px;max-width:360px}
+.qgv .sign{font-family:'Lexend',Arial,sans-serif;font-weight:600;color:var(--rose);margin-top:18px}
+/* tarifs */
+.qgv .price{background:var(--parme)}
+.qgv .price h2{color:var(--bleu)}
+.qgv .plans{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:44px;max-width:900px;margin-left:auto;margin-right:auto}
+.qgv .plan{background:#fff;border-radius:24px;padding:36px 32px;display:flex;flex-direction:column}
+.qgv .plan.best{border:4px solid var(--rose)}
+.qgv .badge{display:inline-block;align-self:flex-start;background:var(--rose);color:var(--creme);font-family:'Lexend',Arial,sans-serif;font-weight:600;font-size:13px;letter-spacing:1px;padding:6px 14px;border-radius:999px;margin-bottom:14px}
+.qgv .amount{font-family:'Lexend',Arial,sans-serif;font-weight:700;font-size:44px;color:var(--bleu);margin:10px 0 4px}
+.qgv .amount s{font-size:24px;color:#8a8a8a;font-weight:400;margin-right:8px}
+.qgv .amount span{font-size:18px;font-weight:500}
+.qgv .plan ul{padding-left:20px;margin:18px 0 26px;flex:1}
+.qgv .plan li{margin-bottom:8px}
+.qgv .tva{font-size:14px;margin-top:22px}
+/* boutique */
+.qgv .shop{background:var(--creme)}
+.qgv .shop h2{color:var(--bleu)}
+/* faq */
+.qgv .faq{background:#fff}
+.qgv .faq h2{color:var(--bleu)}
+.qgv details{border-bottom:2px solid var(--parme);padding:20px 0}
+.qgv summary{font-family:'Lexend',Arial,sans-serif;font-weight:600;font-size:19px;cursor:pointer;color:var(--bleu);list-style:none}
+.qgv summary::-webkit-details-marker{display:none}
+.qgv summary::after{content:'+';float:right;color:var(--rose);font-size:26px;line-height:1}
+.qgv details[open] summary::after{content:'-'}
+.qgv details p{margin-top:12px}
+/* final */
+.qgv .final{background:var(--rose);color:var(--creme)}
+.qgv .final h2{color:var(--creme)}
+.qgv .foot{background:var(--bleu);color:var(--creme);padding:40px 24px;text-align:center;font-size:15px}
+.qgv .foot img{width:110px;margin:0 auto 14px}
+.qgv .foot a{color:var(--creme)}
+@media(max-width:860px){
+.qgv .sec{padding:64px 20px}
+.qgv .hero-grid,.qgv .me-grid,.qgv .grid2,.qgv .plans{grid-template-columns:1fr}
+.qgv .grid3,.qgv .stats-grid{grid-template-columns:1fr}
+.qgv .steps{grid-template-columns:1fr 1fr}
+.qgv .hero{text-align:center}
+.qgv .me img.p{margin:0 auto}
+}
+</style>
+<div class="qgv">
+<section class="hero">
+<div class="wrap">
+<img class="logo" src="https://qgdesindep.fr/wp-content/uploads/2026/12/logo-QG-des-indep-rose.png" alt="Le QG des indép'">
+<div class="hero-grid">
+<div>
+<h1>Trouve des clients chaque mois, une action à la fois</h1>
+<p class="lead">Le QG, c'est l'endroit où les indépendants progressent, deviennent autonomes en communication, en prospection et en vente, et se recommandent entre eux. Quel que soit ton métier.</p>
+<a class="btn btn-rose" href="#tarifs">Je rejoins le QG</a>
+<p class="small" style="margin-top:16px">Ouverture aux membres fondateurs le 24 décembre · Sans engagement</p>
+</div>
+<div class="photo">
+<img class="s1" src="https://qgdesindep.fr/wp-content/uploads/2026/12/etoile8-rose.png" alt="">
+<img class="p" src="https://lucileaime.fr/brand-v2/lucile-creative.webp" alt="Lucile Aime">
+<img class="s2" src="https://qgdesindep.fr/wp-content/uploads/2026/12/marguerite-jaune.png" alt="">
+</div>
+</div>
+</div>
+</section>
+<section class="stats">
+<div class="wrap stats-grid">
+<div><div class="n">40+</div><div class="l">indépendants ont ouvert le calendrier de l'avent</div></div>
+<div><div class="n">90+</div><div class="l">clients accompagnés par Lucile</div></div>
+<div><div class="n">11 ans</div><div class="l">de développement commercial sur le terrain</div></div>
+</div>
+</section>
+<section class="sec pain">
+<div class="narrow center">
+<img class="deco" src="https://qgdesindep.fr/wp-content/uploads/2026/12/eclat12-rose.png" alt="">
+<div class="kicker">Tu te reconnais ?</div>
+<h2>Un mois débordé, un mois à vide</h2>
+<p>Un mois, tu n'as plus le temps de rien. Pas une minute pour penser à la suite.<br>Le mois d'après, c'est le vide. Plus de clients en vue, et tu ne sais pas par où commencer.</p>
+<p>Tu n'as pas le budget pour déléguer ta com, ni pour te faire accompagner en individuel.<br>Et une formation de plus, tu sais déjà qu'elle finira dans un dossier.</p>
+<p class="punch">Il ne te manque pas d'informations. Il te manque un endroit où avancer, chaque mois, sur une seule chose.</p>
+</div>
+</section>
+<section class="sec pillars">
+<div class="wrap">
+<div class="narrow center">
+<img class="deco" src="https://qgdesindep.fr/wp-content/uploads/2026/12/aile-bleu.png" alt="">
+<div class="kicker">Le QG des indép'</div>
+<h2>Bien plus qu'une formation :<br>ton QG pour l'année</h2>
+<p>Le QG, c'est l'endroit où tu progresses, où tu deviens autonome et où tu développes de vraies compétences en communication, en prospection et en vente.<br>Dès ton arrivée : des guides, des conseils et des outils qui fonctionnent.</p>
+</div>
+<div class="grid3">
+<div class="card"><div class="num">1</div><h3>Une appli qui t'accompagne</h3><p>Chaque jour, elle te guide dans tes actions de com, de prospection et de vente. Dans ta poche, dès janvier.</p></div>
+<div class="card"><div class="num">2</div><h3>Passer à l'action</h3><p>Un live par mois pour appliquer ensemble, arrêter de repousser et ne plus avancer en solo.</p></div>
+<div class="card"><div class="num">3</div><h3>Te faire recommander</h3><p>L'annuaire des membres et l'entraide au quotidien : les autres pensent à toi quand un client cherche ton métier.</p></div>
+</div>
+</div>
+</section>
+<section class="sec incl">
+<div class="wrap">
+<div class="narrow center">
+<img class="deco" src="https://qgdesindep.fr/wp-content/uploads/2026/12/etoile5-jaune.png" alt="">
+<div class="kicker">Ce qui t'attend</div>
+<h2>Tout pour ne plus repousser la vente</h2>
+</div>
+<div class="grid2">
+<div><h3>Des outils faits sur mesure</h3><p>Comme le calendrier de l'avent : des défis pour te challenger chaque semaine.</p></div>
+<div><h3>Des guides et des conseils</h3><p>Pour avancer entre deux lives, au moment où tu en as besoin.</p></div>
+<div><h3>Un live par mois</h3><p>Pour mettre en pratique avec les autres, poser tes questions et repartir avec ton action.</p></div>
+<div><h3>Des tarifs membres</h3><p>Sur les formations (finançables par tes fonds de formation), les accompagnements individuels et les ateliers.</p></div>
+</div>
+</div>
+</section>
+<section class="sec year">
+<div class="wrap">
+<div class="narrow center">
+<img class="deco" src="https://qgdesindep.fr/wp-content/uploads/2026/12/fleur-longue-rose.png" alt="" style="width:50px">
+<div class="kicker">Ton année au QG</div>
+<h2>La vente devient une mission que tu ne repousses plus</h2>
+<p>Une année pour apprendre, appliquer et devenir autonome, à ton rythme.</p>
+</div>
+<div class="steps">
+<div class="step"><div class="num">01</div><div class="when">Dès ton arrivée</div><h3>Tu poses tes bases</h3><p>Des guides prêts, les 24 outils du calendrier, l'annuaire des membres.</p></div>
+<div class="step"><div class="num">02</div><div class="when">Janvier</div><h3>Ton coach arrive dans ta poche</h3><p>L'appli qui t'accompagne chaque jour dans tes actions.</p></div>
+<div class="step"><div class="num">03</div><div class="when">Chaque mois</div><h3>Tu avances un sujet à la fois</h3><p>Un thème dévoilé le 1er, un live pour passer à l'action.</p></div>
+<div class="step"><div class="num">04</div><div class="when">Toute l'année</div><h3>La vente devient un réflexe</h3><p>Com, prospection, vente : tu gagnes en autonomie et tu te fais recommander.</p></div>
+</div>
+</div>
+</section>
+<section class="sec plus">
+<div class="wrap grid3" style="margin-top:0">
+<div class="card"><img src="https://qgdesindep.fr/wp-content/uploads/2026/12/picto-formation.png" alt=""><h3>Des formations pensées pour toi</h3><p>Finançables par tes fonds de formation, à tarif membre.</p></div>
+<div class="card"><img src="https://qgdesindep.fr/wp-content/uploads/2026/12/picto-community.png" alt=""><h3>L'annuaire des membres</h3><p>Ta fiche est visible, les autres te recommandent.</p></div>
+<div class="card"><img src="https://qgdesindep.fr/wp-content/uploads/2026/12/picto-video.png" alt=""><h3>Le replay de chaque live</h3><p>À regarder quand tu veux, autant de fois que tu veux.</p></div>
+</div>
+</section>
+<section class="sec cta">
+<div class="narrow center">
+<img class="deco" src="https://qgdesindep.fr/wp-content/uploads/2026/12/marguerite-jaune.png" alt="">
+<h2>Prêt à avancer dès janvier ?</h2>
+<p>Rejoins les membres fondateurs et garde ton tarif pour toujours.</p>
+<a class="btn btn-jaune" href="#tarifs">Je rejoins le QG</a>
+</div>
+</section>
+<section class="sec me">
+<div class="wrap me-grid">
+<div><img class="p" src="https://lucileaime.fr/brand-v2/lucile-methode-portrait.jpg" alt="Lucile Aime"></div>
+<div>
+<div class="kicker" style="color:var(--rose)">Un mot de Lucile</div>
+<h2>Moi, c'est Lucile</h2>
+<p>J'ai passé 11 ans dans le bâtiment, en développement commercial, puis 6 ans dans la communication. J'ai accompagné plus de 90 clients.</p>
+<p>En décembre, plus de 40 indépendants ont ouvert avec moi les 24 cases du calendrier de l'avent du QG.<br>Le QG, c'est la suite : la même énergie, toute l'année.</p>
+<div class="sign">Lucile Aime<br><span style="font-weight:400;color:var(--noir)">Consultante en communication, Lyon</span></div>
+</div>
+</div>
+</section>
+<section class="sec price" id="tarifs">
+<div class="wrap">
+<div class="narrow center">
+<img class="deco" src="https://qgdesindep.fr/wp-content/uploads/2026/12/etoile8-rose.png" alt="">
+<h2>Deviens membre fondateur</h2>
+<p>Le 18 janvier, le QG passe à 29 € par mois. Les membres fondateurs, eux, gardent leur tarif pour toujours, tant qu'ils restent.<br>Moins d'1 € par jour pour ne plus jamais avancer en solo.</p>
+</div>
+<div class="plans">
+<div class="plan">
+<h3>Au mois</h3>
+<p>Pour commencer à ton rythme.</p>
+<div class="amount"><s>29 €</s>24 € <span>par mois</span></div>
+<p class="small">Ton prix à vie · Sans engagement</p>
+<ul>
+<li>Des guides et des outils dès ton arrivée</li>
+<li>L'appli qui t'accompagne chaque jour, dès janvier</li>
+<li>1 live par mois et son replay</li>
+<li>L'annuaire et la communauté</li>
+<li>Tarifs membres sur les formations et accompagnements</li>
+</ul>
+<a class="btn btn-bleu" href="#tarifs" style="text-align:center">Je rejoins le QG</a>
+</div>
+<div class="plan best">
+<span class="badge">LE PLUS AVANTAGEUX</span>
+<h3>À l'année</h3>
+<p>Pour t'engager sur toute l'année, au meilleur prix.</p>
+<div class="amount"><s>290 €</s>199 € <span>par an</span></div>
+<p class="small">Plus de 3 mois offerts par rapport au mensuel</p>
+<ul>
+<li>Des guides et des outils dès ton arrivée</li>
+<li>L'appli qui t'accompagne chaque jour, dès janvier</li>
+<li>1 live par mois et son replay</li>
+<li>L'annuaire et la communauté</li>
+<li>Tarifs membres sur les formations et accompagnements</li>
+</ul>
+<a class="btn btn-rose" href="#tarifs" style="text-align:center">Je rejoins le QG</a>
+</div>
+</div>
+<div class="narrow center">
+<p class="tva">Prix HT. TVA non applicable, article 293 B du CGI.</p>
+<h3 style="margin-top:30px;color:var(--bleu)">Sans engagement</h3>
+<p>L'abonnement mensuel s'arrête quand tu veux, en un clic, depuis ton espace. Ton accès reste ouvert jusqu'à la fin du mois déjà payé.</p>
+</div>
+</div>
+</section>
+<section class="sec shop">
+<div class="narrow center">
+<img class="deco" src="https://qgdesindep.fr/wp-content/uploads/2026/12/picto-formation.png" alt="">
+<div class="kicker" style="color:var(--rose)">La boutique</div>
+<h2>Les formations du QG</h2>
+<p>Des formations pensées pour les indépendants, finançables par tes fonds de formation, avec un tarif réservé aux membres. Les premières arrivent en janvier.</p>
+<a class="btn btn-bleu" href="/boutique/">Voir la boutique</a>
+</div>
+</section>
+<section class="sec faq">
+<div class="narrow">
+<h2 class="center">Tes questions avant de rejoindre le QG</h2>
+<details><summary>Je peux arrêter quand je veux ?</summary><p>Oui. L'abonnement mensuel est sans engagement : tu arrêtes en un clic, depuis ton espace.</p></details>
+<details><summary>Je ne pourrai pas venir au live, c'est grave ?</summary><p>Non. Le live est enregistré, et tu le regardes quand tu veux.</p></details>
+<details><summary>Combien de temps ça me prend ?</summary><p>Quelques minutes par jour avec l'appli, plus le live si tu peux venir. Tu avances à ton rythme.</p></details>
+<details><summary>Mon métier est un peu à part, ça marche quand même ?</summary><p>Oui. Chaque outil est pensé pour tous les métiers, de la coiffeuse au courtier en passant par l'artisan.</p></details>
+<details><summary>Et si je veux aller plus loin ?</summary><p>Les formations, finançables par tes fonds de formation, les ateliers et les séances individuelles sont proposés à tarif membre.</p></details>
+<p class="center" style="margin-top:30px">Une autre question ? Écris-moi à <a href="mailto:lucileaime3.0@gmail.com" style="color:var(--rose)">lucileaime3.0@gmail.com</a></p>
+</div>
+</section>
+<section class="sec final">
+<div class="narrow center">
+<h2>Tu as deux options</h2>
+<p>Continuer comme avant : un mois débordé, un mois à vide.<br>Ou rejoindre le QG, et faire de la vente une mission que tu ne repousses plus.</p>
+<a class="btn btn-jaune" href="#tarifs">Je rejoins le QG</a>
+<p class="small" style="margin-top:16px">Sans engagement : tu arrêtes quand tu veux.</p>
+</div>
+</section>
+<footer class="foot">
+<img src="https://qgdesindep.fr/wp-content/uploads/2026/12/logo-QG-des-indep-creme.png" alt="Le QG des indép'">
+<p>Une question ? <a href="mailto:lucileaime3.0@gmail.com">lucileaime3.0@gmail.com</a></p>
+<p><a href="/membres/">Espace membres</a> · <a href="/boutique/">Boutique</a> · <a href="/conditions-generales-de-vente/">Conditions de vente</a> · <a href="https://lucileaime.fr/mentions-legales">Mentions légales</a></p>
+<p>© 2026 Lucile Aime</p>
+</footer>
+</div>
