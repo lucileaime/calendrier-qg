@@ -266,6 +266,12 @@ body .wp-site-blocks,body .is-layout-constrained,body main{padding:0!important;m
 .qg .foot2 .fcol a:hover{color:var(--rose);transform:translateX(4px)}
 .qg .foot2 .fbot{display:block;margin-top:50px;padding-top:20px;border-top:1px solid rgba(255,245,227,.15);opacity:.7}
 @media(max-width:900px){.qg .steps3,.qg .foot2 .wrap{grid-template-columns:1fr}.qg .endgame{border-radius:36px 36px 0 0}}
+.qg .totop{position:fixed;right:22px;bottom:22px;z-index:90;width:62px;height:62px;border-radius:50%;border:0;cursor:pointer;background:conic-gradient(var(--rose) calc(var(--sp,0)*1%),rgba(0,56,255,.18) 0);display:flex;align-items:center;justify-content:center;opacity:0;transform:translateY(20px) scale(.8);pointer-events:none;transition:opacity .3s,transform .3s cubic-bezier(.3,1.6,.5,1);box-shadow:0 12px 28px rgba(0,56,255,.25)}
+.qg .totop.on{opacity:1;transform:none;pointer-events:auto}
+.qg .totop span{width:50px;height:50px;border-radius:50%;background:var(--bleu);color:var(--jaune);font-family:'Lexend',sans-serif;font-weight:800;font-size:22px;display:flex;align-items:center;justify-content:center;transition:background .2s}
+.qg .totop:hover span{background:var(--rose);color:var(--creme)}
+.qg .totop:hover{transform:translateY(-4px)}
+@media(max-width:900px){.qg .totop{bottom:86px;right:14px;width:54px;height:54px}.qg .totop span{width:44px;height:44px}}
 /* sticky mobile */
 .qg .stick{display:none}
 @media(max-width:900px){
