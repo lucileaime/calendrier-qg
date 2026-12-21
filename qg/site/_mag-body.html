@@ -1,0 +1,126 @@
+<style>
+.qg .mhero{padding:40px 0 30px;position:relative;overflow:hidden}
+.qg .mhero .wrap{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap}
+.qg .mhero h1{font-size:clamp(48px,7vw,96px);margin:0}
+.qg .mhero .d1{position:absolute;width:110px;right:8%;top:20px;animation:qg-spin 12s linear infinite}
+.qg .mcats{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.qg .mcats button{font-family:'Lexend',Arial,sans-serif;font-weight:700;font-size:15px;padding:10px 18px;border-radius:999px;border:2px solid var(--bleu);background:transparent;color:var(--bleu);cursor:pointer;transition:all .2s}
+.qg .mcats button.on,.qg .mcats button:hover{background:var(--bleu);color:var(--creme)}
+/* a la une */
+.qg .une{position:relative;margin-top:30px}
+.qg .une .lbl{position:absolute;left:-14px;top:-30px;z-index:3;font-family:'Hemis','Lexend',sans-serif;font-size:64px;color:var(--orange);line-height:1}
+.qg .une .lbl span{display:inline-block;background:var(--orange);color:var(--creme);font-size:46px;padding:4px 18px;border-radius:8px;transform:rotate(-3deg);margin-left:10px}
+.qg .slide{display:none;position:relative}
+.qg .slide.on{display:block;animation:qg-fadein .6s ease}
+.qg .slide .img{height:520px;border-radius:30px;overflow:hidden;background:var(--parme)}
+.qg .slide .img img{width:100%;height:100%;object-fit:cover;transition:transform 6s ease}
+.qg .slide.on .img img{transform:scale(1.06)}
+.qg .slide .box{position:absolute;right:40px;bottom:-40px;width:min(440px,80%);background:#fff;border-radius:26px;padding:30px 32px;box-shadow:0 30px 50px rgba(0,56,255,.16);border-right:8px solid var(--bleu)}
+.qg .slide .box .cat{font-family:'Lexend',sans-serif;font-weight:700;font-size:14px;color:var(--rose);margin-bottom:8px}
+.qg .slide .box h2{font-family:'Hemis','Lexend',sans-serif;font-weight:400;font-size:38px;color:var(--bleu);margin-bottom:14px}
+.qg .slide .box a{text-decoration:none}
+.qg .une .arr{position:absolute;top:240px;z-index:4;width:58px;height:58px;border-radius:50%;border:0;background:var(--orange);color:var(--creme);font-size:24px;cursor:pointer;transition:transform .2s}
+.qg .une .arr:hover{transform:scale(1.1)}
+.qg .une .arr.l{left:-20px}.qg .une .arr.r{right:-20px}
+/* grille */
+.qg .mgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin-top:40px}
+.qg .art{text-decoration:none;display:block;transition:transform .3s}
+.qg .art:hover{transform:translateY(-8px)}
+.qg .art .im{aspect-ratio:4/3;border-radius:24px;overflow:hidden;background:var(--parme);margin-bottom:16px}
+.qg .art .im img{width:100%;height:100%;object-fit:cover;transition:transform .7s}
+.qg .art:hover .im img{transform:scale(1.07)}
+.qg .art .cat{font-family:'Lexend',sans-serif;font-weight:700;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--rose)}
+.qg .art h3{color:var(--bleu);font-size:22px;margin:6px 0}
+.qg .art p{font-size:15px;color:var(--noir)}
+/* talent du mois */
+.qg .talent{background:var(--bleu);color:var(--creme);border-radius:56px;margin:0 16px;overflow:hidden}
+.qg .talent .wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:60px;align-items:center}
+.qg .talent h2{color:var(--creme)}
+.qg .talent .ph{border-radius:46% 54% 48% 52%/52% 46% 54% 48%;overflow:hidden;aspect-ratio:1;background:var(--parme);animation:qg-blob 10s ease-in-out infinite alternate}
+.qg .talent .ph img{width:100%;height:100%;object-fit:cover}
+/* propose */
+.qg .prop .box2{background:var(--jaune);border-radius:40px;padding:56px;display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:center;position:relative;overflow:hidden}
+.qg .prop .box2 h2{color:var(--bleu)}
+.qg .prop .box2 img{width:180px;margin:0 auto;animation:qg-pulse 5s ease-in-out infinite}
+.qg .mempty{text-align:center;background:#fff;border-radius:40px;padding:70px 40px;margin-top:30px}
+.qg .mempty h3{color:var(--bleu);font-size:30px}
+@media(max-width:900px){.qg .mgrid,.qg .talent .wrap,.qg .prop .box2{grid-template-columns:1fr}.qg .slide .img{height:340px}.qg .slide .box{position:relative;right:auto;bottom:auto;width:100%;margin-top:-40px}.qg .une .arr{top:140px}.qg .une .arr.l{left:6px}.qg .une .arr.r{right:6px}.qg .prop .box2{padding:36px 26px}}
+</style>
+
+<section class="mhero">
+  <img class="d1" src="https://lucileaime.fr/identite/etoile-rose.webp" alt="">
+  <div class="wrap">
+    <div>
+      <div class="kick" data-r>Le mag des indép'</div>
+      <h1 data-r="2">Ils font <span class="h scrib">vivre leur métier<svg viewBox="0 0 300 20" preserveAspectRatio="none"><path d="M3 14 C60 4,120 20,180 9 S270 6,297 12"/></svg></span></h1>
+      <p data-r="3" style="font-size:20px;max-width:640px;margin-top:20px">Des portraits d'indépendants, leurs coulisses et leurs bonnes idées. Pour les découvrir, les contacter et les recommander.</p>
+    </div>
+  </div>
+  <div class="wrap"><div class="mcats" id="mag-cats" data-r="4"><button class="on" data-c="">Tous</button></div></div>
+</section>
+
+<section class="sec" style="padding-top:50px" id="mag-une-wrap">
+  <div class="wrap">
+    <div class="une" id="mag-une"><div class="lbl">À la<span>une</span></div></div>
+    <div class="mgrid" id="mag-grid" style="margin-top:90px"></div>
+    <div class="mempty" id="mag-empty" style="display:none" data-r>
+      <h3>Les premiers portraits arrivent bientôt</h3>
+      <p>Le mag met en avant les indépendants du QG : leur métier, leur parcours, leurs coulisses. Les premiers articles arrivent avec l'ouverture du QG.</p>
+      <a class="btn b-rose" href="#proposer">Proposer mon portrait <span class="ar">↗</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="sec talent" id="mag-talent" style="display:none">
+  <div class="wrap">
+    <div class="ph"><img id="talent-img" src="" alt=""></div>
+    <div>
+      <div class="kick" style="color:var(--jaune)">L'indép' du mois</div>
+      <h2 id="talent-title"></h2>
+      <p id="talent-txt"></p>
+      <a class="btn b-jaune" id="talent-link" href="#">Lire son portrait <span class="ar">↗</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="sec prop" id="proposer">
+  <div class="wrap">
+    <div class="box2" data-r>
+      <div>
+        <div class="kick">Tu es indépendant ?</div>
+        <h2>Ton portrait <span class="h">dans le mag</span></h2>
+        <p style="font-size:19px">Les membres du QG peuvent être mis en avant dans le mag : ton métier, ton parcours, ce qui te rend unique. Une vitrine de plus pour ton activité.</p>
+        <a class="btn b-bleu" href="/le-qg/">Rejoindre le QG <span class="ar">↗</span></a>
+      </div>
+      <img src="https://lucileaime.fr/identite/fleur-rose-bleue.webp" alt="">
+    </div>
+  </div>
+</section>
+
+<script>
+(function(){
+var API='/wp-json/wp/v2/',CAT='le-mag';
+function esc(s){var d=document.createElement('div');d.textContent=s||'';return d.innerHTML}
+function strip(h){var d=document.createElement('div');d.innerHTML=h||'';return d.textContent.trim()}
+function img(p){try{return p._embedded['wp:featuredmedia'][0].source_url}catch(e){return ''}}
+function terms(p){try{return p._embedded['wp:term'][1]||[]}catch(e){return []}}
+var all=[],une=document.getElementById('mag-une'),grid=document.getElementById('mag-grid'),empty=document.getElementById('mag-empty'),cats=document.getElementById('mag-cats');
+fetch(API+'categories?slug='+CAT).then(function(r){return r.json()}).then(function(c){if(!c.length){show([]);return}
+ return fetch(API+'posts?per_page=30&_embed=1&categories='+c[0].id).then(function(r){return r.json()}).then(show)}).catch(function(){show([])});
+function show(posts){all=posts||[];
+ if(!all.length){une.style.display='none';grid.style.display='none';empty.style.display='block';empty.classList.add('in');return}
+ var tags={};all.forEach(function(p){terms(p).forEach(function(t){tags[t.slug]=t.name})});
+ Object.keys(tags).forEach(function(k){var b=document.createElement('button');b.dataset.c=k;b.textContent=tags[k];cats.appendChild(b)});
+ cats.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){cats.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});renderGrid(b.dataset.c)})});
+ var top=all.slice(0,3);
+ top.forEach(function(p,i){var s=document.createElement('div');s.className='slide'+(i===0?' on':'');var t=terms(p)[0];
+  s.innerHTML='<div class="img">'+(img(p)?'<img src="'+esc(img(p))+'" alt="">':'')+'</div><div class="box"><div class="cat">'+esc(t?t.name:'Portrait')+'</div><a href="'+esc(p.link)+'"><h2>'+p.title.rendered+'</h2></a><p>'+esc(strip(p.excerpt.rendered).slice(0,160))+'</p><a class="btn b-bleu" href="'+esc(p.link)+'" style="padding:12px 22px;font-size:15px">Lire <span class="ar">↗</span></a></div>';une.appendChild(s)});
+ if(top.length>1){var i=0;function go(d){var ss=une.querySelectorAll('.slide');ss[i].classList.remove('on');i=(i+d+ss.length)%ss.length;ss[i].classList.add('on')}
+  var l=document.createElement('button');l.className='arr l';l.textContent='←';l.onclick=function(){go(-1)};var r=document.createElement('button');r.className='arr r';r.textContent='→';r.onclick=function(){go(1)};une.appendChild(l);une.appendChild(r);setInterval(function(){go(1)},7000)}
+ var tal=all.find(function(p){return terms(p).some(function(t){return t.slug==='talent-du-mois'})});
+ if(tal){var T=document.getElementById('mag-talent');T.style.display='block';document.getElementById('talent-img').src=img(tal);document.getElementById('talent-title').innerHTML=tal.title.rendered;document.getElementById('talent-txt').textContent=strip(tal.excerpt.rendered).slice(0,240);document.getElementById('talent-link').href=tal.link}
+ renderGrid('')}
+function renderGrid(c){var list=all.filter(function(p){return c?terms(p).some(function(t){return t.slug===c}):true});
+ grid.innerHTML=list.map(function(p){var t=terms(p)[0];return '<a class="art" href="'+esc(p.link)+'"><div class="im">'+(img(p)?'<img src="'+esc(img(p))+'" alt="" loading="lazy">':'')+'</div><div class="cat">'+esc(t?t.name:'Portrait')+'</div><h3>'+p.title.rendered+'</h3><p>'+esc(strip(p.excerpt.rendered).slice(0,120))+'</p></a>'}).join('')}
+})();
+</script>
