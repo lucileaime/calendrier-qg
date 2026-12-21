@@ -26,6 +26,7 @@
 .qg .av2{display:flex;align-items:center;justify-content:center;background:var(--parme);color:var(--bleu);font-family:'Hemis','Lexend',sans-serif;font-size:30px}
 .qg .dlist{max-width:900px;margin:40px auto 0}
 .qg .dlist .lt{color:var(--bleu);font-size:20px}
+.qg .dlist .row .d{grid-column:1/-1;margin:0;font-size:14px;line-height:1.45}.qg .dlist .row .l{grid-column:1/-1;font-family:'Lexend',sans-serif;font-weight:700;font-size:14px;color:var(--rose);text-decoration:none}.qg .fform textarea{font-family:inherit;font-size:15px;border:2px solid var(--parme);border-radius:14px;padding:12px 14px;min-height:80px;resize:vertical;color:var(--bleu);background:var(--creme);outline:none}
 .qg .dlist .row{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:12px;background:#fff;border-radius:16px;padding:14px 20px;margin-bottom:8px;font-size:16px;transition:transform .2s}
 .qg .dlist .row:hover{transform:translateX(6px)}
 .qg .dlist .row b{font-family:'Lexend',sans-serif;color:var(--bleu)}
@@ -91,14 +92,16 @@
       <div class="tier t-free" data-r>
         <div class="tname">Fiche simple</div>
         <div class="tprice">Gratuite</div>
-        <ul><li>Ton prénom, ton métier, ta ville</li><li>Visible dans l'annuaire, partout en France</li><li>En échange de ton e-mail</li></ul>
+        <ul><li>Ton prénom, ton métier, ta ville</li><li>Une courte description de ton activité</li><li>Un lien vers ton site ou un réseau social</li><li>Visible dans l'annuaire, partout en France</li><li>En échange de ton e-mail</li></ul>
         <form id="fiche-form" class="fform">
           <input name="prenom" placeholder="Ton prénom" required maxlength="40">
           <input name="metier" placeholder="Ton métier" required maxlength="60">
           <input name="ville" placeholder="Ta ville" required maxlength="60">
+          <textarea name="texte" maxlength="160" placeholder="En une phrase, ce que tu fais (160 caractères max)"></textarea>
+          <input name="lien" type="url" placeholder="Le lien de ton site ou d’un réseau social" maxlength="200">
           <input name="email" type="email" placeholder="Ton e-mail" required maxlength="120">
           <input name="site_web_hp" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <label class="cons"><input type="checkbox" name="consent" value="1" required> J'accepte que mon prénom, mon métier et ma ville apparaissent dans l'annuaire, et de recevoir les e-mails du QG des indép'. Je peux me désinscrire à tout moment.</label>
+          <label class="cons"><input type="checkbox" name="consent" value="1" required> J'accepte que mon prénom, mon métier, ma ville, ma description et mon lien apparaissent dans l'annuaire, et de recevoir les e-mails du QG des indép'. Je peux me désinscrire à tout moment.</label>
           <button class="btn b-rose" type="submit">Ajouter ma fiche <span class="ar">↗</span></button>
           <p id="fiche-msg" class="fmsg"></p>
         </form>
@@ -122,7 +125,7 @@ var mem=list.filter(function(f){return f.type==='membre'}),sim=list.filter(funct
 function liens(f){var n={google:'Fiche Google',instagram:'Instagram',facebook:'Facebook',linkedin:'LinkedIn',tiktok:'TikTok'},o='';Object.keys(n).forEach(function(k){if(f[k]){o+='<a href="'+esc(f[k])+'" target="_blank" rel="noopener">'+n[k]+' ↗</a>'}});return o?'<div class="flinks">'+o+'</div>':''}
 function coord(f){var o='';if(f.adresse){o+='<span>'+esc(f.adresse)+'</span>'}if(f.tel){o+='<a href="tel:'+esc(f.tel).replace(/ /g,'')+'">'+esc(f.tel)+'</a>'}if(f.email){o+='<a href="mailto:'+esc(f.email)+'">'+esc(f.email)+'</a>'}return o?'<div class="fcoord">'+o+'</div>':''}
 R.innerHTML=mem.map(function(f){return '<div class="fiche"><span class="mb">Membre du QG</span>'+(f.photo?'<img class="av" src="'+esc(f.photo)+'" alt="">':'<div class="av av2">'+esc((f.nom||'?').charAt(0))+'</div>')+'<h3>'+esc(f.nom)+'</h3><div class="meta">'+esc(f.metier)+' · '+esc(f.ville)+'</div><p>'+esc(f.texte)+'</p>'+coord(f)+liens(f)+(f.lien?'<a class="btn b-bleu" style="padding:12px 20px;font-size:15px" href="'+esc(f.lien)+'" target="_blank" rel="noopener">Voir son site <span class="ar">↗</span></a>':'')+'</div>'}).join('');
-L.innerHTML=sim.length?'<h3 class="lt">Les autres indépendants</h3>'+sim.map(function(f){return '<div class="row"><b>'+esc(f.nom)+'</b><span>'+esc(f.metier)+'</span><span class="v">'+esc(f.ville)+'</span></div>'}).join(''):'';
+L.innerHTML=sim.length?'<h3 class="lt">Les autres indépendants</h3>'+sim.map(function(f){return '<div class="row"><b>'+esc(f.nom)+'</b><span>'+esc(f.metier)+'</span><span class="v">'+esc(f.ville)+'</span>'+(f.texte?'<p class="d">'+esc(f.texte)+'</p>':'')+(f.lien?'<a class="l" href="'+esc(f.lien)+'" target="_blank" rel="nofollow noopener">Voir son activité ↗</a>':'')+'</div>'}).join(''):'';
 E.style.display=list.length?'none':'block'}
 qm.addEventListener('input',render);qv.addEventListener('input',render);
 fetch('/wp-json/qg/v1/fiches').then(function(r){return r.json()}).then(function(d){data=Array.isArray(d)?d:[];render()}).catch(render);
