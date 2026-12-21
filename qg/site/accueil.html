@@ -184,6 +184,63 @@ body .wp-site-blocks,body .is-layout-constrained,body main{padding:0!important;m
 .qg .cloud span:nth-child(5n+3){background:var(--rose);color:var(--creme);animation-delay:-2s}
 .qg .cloud span:nth-child(5n+4){background:var(--parme);color:var(--bleu);animation-delay:-3s}
 .qg .cloud span:nth-child(5n){background:var(--orange);color:var(--creme);animation-delay:-4s}
+
+/* scribble underline */
+.qg .scrib{position:relative;display:inline-block;white-space:nowrap}
+.qg .scrib svg{position:absolute;left:0;bottom:-.12em;width:100%;height:.28em;overflow:visible}
+.qg .scrib path{fill:none;stroke:var(--jaune);stroke-width:6;stroke-linecap:round;stroke-dasharray:340;stroke-dashoffset:340;transition:stroke-dashoffset 1.2s .5s cubic-bezier(.6,0,.2,1)}
+.qg .in .scrib path,.qg .scrib.in path,.qg [data-r].in .scrib path{stroke-dashoffset:0}
+.qg .pain .scrib path{stroke:var(--rose)}
+/* pain v2 */
+.qg .coaster{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:60px;margin:60px auto 0;max-width:1000px;min-height:300px}
+.qg .coaster .wave{position:absolute;left:-4%;top:30px;width:108%;height:240px;z-index:0;pointer-events:none}
+.qg .coaster .wave path{fill:none;stroke:var(--bleu);stroke-width:5;stroke-linecap:round;stroke-dasharray:1600;stroke-dashoffset:1600;transition:stroke-dashoffset 2.4s cubic-bezier(.5,0,.2,1)}
+.qg .coaster.in .wave path{stroke-dashoffset:0}
+.qg .month{position:relative;z-index:1;border-radius:32px;padding:38px 36px;transition:transform .25s ease-out}
+.qg .m1{background:var(--orange);color:var(--creme);transform:rotate(-3deg);margin-top:0}
+.qg .m2{background:var(--parme);color:var(--bleu);transform:rotate(2.5deg);margin-top:90px}
+.qg .mlab{font-family:'Hemis','Lexend',sans-serif;font-size:42px;line-height:1;margin-bottom:18px}
+.qg .m1 .mlab{color:var(--jaune)}
+.qg .month .pop{font-family:'Lexend',Arial,sans-serif;font-weight:600;font-size:20px;line-height:1.35;margin:0 0 10px;opacity:0;transform:translateY(14px) scale(.96);transition:opacity .5s,transform .5s cubic-bezier(.3,1.6,.5,1)}
+.qg .coaster.in .pop{opacity:1;transform:none}
+.qg .coaster.in .m1 .pop:nth-of-type(1){transition-delay:.6s}.qg .coaster.in .m1 .pop:nth-of-type(2){transition-delay:.9s}
+.qg .coaster.in .m2 .pop:nth-of-type(1){transition-delay:1.4s}.qg .coaster.in .m2 .pop:nth-of-type(2){transition-delay:1.7s}
+.qg .buts{max-width:760px;margin:70px auto 0}
+.qg .buts p{font-size:20px;display:flex;gap:16px;align-items:flex-start;margin-bottom:16px}
+.qg .buts .x{flex:none;width:34px;height:34px;border-radius:50%;background:var(--rose);color:var(--creme);display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700}
+.qg .pain .punch{font-size:clamp(26px,3.2vw,38px);max-width:900px;margin:60px auto 0;color:var(--bleu)}
+/* pillars v2 */
+.qg .pil{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin-top:70px;perspective:1000px}
+.qg .pcard{position:relative;border-radius:34px;padding:44px 34px 38px;overflow:hidden;transition:transform .25s ease-out,box-shadow .3s;transform-style:preserve-3d}
+.qg .pcard .big{position:absolute;right:-10px;top:-40px;font-family:'Hemis','Lexend',sans-serif;font-size:220px;line-height:1;opacity:.22;pointer-events:none}
+.qg .pcard img{width:78px;margin-bottom:24px;animation:qg-bob 5s ease-in-out infinite;position:relative}
+.qg .pcard h3{font-size:27px;position:relative}
+.qg .pcard p{position:relative;margin:0;font-size:17px}
+.qg .c1{background:var(--bleu);color:var(--creme)}.qg .c1 h3{color:var(--jaune)}.qg .c1 .big{color:var(--creme)}
+.qg .c2{background:var(--rose);color:var(--creme)}.qg .c2 h3{color:var(--creme)}.qg .c2 .big{color:var(--jaune)}
+.qg .c3{background:var(--jaune);color:var(--bleu)}.qg .c3 h3{color:var(--bleu)}.qg .c3 .big{color:var(--rose)}
+.qg .pil [data-r]{transform:translateY(60px) rotate(-6deg)}
+.qg .pil [data-r="2"]{transform:translateY(80px) rotate(5deg)}
+.qg .pil [data-r].in{transform:none}
+.qg .pcard:hover{box-shadow:0 30px 50px rgba(22,22,29,.18)}
+/* metiers v2 */
+.qg .metiers{padding:30px 0 120px;overflow:hidden}
+.qg .typer{font-size:clamp(34px,5vw,64px)}
+.qg .tw{display:inline-flex;align-items:baseline}
+.qg .tw .h{font-size:1.2em;color:var(--rose)}
+.qg .caret{display:inline-block;width:4px;height:.9em;background:var(--bleu);margin-left:6px;animation:qg-blink .8s steps(1) infinite;align-self:center}
+@keyframes qg-blink{50%{opacity:0}}
+.qg .mq{margin-top:56px;display:flex;flex-direction:column;gap:14px}
+.qg .mrow{overflow:hidden;white-space:nowrap}
+.qg .mtrack{display:inline-flex;align-items:center;width:max-content;animation:qg-ticker 60s linear infinite}
+.qg .r2 .mtrack{animation-direction:reverse;animation-duration:70s}
+.qg .mtrack b{font-family:'Lexend',Arial,sans-serif;font-weight:800;font-size:clamp(36px,5vw,64px);text-transform:lowercase;padding:0 26px;-webkit-text-stroke:2px var(--bleu);color:transparent;transition:color .25s}
+.qg .r2 .mtrack b{-webkit-text-stroke-color:var(--rose)}
+.qg .mtrack b:nth-child(4n+1){color:var(--bleu);-webkit-text-stroke:0}
+.qg .r2 .mtrack b:nth-child(4n+3){color:var(--rose);-webkit-text-stroke:0}
+.qg .mtrack b:hover{color:var(--jaune)}
+.qg .mtrack i{font-style:normal;color:var(--orange);font-size:30px}
+@media(max-width:900px){.qg .coaster,.qg .pil{grid-template-columns:1fr;gap:28px}.qg .m2{margin-top:0}.qg .coaster .wave{display:none}}
 /* sticky mobile */
 .qg .stick{display:none}
 @media(max-width:900px){
@@ -251,24 +308,35 @@ body .wp-site-blocks,body .is-layout-constrained,body main{padding:0!important;m
 <section class="stats">
   <div class="wrap">
     <div class="stat" data-r><div class="n"><span data-count="40">0</span>+</div><p>indépendants ont ouvert le calendrier de l'avent</p></div>
-    <div class="stat" data-r="2"><div class="n"><span data-count="90">0</span>+</div><p>clients accompagnés par Lucile</p></div>
+    <div class="stat" data-r="2"><div class="n"><span data-count="100">0</span>+</div><p>clients accompagnés par Lucile</p></div>
     <div class="stat" data-r="3"><div class="n"><span data-count="11">0</span> ans</div><p>de développement commercial sur le terrain</p></div>
   </div>
 </section>
 
 <section class="sec pain">
   <div class="wrap">
-    <div>
+    <div class="center narrow">
       <div class="kick" data-r>Tu te reconnais ?</div>
-      <h2 data-r="2">Un mois débordé, <span class="h o">un mois à vide</span></h2>
-      <p class="punch" data-r="3">Il ne te manque pas d'informations. Il te manque <span class="h">un endroit</span> où avancer, chaque mois, sur une seule chose.</p>
+      <h2 data-r="2">Un mois débordé, <span class="h o scrib">un mois à vide<svg viewBox="0 0 300 20" preserveAspectRatio="none"><path d="M3 14 C60 4,120 20,180 9 S270 6,297 12"/></svg></span></h2>
     </div>
-    <div class="col" data-r="2">
-      <p>Un mois, tu n'as plus le temps de rien. Pas une minute pour penser à la suite.</p>
-      <p>Le mois d'après, c'est le vide. Plus de clients en vue, et tu ne sais pas par où commencer.</p>
-      <p>Tu n'as pas le budget pour déléguer ta com, ni pour te faire accompagner en individuel.</p>
-      <p style="margin:0">Et une formation de plus, tu sais déjà qu'elle finira dans un dossier.</p>
+    <div class="coaster" data-r>
+      <svg class="wave" viewBox="0 0 1000 220" preserveAspectRatio="none"><path d="M0 170 C120 170,150 30,260 30 S400 190,520 190 S660 20,780 30 S900 180,1000 150"/></svg>
+      <div class="month m1" data-tilt>
+        <div class="mlab">Le mois débordé</div>
+        <p class="pop">Un mois, tu n'as plus le temps de rien.</p>
+        <p class="pop">Pas une minute pour penser à la suite.</p>
+      </div>
+      <div class="month m2" data-tilt>
+        <div class="mlab">Le mois d'après</div>
+        <p class="pop">C'est le vide. Plus de clients en vue,</p>
+        <p class="pop">et tu ne sais pas par où commencer.</p>
+      </div>
     </div>
+    <div class="buts" data-r>
+      <p><span class="x">✕</span>Tu n'as pas le budget pour déléguer ta com, ni pour te faire accompagner en individuel.</p>
+      <p><span class="x">✕</span>Et une formation de plus, tu sais déjà qu'elle finira dans un dossier.</p>
+    </div>
+    <p class="punch center" data-r>Il ne te manque pas d'informations.<br>Il te manque <span class="h scrib">un endroit<svg viewBox="0 0 300 20" preserveAspectRatio="none"><path d="M3 14 C60 4,120 20,180 9 S270 6,297 12"/></svg></span> où avancer, chaque mois, sur une seule chose.</p>
   </div>
 </section>
 
@@ -276,23 +344,26 @@ body .wp-site-blocks,body .is-layout-constrained,body main{padding:0!important;m
   <div class="wrap">
     <div class="narrow center">
       <div class="kick" data-r>Le QG des indép'</div>
-      <h2 data-r="2">Bien plus qu'une formation :<br><span class="h">ton QG pour l'année</span></h2>
+      <h2 data-r="2">Bien plus qu'une formation :<br><span class="h scrib">ton QG pour l'année<svg viewBox="0 0 300 20" preserveAspectRatio="none"><path d="M3 14 C60 4,120 20,180 9 S270 6,297 12"/></svg></span></h2>
       <p data-r="3">Le QG, c'est l'endroit où tu progresses, où tu deviens autonome et où tu développes de vraies compétences en communication, en prospection et en vente. Dès ton arrivée : des guides, des conseils et des outils qui fonctionnent.</p>
     </div>
-    <div class="grid3">
-      <div class="card" data-r><div class="no">01<img src="https://lucileaime.fr/identite/picto-intelligence-artificielle.svg" alt=""></div><h3>Une appli qui t'accompagne</h3><p>Chaque jour, elle te guide dans tes actions de com, de prospection et de vente. Dans ta poche, dès janvier.</p></div>
-      <div class="card" data-r="2"><div class="no">02<img src="https://lucileaime.fr/identite/picto-formation.svg" alt=""></div><h3>Passer à l'action</h3><p>Un live par mois pour appliquer ensemble, arrêter de repousser et ne plus avancer en solo.</p></div>
-      <div class="card" data-r="3"><div class="no">03<img src="https://lucileaime.fr/identite/picto-community.svg" alt=""></div><h3>Te faire recommander</h3><p>L'annuaire des membres et l'entraide au quotidien : les autres pensent à toi quand un client cherche ton métier.</p></div>
+    <div class="pil">
+      <div class="pcard c1" data-r data-tilt><div class="big">1</div><img src="https://lucileaime.fr/identite/picto-intelligence-artificielle.svg" alt=""><h3>Une appli qui t'accompagne</h3><p>Chaque jour, elle te guide dans tes actions de com, de prospection et de vente. Dans ta poche, dès janvier.</p></div>
+      <div class="pcard c2" data-r="2" data-tilt><div class="big">2</div><img src="https://lucileaime.fr/identite/picto-formation.svg" alt=""><h3>Passer à l'action</h3><p>Un live par mois pour appliquer ensemble, arrêter de repousser et ne plus avancer en solo.</p></div>
+      <div class="pcard c3" data-r="3" data-tilt><div class="big">3</div><img src="https://lucileaime.fr/identite/picto-community.svg" alt=""><h3>Te faire recommander</h3><p>L'annuaire des membres et l'entraide au quotidien : les autres pensent à toi quand un client cherche ton métier.</p></div>
     </div>
   </div>
 </section>
 
 <section class="metiers">
-  <div class="wrap">
+  <div class="wrap center">
     <div class="kick" data-r>Pour tous les métiers</div>
-    <h2 data-r="2">Ça marche <span class="h">pour ton métier</span></h2>
+    <h2 class="typer" data-r="2">Tu es <span class="tw"><span class="h" data-words='["coiffeuse", "artisan", "coach", "photographe", "naturopathe", "fleuriste", "courtier", "créatrice de bougies", "graphiste", "réflexologue", "esthéticienne", "couvreur", "assistante freelance", "traiteur", "prof de yoga", "architecte d'intérieur", "voix-off", "vidéaste", "plombier", "rédactrice", "coach sportif", "céramiste", "électricien", "sophrologue", "décoratrice", "boulangère", "consultante", "paysagiste", "styliste", "ostéopathe"]'>coiffeuse</span><span class="caret"></span></span> ?<br>Le QG est fait pour toi.</h2>
     <p class="narrow" data-r="3">Chaque outil est pensé pour tous les indépendants, pas seulement pour les prestataires de services.</p>
-    <div class="cloud" data-r="3"><span>Coiffeuse</span><span>Créatrice de bougies</span><span>Artisan</span><span>Coach</span><span>Courtier</span></div>
+  </div>
+  <div class="mq" aria-hidden="true">
+    <div class="mrow r1"><div class="mtrack"><b>coiffeuse</b><i>✦</i><b>artisan</b><i>✦</i><b>coach</b><i>✦</i><b>photographe</b><i>✦</i><b>naturopathe</b><i>✦</i><b>fleuriste</b><i>✦</i><b>courtier</b><i>✦</i><b>créatrice de bougies</b><i>✦</i><b>graphiste</b><i>✦</i><b>réflexologue</b><i>✦</i><b>esthéticienne</b><i>✦</i><b>couvreur</b><i>✦</i><b>assistante freelance</b><i>✦</i><b>traiteur</b><i>✦</i><b>prof de yoga</b><i>✦</i><b>coiffeuse</b><i>✦</i><b>artisan</b><i>✦</i><b>coach</b><i>✦</i><b>photographe</b><i>✦</i><b>naturopathe</b><i>✦</i><b>fleuriste</b><i>✦</i><b>courtier</b><i>✦</i><b>créatrice de bougies</b><i>✦</i><b>graphiste</b><i>✦</i><b>réflexologue</b><i>✦</i><b>esthéticienne</b><i>✦</i><b>couvreur</b><i>✦</i><b>assistante freelance</b><i>✦</i><b>traiteur</b><i>✦</i><b>prof de yoga</b><i>✦</i></div></div>
+    <div class="mrow r2"><div class="mtrack"><b>architecte d'intérieur</b><i>✦</i><b>voix-off</b><i>✦</i><b>vidéaste</b><i>✦</i><b>plombier</b><i>✦</i><b>rédactrice</b><i>✦</i><b>coach sportif</b><i>✦</i><b>céramiste</b><i>✦</i><b>électricien</b><i>✦</i><b>sophrologue</b><i>✦</i><b>décoratrice</b><i>✦</i><b>boulangère</b><i>✦</i><b>consultante</b><i>✦</i><b>paysagiste</b><i>✦</i><b>styliste</b><i>✦</i><b>ostéopathe</b><i>✦</i><b>architecte d'intérieur</b><i>✦</i><b>voix-off</b><i>✦</i><b>vidéaste</b><i>✦</i><b>plombier</b><i>✦</i><b>rédactrice</b><i>✦</i><b>coach sportif</b><i>✦</i><b>céramiste</b><i>✦</i><b>électricien</b><i>✦</i><b>sophrologue</b><i>✦</i><b>décoratrice</b><i>✦</i><b>boulangère</b><i>✦</i><b>consultante</b><i>✦</i><b>paysagiste</b><i>✦</i><b>styliste</b><i>✦</i><b>ostéopathe</b><i>✦</i></div></div>
   </div>
 </section>
 
@@ -358,10 +429,10 @@ body .wp-site-blocks,body .is-layout-constrained,body main{padding:0!important;m
       <img class="burst" src="https://lucileaime.fr/identite/fleur-rose-bleue.webp" alt="">
     </div>
     <div>
-      <div class="chips" data-r><span class="pill" style="background:var(--jaune);color:var(--bleu)">11 ans de terrain</span><span class="pill" style="background:var(--parme);color:var(--bleu)">+90 clients</span></div>
+      <div class="chips" data-r><span class="pill" style="background:var(--jaune);color:var(--bleu)">11 ans de terrain</span><span class="pill" style="background:var(--parme);color:var(--bleu)">+100 clients</span></div>
       <div class="kick" data-r>Un mot de Lucile</div>
       <h2 data-r="2">Moi, <span class="h">c'est Lucile</span></h2>
-      <p data-r="3">J'ai passé 11 ans dans le bâtiment, en développement commercial, puis 6 ans dans la communication. J'ai accompagné plus de 90 clients.</p>
+      <p data-r="3">J'ai passé 11 ans dans le bâtiment, en développement commercial, puis 6 ans dans la communication. J'ai accompagné plus de 100 clients.</p>
       <p data-r="3">En décembre, plus de 40 indépendants ont ouvert avec moi les 24 cases du calendrier de l'avent du QG. Le QG, c'est la suite : la même énergie, toute l'année.</p>
       <div class="sign" data-r="4">Lucile Aime<small>Consultante en communication, Lyon</small></div>
     </div>
@@ -482,5 +553,17 @@ body .wp-site-blocks,body .is-layout-constrained,body main{padding:0!important;m
   var c=document.querySelector('.qg .count');
   if(c){var end=new Date(c.dataset.deadline).getTime();function tick(){var d=Math.max(0,end-Date.now());var s=Math.floor(d/1000);var v={j:Math.floor(s/86400),h:Math.floor(s%86400/3600),m:Math.floor(s%3600/60),s:s%60};
     c.querySelectorAll('[data-u]').forEach(function(b){b.textContent=v[b.dataset.u]});if(d<=0)c.parentNode.style.display='none'}tick();setInterval(tick,1000)}
+  document.querySelectorAll('.qg .coaster, .qg .scrib').forEach(function(el){io.observe(el)});
+  // tilt
+  if(window.matchMedia('(hover:hover)').matches){document.querySelectorAll('.qg [data-tilt]').forEach(function(c){
+    var base=getComputedStyle(c).transform; 
+    c.addEventListener('mousemove',function(e){var r=c.getBoundingClientRect();var x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform='perspective(900px) rotateY('+(x*10)+'deg) rotateX('+(-y*10)+'deg) translateY(-6px)'});
+    c.addEventListener('mouseleave',function(){c.style.transform=''})})}
+  // typewriter
+  var tw=document.querySelector('.qg .tw .h');
+  if(tw){var ws=JSON.parse(tw.dataset.words),wi=0,ci=ws[0].length,del=true;function step(){var w=ws[wi];if(del){ci--;tw.textContent=w.slice(0,ci);if(ci<=0){del=false;wi=(wi+1)%ws.length}setTimeout(step,45)}else{ci++;tw.textContent=ws[wi].slice(0,ci);if(ci>=ws[wi].length){del=true;setTimeout(step,1500)}else setTimeout(step,85)}}setTimeout(step,1800)}
+  // parallax deco
+  var px=document.querySelectorAll('.qg .visual .wing,.qg .visual .burst,.qg .year .deco1,.qg .cta .d1,.qg .final .d2');
+  window.addEventListener('scroll',function(){var y=window.scrollY;px.forEach(function(el,i){var r=el.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;el.style.translate='0 '+((r.top-innerHeight/2)*-.12)+'px'})},{passive:true});
 })();
 </script>
