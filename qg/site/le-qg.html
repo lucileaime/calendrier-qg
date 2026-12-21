@@ -426,6 +426,16 @@ body .wp-site-blocks,body .is-layout-constrained,body main{padding:0!important;m
 .qg .pzbuts p{display:flex;gap:14px;align-items:flex-start;font-size:17px;margin:0}
 .qg .pzbuts .x{flex:none;width:30px;height:30px;border-radius:50%;background:var(--rose);color:var(--creme);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700}
 @media(max-width:900px){.qg .pzhead,.qg .pzgrid,.qg .pzbuts{grid-template-columns:1fr}.qg .pzhead{gap:16px}.qg .pzc{min-height:0}}
+/* tu te reconnais v4 */
+.qg .pz .pzwrap{display:grid!important;grid-template-columns:1fr 1.1fr;gap:56px;align-items:center}
+.qg .pz .punch{margin:22px 0 0!important}
+.qg .pz .pzbuts{grid-template-columns:1fr;gap:12px;margin-top:26px}
+.qg .pz .pzgrid{grid-template-columns:1fr;gap:16px}
+.qg .pz .pzc{min-height:0;padding:22px 26px}
+.qg .pz .pzc .mlab{font-size:30px!important;margin-bottom:8px!important}
+.qg .pz .pzc.calm svg{height:60px}
+.qg .pz .pzc.m2{margin-left:40px!important}
+@media(max-width:900px){.qg .pz .pzwrap{grid-template-columns:1fr;gap:30px}.qg .pz .pzc.m2{margin-left:0!important}}
 /* sticky mobile */
 .qg .stick{display:none}
 @media(max-width:900px){
@@ -514,22 +524,19 @@ body .wp-site-blocks,body .is-layout-constrained,body main{padding:0!important;m
 </section>
 
 <section class="sec pain pz">
-  <div class="wrap">
-    <div class="pzhead">
-      <div>
-        <div class="kick" data-r>Tu te reconnais ?</div>
-        <h2 data-r="2">Un mois débordé, <span class="h o scrib">un mois à vide<svg viewBox="0 0 300 20" preserveAspectRatio="none"><path d="M3 14 C60 4,120 20,180 9 S270 6,297 12"/></svg></span></h2>
-      </div>
+  <div class="wrap pzwrap">
+    <div class="pzleft">
+      <div class="kick" data-r>Tu te reconnais ?</div>
+      <h2 data-r="2">Un mois débordé, <span class="h o scrib">un mois à vide<svg viewBox="0 0 300 20" preserveAspectRatio="none"><path d="M3 14 C60 4,120 20,180 9 S270 6,297 12"/></svg></span></h2>
       <p class="punch" data-r="3">Il ne te manque pas d'informations. Il te manque <span class="h">un endroit</span> où avancer, chaque mois, sur une seule chose.</p>
+      <div class="pzbuts" data-r>
+      <p><span class="x">✕</span>Tu n'as pas le budget pour déléguer ta com, ni pour te faire accompagner en individuel.</p>
+      <p><span class="x">✕</span>Et une formation de plus, tu sais déjà qu'elle finira dans un dossier.</p>
     </div>
     <div class="pzgrid">
       <div class="pzc m1" data-r data-tilt><span class="num">1</span><div class="mlab">Le mois débordé</div><p>Un mois, tu n'as plus le temps de rien. Pas une minute pour penser à la suite.</p></div>
       <div class="pzc m2" data-r="2" data-tilt><span class="num">2</span><div class="mlab">Le mois d'après</div><p>C'est le vide. Plus de clients en vue, et tu ne sais pas par où commencer.</p></div>
       <div class="pzc calm" data-r="3" data-tilt><span class="num">3</span><div class="mlab">Avec le QG</div><p>Une action à la fois, chaque mois, avec les autres indépendants.</p><svg viewBox="0 0 1000 160" preserveAspectRatio="none"><path class="base" d="M0 150 C120 150,150 30,260 30 S400 150,520 150 S660 30,780 30 S900 150,1000 140"/><path class="up" d="M0 140 C200 130,320 110,480 90 S780 50,1000 20"/></svg></div>
-    </div>
-    <div class="pzbuts" data-r>
-      <p><span class="x">✕</span>Tu n'as pas le budget pour déléguer ta com, ni pour te faire accompagner en individuel.</p>
-      <p><span class="x">✕</span>Et une formation de plus, tu sais déjà qu'elle finira dans un dossier.</p>
     </div>
   </div>
 </section>
