@@ -63,6 +63,22 @@
 .qg .qgt .s1{position:absolute;width:120px;right:4%;top:30px;animation:qg-spin 12s linear infinite}
 @media(max-width:900px){.qg .phero .wrap,.qg .at .wrap,.qg .an .wrap,.qg .qgt .wrap{grid-template-columns:1fr}.qg .pgrid{grid-template-columns:1fr 1fr}.qg .phero{text-align:center}.qg .phero .btns{justify-content:center}.qg .phero .lead{margin-left:auto;margin-right:auto}.qg .stack{height:340px}}
 @media(max-width:560px){.qg .pgrid{grid-template-columns:1fr}.qg .path{min-height:0}}
+.qg .magbox{background:var(--orange);color:var(--creme);border-radius:48px;padding:60px;display:grid;grid-template-columns:1.1fr 1fr;gap:50px;align-items:center}
+.qg .magbox h2{color:var(--creme)}.qg .magbox .kick{color:var(--jaune)}.qg .magbox .h{color:var(--jaune)}
+.qg .magbox .b-rose:hover{background:var(--bleu)}
+.qg .magcards{position:relative;height:330px}
+.qg .mgc{position:absolute;width:72%;background:var(--creme);color:var(--bleu);border-radius:24px;padding:22px 24px;box-shadow:0 20px 40px rgba(22,22,29,.18);transition:transform .4s cubic-bezier(.3,1.4,.5,1)}
+.qg .mgc .tg{display:inline-block;background:var(--rose);color:var(--creme);font-family:'Lexend',sans-serif;font-weight:800;font-size:11px;letter-spacing:.1em;padding:5px 10px;border-radius:999px;margin-bottom:10px}
+.qg .mgc b{display:block;font-family:'Hemis','Lexend',sans-serif;font-weight:400;font-size:30px;line-height:1}
+.qg .mgc small{font-size:14px;color:var(--noir)}
+.qg .mgc:nth-child(1){left:0;top:0;transform:rotate(-5deg)}
+.qg .mgc.b{right:0;top:105px;transform:rotate(4deg)}.qg .mgc.b .tg{background:var(--bleu)}
+.qg .mgc.c{left:10%;top:210px;transform:rotate(-2deg)}.qg .mgc.c .tg{background:var(--jaune);color:var(--bleu)}
+.qg .magbox:hover .mgc:nth-child(1){transform:rotate(-9deg) translate(-10px,-6px)}
+.qg .magbox:hover .mgc.b{transform:rotate(8deg) translate(10px,0)}
+.qg .magbox:hover .mgc.c{transform:rotate(0) translateY(8px)}
+@media(max-width:900px){.qg .magbox{grid-template-columns:1fr;padding:36px 26px}.qg .magcards{height:320px}}
+
 </style>
 
 <section class="phero">
@@ -213,7 +229,7 @@ setTimeout(function(){if(!touched){if(!acts[0].classList.contains('done')){acts[
     <div class="pgrid">
       <a class="path p1" href="/atelier/" data-r data-tilt><img class="ic" src="https://lucileaime.fr/identite/etoile-rose.webp" alt=""><div class="q">L'atelier</div><h3>Des outils gratuits</h3><p>Mes guides à télécharger et des ressources pour avancer seul, tout de suite.</p><div class="go"><span>↗</span>J'y vais</div></a>
       <a class="path p2" href="/atelier/#formations" data-r="2" data-tilt><img class="ic" src="https://lucileaime.fr/identite/etoile-jaune.webp" alt=""><div class="q">Les formations</div><h3>Me former</h3><p>Des formations pensées pour les indépendants, finançables par tes fonds de formation.</p><div class="go"><span>↗</span>Je regarde</div></a>
-      <a class="path p3" href="/annuaire/" data-r="3" data-tilt><img class="ic" src="https://lucileaime.fr/identite/fleur-orange.webp" alt=""><div class="q">L'annuaire</div><h3>Trouver un indépendant</h3><p>Cherche un pro par métier et par ville, parmi les membres du QG.</p><div class="go"><span>↗</span>Je cherche</div></a>
+      <a class="path p3" href="/annuaire/" data-r="3" data-tilt><img class="ic" src="https://lucileaime.fr/identite/fleur-orange.webp" alt=""><div class="q">L'annuaire</div><h3>Trouver un indépendant</h3><p>Cherche un pro par métier et par ville, partout en France.</p><div class="go"><span>↗</span>Je cherche</div></a>
       <a class="path p4" href="/le-qg/" data-r="4" data-tilt><img class="ic" src="https://lucileaime.fr/identite/aile-bleue.webp" alt="" style="filter:brightness(0) invert(1)"><div class="q">Le QG</div><h3>Avancer avec d'autres</h3><p>Un live par mois, une appli, l'entraide et ta fiche dans l'annuaire.</p><div class="go"><span>↗</span>Je découvre</div></a>
     </div>
   </div>
@@ -242,15 +258,33 @@ setTimeout(function(){if(!touched){if(!acts[0].classList.contains('done')){acts[
 <section class="sec an">
   <div class="wrap">
     <div>
-      <div class="kick" data-r>L'annuaire</div>
+      <div class="kick" data-r>L'annuaire des indépendants de France</div>
       <h2 data-r="2">Qu’on te <span class="h">trouve</span>, et qu’on te recommande</h2>
-      <p data-r="3" style="font-size:19px">Chaque membre du QG peut avoir sa fiche dans l'annuaire, visible par tous les visiteurs du site. On y cherche un pro par métier et par ville. C'est une vitrine de plus pour ton activité, et les autres membres pensent à toi quand un client cherche ton métier.</p>
-      <div class="search" data-r="4"><div class="f">Je cherche <span class="h tw2">une coiffeuse</span></div><div class="sep"></div><div class="f">à <span class="h tw3">Lyon</span></div><a class="btn b-rose" href="/annuaire/" style="padding:14px 22px">Chercher</a></div>
+      <p data-r="3" style="font-size:19px">Chaque membre du QG peut avoir sa fiche dans l'annuaire, visible par tous les visiteurs du site, partout en France. On y cherche un pro par métier et par ville. C'est une vitrine de plus pour ton activité, et les autres membres pensent à toi quand un client cherche ton métier.</p>
+      <div class="search" data-r="4"><div class="f">Je cherche <span class="h tw2">une photographe</span></div><div class="sep"></div><div class="f">à <span class="h tw3">Lyon</span></div><a class="btn b-rose" href="/annuaire/" style="padding:14px 22px">Chercher</a></div>
     </div>
     <div class="cards" data-r="2">
       <div class="mc"><span class="demo">EXEMPLE</span><div class="av" style="background:var(--jaune);color:var(--bleu)">C</div><div><b>Ton prénom</b><span>Coiffeuse · Ta ville</span></div></div>
       <div class="mc"><span class="demo">EXEMPLE</span><div class="av" style="background:var(--rose);color:var(--creme)">A</div><div><b>Ton activité</b><span>Artisan · Ta ville</span></div></div>
       <div class="mc"><span class="demo">EXEMPLE</span><div class="av" style="background:var(--parme);color:var(--bleu)">P</div><div><b>Ton lien</b><span>Photographe · Ta ville</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec magt">
+  <div class="wrap">
+    <div class="magbox" data-r>
+      <div>
+        <div class="kick">Le mag des indép'</div>
+        <h2>Ils font <span class="h">vivre leur métier</span></h2>
+        <p style="font-size:19px">Des portraits d'indépendants et d'experts, leurs coulisses et leurs bonnes idées. Les membres du QG peuvent y avoir leur portrait : une vitrine de plus pour leur activité.</p>
+        <a class="btn b-rose" href="/le-mag/">Lire le mag <span class="ar">↗</span></a>
+      </div>
+      <div class="magcards">
+        <div class="mgc"><span class="tg">PORTRAIT</span><b>Ton métier</b><small>Ton parcours, tes coulisses</small></div>
+        <div class="mgc b"><span class="tg">EXPERT</span><b>Un savoir-faire</b><small>Des conseils de spécialistes</small></div>
+        <div class="mgc c"><span class="tg">L'INDÉP' DU MOIS</span><b>À la une</b><small>Chaque mois, un membre mis en avant</small></div>
+      </div>
     </div>
   </div>
 </section>
@@ -265,6 +299,7 @@ setTimeout(function(){if(!touched){if(!acts[0].classList.contains('done')){acts[
         <li>Une appli qui t'accompagne chaque jour dans tes actions, dès janvier</li>
         <li>Un live par mois et son replay</li>
         <li>L'annuaire et l'entraide entre membres</li>
+        <li>Des lives bonus avec des experts</li>
         <li>Des tarifs membres sur les formations et les accompagnements</li>
       </ul>
       <a class="btn b-jaune" href="/le-qg/" data-r="4">Découvrir le QG <span class="ar">↗</span></a>
