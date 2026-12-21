@@ -32,17 +32,78 @@
 .qg .mbox .ml-slot{margin-top:20px}
 @media(max-width:900px){.qg .guides,.qg .soon .grid2{grid-template-columns:1fr}.qg .ahero .d1,.qg .ahero .d3{display:none}}
 @media(min-width:901px) and (max-width:1100px){.qg .guides{grid-template-columns:1fr 1fr}}
+
+/* --- atelier dynamique --- */
+.qg .ahero{padding:40px 0 40px}
+.qg .ahero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:30px;align-items:center;text-align:left}
+.qg .fan{position:relative;height:520px;perspective:1200px}
+.qg .fan img{position:absolute;width:46%;left:27%;top:40px;border-radius:16px;box-shadow:0 24px 50px rgba(0,56,255,.22);transition:transform .6s cubic-bezier(.3,1.3,.5,1);cursor:pointer}
+.qg .fan img:nth-child(1){transform:translateX(-62%) rotate(-16deg)}
+.qg .fan img:nth-child(2){transform:translateX(-32%) rotate(-8deg) translateY(-10px)}
+.qg .fan img:nth-child(3){transform:translateY(-24px);z-index:3}
+.qg .fan img:nth-child(4){transform:translateX(32%) rotate(8deg) translateY(-10px);z-index:2}
+.qg .fan img:nth-child(5){transform:translateX(62%) rotate(16deg);z-index:1}
+.qg .fan img:hover{z-index:9!important;transform:translateY(-50px) scale(1.06) rotate(0)!important}
+.qg .fan .hint2{position:absolute;bottom:0;left:50%;transform:translateX(-50%);background:var(--bleu);color:var(--creme);font-family:'Lexend',sans-serif;font-weight:700;font-size:14px;padding:10px 18px;border-radius:999px;white-space:nowrap;animation:qg-bob 4s ease-in-out infinite}
+.qg .ahero .tabs{justify-content:flex-start}
+.qg .chips{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:30px}
+.qg .chips button{font-family:'Lexend',Arial,sans-serif;font-weight:700;font-size:15px;padding:11px 20px;border-radius:999px;border:2px solid var(--bleu);background:transparent;color:var(--bleu);cursor:pointer;transition:all .2s}
+.qg .chips button.on,.qg .chips button:hover{background:var(--bleu);color:var(--creme)}
+.qg .guide{transition:transform .25s ease-out,box-shadow .3s,opacity .35s}
+.qg .guide.hide{display:none}
+.qg .guide .cov{position:relative;cursor:pointer}
+.qg .guide .cov::after{content:'Feuilleter';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(.8);background:var(--jaune);color:var(--bleu);font-family:'Lexend',sans-serif;font-weight:800;font-size:15px;padding:12px 20px;border-radius:999px;opacity:0;transition:all .3s}
+.qg .guide .cov:hover::after{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.qg .guide .two{display:flex;gap:10px;margin-top:8px}
+.qg .guide .two .btn{flex:1;padding:14px 12px;font-size:15px;justify-content:center}
+.qg .b-out{background:transparent;color:var(--bleu)!important;box-shadow:inset 0 0 0 2px var(--bleu)}.qg .b-out:hover{background:var(--parme)}
+/* flipbook */
+.qg .fb{position:fixed;inset:0;background:rgba(22,22,29,.7);display:none;align-items:center;justify-content:center;flex-direction:column;z-index:120;padding:20px}
+.qg .fb.on{display:flex;animation:qg-fadein .25s ease}
+.qg .fb-top{display:flex;justify-content:space-between;align-items:center;width:min(980px,96vw);color:var(--creme);margin-bottom:16px;font-family:'Lexend',sans-serif;font-weight:700}
+.qg .fb-top .x{width:44px;height:44px;border-radius:50%;border:0;background:var(--creme);color:var(--bleu);font-size:20px;cursor:pointer}
+.qg .book{--pw:min(440px,44vw);--ph:calc(var(--pw)*1.414);position:relative;width:calc(var(--pw)*2);height:var(--ph);perspective:2400px;transition:transform .6s cubic-bezier(.3,1,.4,1)}
+.qg .book.closed{transform:translateX(calc(var(--pw)*-.5))}
+.qg .book.end{transform:translateX(calc(var(--pw)*.5))}
+.qg .leaf{position:absolute;left:50%;top:0;width:50%;height:100%;transform-origin:left center;transform-style:preserve-3d;transition:transform 1s cubic-bezier(.45,.05,.25,1);cursor:pointer}
+.qg .leaf.flip{transform:rotateY(-180deg)}
+.qg .leaf .pg{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;background:#fff;box-shadow:0 20px 40px rgba(0,0,0,.25)}
+.qg .leaf .pg img{width:100%;height:100%;object-fit:cover}
+.qg .leaf .front{border-radius:0 12px 12px 0}
+.qg .leaf .front::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.18),transparent 8%)}
+.qg .leaf .back{transform:rotateY(180deg);border-radius:12px 0 0 12px}
+.qg .leaf .back::after{content:'';position:absolute;inset:0;background:linear-gradient(270deg,rgba(0,0,0,.18),transparent 8%)}
+.qg .leaf .curl{position:absolute;right:0;bottom:0;width:60px;height:60px;background:linear-gradient(135deg,transparent 50%,rgba(255,245,227,.95) 50%);border-radius:0 0 12px 0;transition:all .3s;z-index:2}
+.qg .leaf:hover .curl{width:90px;height:90px}
+.qg .leaf.flip .curl{display:none}
+.qg .endpg{background:var(--bleu)!important;color:var(--creme);display:flex;flex-direction:column;justify-content:center;padding:34px;text-align:left}
+.qg .endpg .h{font-size:38px;color:var(--jaune);line-height:1}
+.qg .endpg h3{color:var(--creme);font-size:24px;margin:14px 0}
+.qg .endpg p{font-size:15px}
+.qg .fb-nav{display:flex;gap:14px;align-items:center;margin-top:20px}
+.qg .fb-nav button{width:54px;height:54px;border-radius:50%;border:0;background:var(--creme);color:var(--bleu);font-size:22px;font-weight:800;cursor:pointer;transition:transform .2s}
+.qg .fb-nav button:hover{transform:scale(1.1)}
+.qg .fb-nav button:disabled{opacity:.35;cursor:default;transform:none}
+.qg .fb-nav span{color:var(--creme);font-family:'Lexend',sans-serif;font-weight:600;min-width:150px;text-align:center}
+@media(max-width:900px){.qg .ahero .wrap{grid-template-columns:1fr;text-align:center}.qg .ahero .tabs{justify-content:center}.qg .fan{height:400px}.qg .book{--pw:46vw}.qg .endpg{padding:16px}.qg .endpg .h{font-size:22px}.qg .endpg h3{font-size:15px}.qg .endpg p{display:none}.qg .endpg .btn{padding:10px 12px;font-size:12px}}
 </style>
 
 <section class="ahero">
-  <img class="d1" src="https://lucileaime.fr/identite/aile-bleue.webp" alt="">
-  <img class="d2" src="https://lucileaime.fr/identite/etoile-jaune.webp" alt="">
-  <img class="d3" src="https://lucileaime.fr/identite/fleur-orange.webp" alt="">
-  <div class="narrow" style="padding:0 28px">
-    <div class="kick" data-r>L'atelier</div>
-    <h1 data-r="2">Tout ce qu'il te faut pour <span class="h scrib">avancer seul<svg viewBox="0 0 300 20" preserveAspectRatio="none"><path d="M3 14 C60 4,120 20,180 9 S270 6,297 12"/></svg></span></h1>
-    <p data-r="3" style="font-size:20px">Mes guides gratuits, des ressources et les formations du QG. Choisis ce qui correspond à ton besoin du moment.</p>
-    <div class="tabs" data-r="4"><a href="#guides">Les guides gratuits</a><a href="#formations">Les formations</a><a href="#ressources">Les autres ressources</a></div>
+  <div class="wrap">
+    <div>
+      <div class="kick" data-r>L'atelier</div>
+      <h1 data-r="2">Tout ce qu'il te faut pour <span class="h scrib">avancer seul<svg viewBox="0 0 300 20" preserveAspectRatio="none"><path d="M3 14 C60 4,120 20,180 9 S270 6,297 12"/></svg></span></h1>
+      <p data-r="3" style="font-size:20px">Mes guides gratuits, des ressources et les formations du QG. Feuillette les guides, choisis celui qui correspond à ton besoin du moment, et reçois-le dans ta boîte.</p>
+      <div class="tabs" data-r="4"><a href="#guides">Les guides gratuits</a><a href="#formations">Les formations</a><a href="#ressources">Les autres ressources</a></div>
+    </div>
+    <div class="fan" data-r="2">
+      <img src="https://qgdesindep.fr/wp-content/uploads/2026/12/guide-fiche-google.jpg" alt="Guide fiche Google" data-open="fiche-google">
+      <img src="https://qgdesindep.fr/wp-content/uploads/2026/12/guide-site-qui-ramene-des-clients.jpg" alt="Guide site internet" data-open="site-qui-ramene-des-clients">
+      <img src="https://qgdesindep.fr/wp-content/uploads/2026/12/guide-instagram.jpg" alt="Guide Instagram" data-open="instagram">
+      <img src="https://qgdesindep.fr/wp-content/uploads/2026/12/guide-prospecter-sans-forcer.jpg" alt="Guide prospection" data-open="prospecter-sans-forcer">
+      <img src="https://qgdesindep.fr/wp-content/uploads/2026/12/guide-trouver-des-clients-chaque-mois.jpg" alt="Guide développement commercial" data-open="trouver-des-clients-chaque-mois">
+      <div class="hint2">Clique sur un guide pour le feuilleter</div>
+    </div>
   </div>
 </section>
 
@@ -52,13 +113,14 @@
       <div class="kick" data-r>Guides offerts</div>
       <h2 data-r="2">Mes <span class="h">5 guides</span> pour trouver des clients</h2>
       <p data-r="3">Chacun te donne une méthode concrète à appliquer tout de suite, quel que soit ton métier. Laisse ton e-mail, tu le reçois directement dans ta boîte.</p>
+      <div class="chips" data-r="4"><button class="on" data-f="all">Tous</button><button data-f="visible">Être visible</button><button data-f="vendre">Trouver des clients</button></div>
     </div>
     <div class="guides">
-      <div class="guide" data-r data-tilt><div class="cov"><img src="https://qgdesindep.fr/wp-content/uploads/2026/12/guide-fiche-google.jpg" alt="Guide Ta fiche Google qui fait venir des clients"></div><div class="tag">Être trouvé</div><h3>Ta fiche Google qui fait venir des clients</h3><p>Le pas à pas pour qu'on te trouve, même quand tu bosses en solo.</p><a class="btn b-rose" href="#" data-guide="Ta fiche Google qui fait venir des clients">Je le reçois <span class="ar">↗</span></a></div>
-      <div class="guide" data-r="2" data-tilt><div class="cov"><img src="https://qgdesindep.fr/wp-content/uploads/2026/12/guide-site-qui-ramene-des-clients.jpg" alt="Guide Un site qui te ramène des clients"></div><div class="tag">Site internet</div><h3>Un site qui te ramène des clients</h3><p>Clair, trouvé sur Google, et qui donne envie de te contacter : le pas à pas.</p><a class="btn b-rose" href="#" data-guide="Un site qui te ramène des clients">Je le reçois <span class="ar">↗</span></a></div>
-      <div class="guide" data-r="3" data-tilt><div class="cov"><img src="https://qgdesindep.fr/wp-content/uploads/2026/12/guide-instagram.jpg" alt="Guide Instagram qui fait venir des clients"></div><div class="tag">Instagram</div><h3>Instagram qui fait venir des clients</h3><p>Ton profil, ton contenu, tes messages : le pas à pas pour passer d'abonnés à clients.</p><a class="btn b-rose" href="#" data-guide="Instagram qui fait venir des clients">Je le reçois <span class="ar">↗</span></a></div>
-      <div class="guide" data-r data-tilt><div class="cov"><img src="https://qgdesindep.fr/wp-content/uploads/2026/12/guide-prospecter-sans-forcer.jpg" alt="Guide Prospecter sans forcer"></div><div class="tag">Prospection</div><h3>Prospecter sans forcer</h3><p>Trouver qui contacter, écrire le premier message, relancer : le pas à pas pour aller chercher tes clients sans te sentir mal à l'aise.</p><a class="btn b-rose" href="#" data-guide="Prospecter sans forcer">Je le reçois <span class="ar">↗</span></a></div>
-      <div class="guide" data-r="2" data-tilt><div class="cov"><img src="https://qgdesindep.fr/wp-content/uploads/2026/12/guide-trouver-des-clients-chaque-mois.jpg" alt="Guide Trouver des clients chaque mois"></div><div class="tag">Développement commercial</div><h3>Trouver des clients chaque mois</h3><p>Offre, prix, recommandations, partenariats, suivi : le pas à pas pour en finir avec les mois en dents de scie.</p><a class="btn b-rose" href="#" data-guide="Trouver des clients chaque mois">Je le reçois <span class="ar">↗</span></a></div>
+      <div class="guide" data-k="visible" data-r data-tilt><div class="cov" data-open="fiche-google"><img src="https://qgdesindep.fr/wp-content/uploads/2026/12/guide-fiche-google.jpg" alt="Guide Ta fiche Google qui fait venir des clients"></div><div class="tag">Être trouvé</div><h3>Ta fiche Google qui fait venir des clients</h3><p>Le pas à pas pour qu'on te trouve, même quand tu bosses en solo.</p><div class="two"><a class="btn b-out" href="#" data-open="fiche-google">Feuilleter</a><a class="btn b-rose" href="#" data-guide="Ta fiche Google qui fait venir des clients">Je le reçois</a></div></div>
+      <div class="guide" data-k="visible" data-r="2" data-tilt><div class="cov" data-open="site-qui-ramene-des-clients"><img src="https://qgdesindep.fr/wp-content/uploads/2026/12/guide-site-qui-ramene-des-clients.jpg" alt="Guide Un site qui te ramène des clients"></div><div class="tag">Site internet</div><h3>Un site qui te ramène des clients</h3><p>Clair, trouvé sur Google, et qui donne envie de te contacter : le pas à pas.</p><div class="two"><a class="btn b-out" href="#" data-open="site-qui-ramene-des-clients">Feuilleter</a><a class="btn b-rose" href="#" data-guide="Un site qui te ramène des clients">Je le reçois</a></div></div>
+      <div class="guide" data-k="visible" data-r="3" data-tilt><div class="cov" data-open="instagram"><img src="https://qgdesindep.fr/wp-content/uploads/2026/12/guide-instagram.jpg" alt="Guide Instagram qui fait venir des clients"></div><div class="tag">Instagram</div><h3>Instagram qui fait venir des clients</h3><p>Ton profil, ton contenu, tes messages : le pas à pas pour passer d'abonnés à clients.</p><div class="two"><a class="btn b-out" href="#" data-open="instagram">Feuilleter</a><a class="btn b-rose" href="#" data-guide="Instagram qui fait venir des clients">Je le reçois</a></div></div>
+      <div class="guide" data-k="vendre" data-r data-tilt><div class="cov" data-open="prospecter-sans-forcer"><img src="https://qgdesindep.fr/wp-content/uploads/2026/12/guide-prospecter-sans-forcer.jpg" alt="Guide Prospecter sans forcer"></div><div class="tag">Prospection</div><h3>Prospecter sans forcer</h3><p>Trouver qui contacter, écrire le premier message, relancer : le pas à pas pour aller chercher tes clients sans te sentir mal à l'aise.</p><div class="two"><a class="btn b-out" href="#" data-open="prospecter-sans-forcer">Feuilleter</a><a class="btn b-rose" href="#" data-guide="Prospecter sans forcer">Je le reçois</a></div></div>
+      <div class="guide" data-k="vendre" data-r="2" data-tilt><div class="cov" data-open="trouver-des-clients-chaque-mois"><img src="https://qgdesindep.fr/wp-content/uploads/2026/12/guide-trouver-des-clients-chaque-mois.jpg" alt="Guide Trouver des clients chaque mois"></div><div class="tag">Développement commercial</div><h3>Trouver des clients chaque mois</h3><p>Offre, prix, recommandations, partenariats, suivi : le pas à pas pour en finir avec les mois en dents de scie.</p><div class="two"><a class="btn b-out" href="#" data-open="trouver-des-clients-chaque-mois">Feuilleter</a><a class="btn b-rose" href="#" data-guide="Trouver des clients chaque mois">Je le reçois</a></div></div>
     </div>
   </div>
 </section>
@@ -99,4 +161,44 @@
 (function(){var m=document.getElementById('qg-modal'),t=document.getElementById('qg-modal-title');
 document.querySelectorAll('.qg [data-guide]').forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();t.textContent=b.dataset.guide;m.classList.add('on')})});
 m.querySelector('.x').addEventListener('click',function(){m.classList.remove('on')});m.addEventListener('click',function(e){if(e.target===m)m.classList.remove('on')});})();
+</script>
+
+<div class="fb" id="qg-fb" role="dialog" aria-modal="true">
+  <div class="fb-top"><span id="fb-title">Aperçu du guide</span><button class="x" type="button" aria-label="Fermer">✕</button></div>
+  <div class="book closed" id="fb-book"></div>
+  <div class="fb-nav"><button type="button" id="fb-prev" aria-label="Page précédente">←</button><span id="fb-count">Clique sur la page</span><button type="button" id="fb-next" aria-label="Page suivante">→</button></div>
+</div>
+<script>
+(function(){
+var U='https://qgdesindep.fr/wp-content/uploads/2026/12/';
+var G={'fiche-google':'Ta fiche Google qui fait venir des clients','site-qui-ramene-des-clients':'Un site qui te ramène des clients','instagram':'Instagram qui fait venir des clients','prospecter-sans-forcer':'Prospecter sans forcer','trouver-des-clients-chaque-mois':'Trouver des clients chaque mois'};
+var fb=document.getElementById('qg-fb'),book=document.getElementById('fb-book'),prev=document.getElementById('fb-prev'),next=document.getElementById('fb-next'),cnt=document.getElementById('fb-count'),ttl=document.getElementById('fb-title');
+var leaves=[],cur=0,slug='';
+function img(src){return '<img src="'+src+'" alt="">'}
+function build(s){slug=s;ttl.textContent=G[s];var pages=[U+'guide-'+s+'.jpg',U+'apercu-'+s+'-02.jpg',U+'apercu-'+s+'-03.jpg',U+'apercu-'+s+'-04.jpg'];
+var endHtml='<div class="pg front endpg"><div class="h">Envie de la suite ?</div><h3>Reçois le guide complet dans ta boîte</h3><p>Tu viens de voir les premières pages. La suite contient tout le pas à pas.</p><a class="btn b-jaune" href="#" data-guide="'+G[s]+'" style="align-self:flex-start">Je le reçois</a></div><div class="pg back" style="background:var(--creme)"></div>';
+var defs=[[pages[0],pages[1]],[pages[2],pages[3]]];
+book.innerHTML='';leaves=[];
+defs.forEach(function(d){var l=document.createElement('div');l.className='leaf';l.innerHTML='<div class="pg front">'+img(d[0])+'</div><div class="pg back">'+img(d[1])+'</div><div class="curl"></div>';book.appendChild(l);leaves.push(l)});
+var e=document.createElement('div');e.className='leaf';e.innerHTML=endHtml;book.appendChild(e);leaves.push(e);
+leaves.forEach(function(l,i){l.addEventListener('click',function(ev){if(ev.target.closest('[data-guide]'))return;if(l.classList.contains('flip'))go(i);else go(i+1)})});
+book.querySelectorAll('[data-guide]').forEach(bindGuide);
+cur=0;render()}
+function render(){leaves.forEach(function(l,i){var f=i<cur;l.classList.toggle('flip',f);l.style.zIndex=f?(i+1):(leaves.length-i)});
+book.classList.toggle('closed',cur===0);book.classList.toggle('end',false);
+prev.disabled=cur===0;next.disabled=cur>=leaves.length-1;
+cnt.textContent=cur===0?'Clique sur la page pour tourner':(cur>=leaves.length-1?'Fin de l’aperçu':'Page '+(cur*2)+' et '+(cur*2+1))}
+function go(n){cur=Math.max(0,Math.min(leaves.length-1,n));render()}
+prev.addEventListener('click',function(){go(cur-1)});next.addEventListener('click',function(){go(cur+1)});
+function open(s){build(s);fb.classList.add('on');document.body.style.overflow='hidden'}
+function close(){fb.classList.remove('on');document.body.style.overflow=''}
+fb.querySelector('.x').addEventListener('click',close);fb.addEventListener('click',function(e){if(e.target===fb)close()});
+document.addEventListener('keydown',function(e){if(!fb.classList.contains('on'))return;if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1);if(e.key==='Escape')close()});
+var sx=0;book.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});book.addEventListener('touchend',function(e){var dx=e.changedTouches[0].clientX-sx;if(dx<-40)go(cur+1);if(dx>40)go(cur-1)});
+document.querySelectorAll('.qg [data-open]').forEach(function(el){el.addEventListener('click',function(e){e.preventDefault();open(el.dataset.open)})});
+var m=document.getElementById('qg-modal'),t=document.getElementById('qg-modal-title');
+function bindGuide(b){b.addEventListener('click',function(e){e.preventDefault();close();t.textContent=b.dataset.guide;m.classList.add('on')})}
+window.qgBindGuide=bindGuide;
+document.querySelectorAll('.qg .chips button').forEach(function(c){c.addEventListener('click',function(){document.querySelectorAll('.qg .chips button').forEach(function(x){x.classList.toggle('on',x===c)});var f=c.dataset.f;document.querySelectorAll('.qg .guide').forEach(function(g){g.classList.toggle('hide',f!=='all'?g.dataset.k!==f:false)})})});
+})();
 </script>
