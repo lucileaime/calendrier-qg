@@ -305,7 +305,7 @@ body .wp-site-blocks,body .is-layout-constrained,body main{padding:0!important;m
 .qg .tog button{position:relative;z-index:1;border:0;background:transparent;font-family:'Lexend',sans-serif;font-weight:700;font-size:16px;padding:12px 26px;border-radius:999px;cursor:pointer;color:var(--bleu);transition:color .3s}
 .qg .tog button.on{color:var(--creme)}
 .qg .tog .pill2{position:absolute;top:6px;bottom:6px;left:6px;width:50%;background:var(--bleu);border-radius:999px;transition:transform .35s cubic-bezier(.3,1.3,.5,1)}
-.qg .tog.an .pill2{transform:translateX(calc(100% - 12px))}
+.qg .tog .pill2{transform:translateX(calc(100% - 12px))}.qg .tog.an .pill2{transform:none}
 .qg .save{display:inline-block;margin-left:10px;background:var(--jaune);color:var(--bleu);font-family:'Lexend',sans-serif;font-weight:800;font-size:13px;padding:6px 12px;border-radius:999px;transform:rotate(-4deg)}
 .qg .plans .plan{transition:transform .4s,opacity .4s,box-shadow .3s}
 .qg .plans.m .plan.best{opacity:.55;transform:scale(.96)}
@@ -390,6 +390,19 @@ body .wp-site-blocks,body .is-layout-constrained,body main{padding:0!important;m
 .qg .tickets:hover .t3{transform:rotate(-4deg) translate(-24px,10px)}
 .qg .stamp2{position:absolute;right:-14px;top:-18px;background:var(--rose);color:var(--creme);font-family:'Lexend',sans-serif;font-weight:800;font-size:13px;letter-spacing:.1em;padding:10px 14px;border-radius:14px;transform:rotate(12deg);animation:qg-pulse 3.5s ease-in-out infinite}
 @media(max-width:900px){.qg .shop2 .fbox{grid-template-columns:1fr;padding:36px 24px}.qg .tickets{height:340px}.qg .tk-l b{font-size:26px}}
+.qg .ctag{display:grid;grid-template-columns:1.15fr 1fr;gap:50px;align-items:center;position:relative;z-index:2}
+.qg .cta .ticket{background:var(--creme);color:var(--bleu);border-radius:32px;padding:32px;transform:rotate(2deg);box-shadow:0 30px 60px rgba(0,0,0,.18);transition:transform .3s}
+.qg .cta .ticket:hover{transform:rotate(0) translateY(-6px)}
+.qg .cta .ticket small{font-family:'Lexend',sans-serif;font-weight:800;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--rose)}
+.qg .cta .tp{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:8px 0 14px}
+.qg .cta .tp s{font-family:'Lexend',sans-serif;font-size:22px;opacity:.5}
+.qg .cta .tp b{font-family:'Lexend',sans-serif;font-weight:800;font-size:60px;line-height:1}
+.qg .cta .tp span{font-weight:600}
+.qg .cta .ticket ul{margin:0;padding-left:20px;font-size:16px;line-height:1.7}
+.qg .cta .ticket .cd{margin-top:16px;font-family:'Hemis','Lexend',sans-serif;font-size:28px;color:var(--rose)}
+.qg .cta .b-ghost2{background:transparent;color:var(--creme)!important;box-shadow:inset 0 0 0 2px var(--creme)}
+.qg .sec.tryapp{padding:60px 0}
+@media(max-width:900px){.qg .ctag{grid-template-columns:1fr}}
 /* sticky mobile */
 .qg .stick{display:none}
 @media(max-width:900px){
@@ -719,10 +732,19 @@ setTimeout(function(){if(!touched){if(!acts[0].classList.contains('done')){acts[
 <section class="sec cta">
   <img class="d1" src="https://lucileaime.fr/identite/fleur-orange-parme.webp" alt="">
   <img class="d2" src="https://lucileaime.fr/identite/etoile-bleue.webp" alt="">
-  <div class="narrow center">
-    <h2 data-r>Prêt à avancer <span class="h j">dès janvier ?</span></h2>
-    <p data-r="2" style="font-size:20px">Rejoins les membres fondateurs et garde ton tarif pour toujours.</p>
-    <a class="btn b-jaune" href="#tarifs" data-r="3">Je rejoins le QG <span class="ar">↗</span></a>
+  <div class="wrap ctag">
+    <div>
+      <div class="kick" style="color:var(--jaune)" data-r>Ouverture le 4 janvier</div>
+      <h2 data-r>Janvier, le premier mois où <span class="h j">tu ne repousses plus</span></h2>
+      <p data-r="2" style="font-size:19px">Le 4 janvier, tu ouvres l'appli, tu fais ta première action et tu rencontres les autres membres. Le 18 janvier, le tarif fondateur disparaît.</p>
+      <div data-r="3" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:24px"><a class="btn b-jaune" href="#tarifs">Je prends ma place à l'année <span class="ar">↗</span></a><a class="btn b-ghost2" href="#tarifs">Je préfère au mois</a></div>
+    </div>
+    <div class="ticket" data-r="2" data-tilt>
+      <small>Membre fondateur · à l'année</small>
+      <div class="tp"><s>290 €</s><b>199 €</b><span>/an, gardé à vie</span></div>
+      <ul><li>Plus de 3 mois offerts</li><li>Une masterclass d’expert par trimestre</li><li>2 mises en avant par an dans le Mag et sur les réseaux du QG</li></ul>
+      <div class="cd">Jusqu'au 17 janvier</div>
+    </div>
   </div>
 </section>
 
@@ -754,24 +776,9 @@ setTimeout(function(){if(!touched){if(!acts[0].classList.contains('done')){acts[
       <div data-r="3"><p class="small" style="margin:18px 0 0;font-family:'Lexend',sans-serif;font-weight:700;color:var(--bleu)">Le tarif fondateur se termine dans</p>
       <div class="count" data-deadline="2027-01-18T00:00:00+01:00"><div><b data-u="j">0</b><span>jours</span></div><div><b data-u="h">0</b><span>heures</span></div><div><b data-u="m">0</b><span>min</span></div><div><b data-u="s">0</b><span>sec</span></div></div></div>
     </div>
-    <div class="center"><div class="tog an"><span class="pill2"></span><button data-p="mois" type="button">Au mois</button><button class="on" data-p="an" type="button">À l'année</button></div><span class="save">89 € d'économie + 2 mises en avant par an</span></div>
+    <div class="center"><div class="tog an"><span class="pill2"></span><button class="on" data-p="an" type="button">À l'année</button><button data-p="mois" type="button">Au mois</button></div><span class="save">89 € d'économie + 2 mises en avant par an</span></div>
     <div class="plans">
-      <div class="plan" data-r>
-        <h3>Au mois</h3>
-        <p style="margin:0">Pour commencer à ton rythme.</p>
-        <div class="amount"><s>29 €</s>24 €<small> /mois</small></div>
-        <p style="font-size:15px;margin:0">Ton prix à vie · Sans engagement</p>
-        <ul>
-          <li>Des guides et des outils dès ton arrivée</li>
-          <li>L'appli qui t'accompagne chaque jour, dès janvier</li>
-          <li>1 live par mois et son replay</li>
-          <li>L'annuaire et la communauté</li>
-          <li>Une masterclass d’expert par trimestre, minimum</li>
-          <li>Tarifs membres sur les formations et accompagnements</li>
-        </ul>
-        <a class="btn b-bleu" href="#tarifs">Je rejoins le QG <span class="ar">↗</span></a>
-      </div>
-      <div class="plan best" data-r="2">
+      <div class="plan best" data-r>
         <span class="tg">LE PLUS AVANTAGEUX</span>
         <h3>À l'année</h3>
         <p style="margin:0">Pour t'engager sur toute l'année, au meilleur prix.</p>
@@ -787,6 +794,22 @@ setTimeout(function(){if(!touched){if(!acts[0].classList.contains('done')){acts[
           <li><b>Bonus fondateur à l’année : 2 mises en avant par an dans le Mag et sur les réseaux du QG des indép’</b></li>
         </ul>
         <a class="btn b-jaune" href="#tarifs">Je rejoins le QG <span class="ar">↗</span></a>
+      </div>
+    
+      <div class="plan" data-r="2">
+        <h3>Au mois</h3>
+        <p style="margin:0">Pour commencer à ton rythme.</p>
+        <div class="amount"><s>29 €</s>24 €<small> /mois</small></div>
+        <p style="font-size:15px;margin:0">Ton prix à vie · Sans engagement</p>
+        <ul>
+          <li>Des guides et des outils dès ton arrivée</li>
+          <li>L'appli qui t'accompagne chaque jour, dès janvier</li>
+          <li>1 live par mois et son replay</li>
+          <li>L'annuaire et la communauté</li>
+          <li>Une masterclass d’expert par trimestre, minimum</li>
+          <li>Tarifs membres sur les formations et accompagnements</li>
+        </ul>
+        <a class="btn b-bleu" href="#tarifs">Je rejoins le QG <span class="ar">↗</span></a>
       </div>
     </div>
     <div class="narrow center">
