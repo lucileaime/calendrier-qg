@@ -1,0 +1,569 @@
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;500;600&family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:'Hemis';src:url('/wp-content/uploads/2026/12/Hemis.otf') format('opentype');font-display:swap}
+html,body{overflow-x:hidden}
+body{background:#FFF5E3;margin:0}
+body .wp-site-blocks,body .is-layout-constrained,body main{padding:0!important;margin-top:0!important;margin-bottom:0!important;max-width:none!important}
+.qg{--bleu:#0038FF;--rose:#FF008F;--jaune:#FFED00;--orange:#F72900;--parme:#E8D4FF;--creme:#FFF5E3;--noir:#16161D;--rose-l:#FFE3F1;--orange-l:#FFE6DE;width:100vw;max-width:100vw!important;margin-left:calc(50% - 50vw)!important;font-family:'Epilogue',Arial,sans-serif;color:var(--noir);line-height:1.6;font-size:18px;background:var(--creme)}
+.qg *{box-sizing:border-box}
+.qg img{max-width:100%;height:auto;display:block}
+.qg a{color:inherit}
+.qg h1,.qg h2,.qg h3{font-family:'Lexend',Arial,sans-serif;font-weight:700;line-height:1.08;letter-spacing:-.02em;margin:0 0 20px;color:var(--noir)}
+.qg h1{font-size:clamp(42px,6vw,78px);color:var(--bleu)}
+.qg h2{font-size:clamp(34px,4.6vw,60px)}
+.qg h3{font-size:24px;line-height:1.2;margin-bottom:8px;letter-spacing:-.01em}
+.qg .h{font-family:'Hemis','Lexend',Arial,sans-serif;font-weight:400;letter-spacing:0;color:var(--rose)}
+.qg .h.o{color:var(--orange)}.qg .h.b{color:var(--bleu)}.qg .h.j{color:var(--jaune)}
+.qg p{margin:0 0 14px}
+.qg .wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+.qg .narrow{max-width:780px;margin:0 auto}
+.qg .center{text-align:center}
+.qg .sec{padding:110px 0;position:relative}
+.qg .kick{font-family:'Lexend',Arial,sans-serif;font-weight:700;letter-spacing:.16em;font-size:13px;text-transform:uppercase;color:var(--bleu);margin-bottom:18px}
+.qg .btn{display:inline-flex;align-items:center;gap:12px;font-family:'Lexend',Arial,sans-serif;font-weight:700;font-size:17px;padding:18px 30px;border-radius:999px;text-decoration:none;transition:transform .2s,background .2s,box-shadow .2s;cursor:pointer;border:0}
+.qg .btn:hover{transform:translateY(-3px)}
+.qg .btn .ar{transition:transform .2s;display:inline-block}
+.qg .btn:hover .ar{transform:translate(3px,-3px)}
+.qg .b-bleu{background:var(--bleu);color:var(--creme)!important}.qg .b-bleu:hover{background:var(--rose)}
+.qg .b-rose{background:var(--rose);color:var(--creme)!important}.qg .b-rose:hover{background:var(--bleu)}
+.qg .b-jaune{background:var(--jaune);color:var(--bleu)!important}.qg .b-jaune:hover{background:var(--creme)}
+.qg .pill{display:inline-block;font-family:'Lexend',Arial,sans-serif;font-weight:700;font-size:14px;padding:10px 18px;border-radius:999px}
+/* reveal */
+.qg [data-r]{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.qg [data-r].in{opacity:1;transform:none}
+.qg [data-r="2"]{transition-delay:.12s}.qg [data-r="3"]{transition-delay:.24s}.qg [data-r="4"]{transition-delay:.36s}
+/* animations */
+@keyframes qg-blob{0%{border-radius:42% 58% 36% 64%/58% 39% 61% 42%;transform:translate(-6px,4px) rotate(3deg) scale(.98)}50%{border-radius:58% 42% 55% 45%/42% 58% 42% 58%}100%{border-radius:36% 64% 48% 52%/50% 44% 56% 50%;transform:translate(6px,-4px) rotate(-3deg) scale(1.02)}}
+@keyframes qg-float{0%,100%{transform:translate(0,0) rotate(-8deg)}50%{transform:translate(8px,-12px) rotate(-2deg)}}
+@keyframes qg-spin{100%{transform:rotate(360deg)}}
+@keyframes qg-pulse{0%,100%{transform:rotate(9deg) scale(1)}50%{transform:rotate(16deg) scale(1.12)}}
+@keyframes qg-ticker{100%{transform:translateX(-50%)}}
+@keyframes qg-word{0%,28%{transform:translateY(0)}33%,61%{transform:translateY(-1.1em)}66%,94%{transform:translateY(-2.2em)}100%{transform:translateY(-3.3em)}}
+@keyframes qg-bob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-8px) rotate(3deg)}}
+/* nav */
+.qg .nav{position:sticky;top:0;z-index:50;background:rgba(255,245,227,.92);backdrop-filter:blur(10px)}
+.qg .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:84px}
+.qg .nav .logo{width:92px}
+.qg .nav nav{display:flex;align-items:center;gap:30px;font-family:'Lexend',Arial,sans-serif;font-weight:600;font-size:15px}
+.qg .nav nav a{text-decoration:none;color:var(--bleu)}
+.qg .nav nav a.lk:hover{color:var(--rose)}
+.qg .nav .btn{padding:13px 22px;font-size:15px}
+/* hero */
+.qg .hero{padding:60px 0 120px;overflow:hidden}
+.qg .hero .wrap{display:grid;grid-template-columns:1.15fr 1fr;gap:40px;align-items:center}
+@keyframes qg-fade{0%,4%{opacity:0;transform:translateY(6px)}9%,30%{opacity:1;transform:none}35%,100%{opacity:0;transform:translateY(-6px)}}
+.qg .cycle{display:inline-grid;vertical-align:baseline;margin-left:4px}
+.qg .cycle i{grid-area:1/1;font-style:normal;font-family:'Hemis','Lexend',sans-serif;font-weight:400;color:var(--rose);font-size:1.45em;line-height:1;opacity:0;animation:qg-fade 7.5s ease-in-out infinite}
+.qg .cycle i:nth-child(2){animation-delay:2.5s}.qg .cycle i:nth-child(3){animation-delay:5s}
+.qg .hero .lead{font-size:20px;max-width:560px;margin:24px 0 34px}
+.qg .hero .note{font-size:15px;margin-top:20px;display:flex;align-items:center;gap:10px}
+.qg .dot{width:10px;height:10px;border-radius:50%;background:var(--rose);display:inline-block}
+.qg .visual{position:relative;max-width:470px;margin:0 auto;aspect-ratio:1/1.08;width:100%}
+.qg .visual .blob{position:absolute;inset:6% 4% 2% 8%;background:var(--parme);animation:qg-blob 8s ease-in-out infinite alternate}
+.qg .visual .ph{position:absolute;inset:0 6% 6% 2%;overflow:hidden;border-radius:46% 54% 48% 52%/52% 46% 54% 48%;animation:qg-blob 10s ease-in-out infinite alternate-reverse}
+.qg .visual .ph img{width:100%;height:100%;object-fit:cover}
+.qg .visual .wing{position:absolute;width:30%;left:-10%;top:12%;animation:qg-float 5.5s ease-in-out infinite}
+.qg .visual .star{position:absolute;width:20%;right:-2%;top:-4%;animation:qg-spin 9s linear infinite}
+.qg .visual .burst{position:absolute;width:30%;right:-6%;bottom:-2%;animation:qg-pulse 5.5s ease-in-out infinite}
+.qg .badge-f{position:absolute;left:4%;bottom:6%;background:#fff;border-radius:20px;padding:14px 18px;font-family:'Lexend',Arial,sans-serif;font-weight:700;font-size:14px;color:var(--bleu);box-shadow:0 14px 30px rgba(0,56,255,.12);animation:qg-bob 4.5s ease-in-out infinite}
+.qg .badge-f small{display:block;color:var(--noir);font-weight:500;font-family:'Epilogue',Arial,sans-serif}
+/* ticker */
+.qg .ticker{background:var(--bleu);color:var(--jaune);overflow:hidden;padding:22px 0;transform:rotate(-1.5deg);margin:-30px -2vw 0;width:104vw}
+.qg .ticker .track{display:flex;width:max-content;animation:qg-ticker 40s linear infinite}
+.qg .ticker span{font-family:'Lexend',Arial,sans-serif;font-weight:700;font-size:26px;white-space:nowrap;padding:0 22px;display:flex;align-items:center;gap:44px}
+.qg .ticker span b{font-family:'Hemis','Lexend',sans-serif;font-weight:400;color:var(--creme)}
+/* stats */
+.qg .stats{padding:90px 0 40px}
+.qg .stats .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+.qg .stat{background:#fff;border-radius:28px;padding:34px 30px;text-align:center}
+.qg .stat .n{font-family:'Lexend',Arial,sans-serif;font-weight:800;font-size:64px;line-height:1;color:var(--bleu)}
+.qg .stat:nth-child(2) .n{color:var(--rose)}.qg .stat:nth-child(3) .n{color:var(--orange)}
+.qg .stat p{margin:10px 0 0;font-size:16px}
+/* pain */
+.qg .pain .wrap{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:start}
+.qg .pain .col{background:#fff;border-radius:28px;padding:40px}
+.qg .pain .col p{font-size:19px}
+.qg .punch{font-family:'Lexend',Arial,sans-serif;font-weight:700;font-size:26px;line-height:1.25;color:var(--bleu);margin-top:30px}
+.qg .punch .h{font-size:1.15em}
+/* pillars */
+.qg .pillars{background:var(--parme);border-radius:56px;margin:0 16px}
+.qg .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:56px}
+.qg .card{border-radius:30px;padding:38px 32px;position:relative;transition:transform .3s,box-shadow .3s;background:#fff}
+.qg .card:hover{transform:translateY(-8px);box-shadow:0 24px 40px rgba(0,56,255,.12)}
+.qg .card .no{font-family:'Lexend',Arial,sans-serif;font-weight:800;color:var(--rose);font-size:18px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center}
+.qg .card .no img{width:58px;animation:qg-bob 5s ease-in-out infinite}
+.qg .card h3{color:var(--bleu)}
+/* inclus */
+.qg .incl .grid2{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:56px}
+.qg .incl .item{border-radius:30px;padding:36px 34px;transition:transform .3s}
+.qg .incl .item:hover{transform:translateY(-6px) rotate(-.5deg)}
+.qg .incl .item:nth-child(1){background:var(--rose-l)}.qg .incl .item:nth-child(2){background:var(--orange-l)}
+.qg .incl .item:nth-child(3){background:var(--orange-l)}.qg .incl .item:nth-child(4){background:var(--rose-l)}
+.qg .incl .item h3{color:var(--bleu)}
+.qg .incl .item .tag{font-family:'Lexend',Arial,sans-serif;font-weight:800;color:var(--rose);font-size:16px;margin-bottom:12px}
+/* year */
+.qg .year{background:var(--bleu);color:var(--creme);overflow:hidden}
+.qg .year h2{color:var(--creme)}
+.qg .year .kick{color:var(--jaune)}
+.qg .year .deco1{position:absolute;width:150px;right:6%;top:60px;animation:qg-spin 14s linear infinite;opacity:.95}
+.qg .steps{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:26px;margin-top:70px}
+.qg .steps .line{position:absolute;top:26px;left:0;height:4px;background:rgba(255,245,227,.25);width:100%;border-radius:4px}
+.qg .steps .line i{display:block;height:100%;width:0;background:var(--jaune);border-radius:4px;transition:width 2.2s cubic-bezier(.4,0,.2,1)}
+.qg .steps.in .line i{width:100%}
+.qg .step{position:relative;padding-top:70px}
+.qg .step .pt{position:absolute;top:10px;left:0;width:36px;height:36px;border-radius:50%;background:var(--jaune);color:var(--bleu);font-family:'Lexend',Arial,sans-serif;font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center}
+.qg .step .when{font-family:'Hemis','Lexend',sans-serif;color:var(--jaune);font-size:28px;line-height:1;margin-bottom:10px}
+.qg .step h3{color:var(--creme);font-size:22px}
+.qg .step p{color:rgba(255,245,227,.88);font-size:16px}
+/* plus */
+.qg .plus .grid3 .card{text-align:left;background:#fff}
+.qg .plus .card img.pi{width:64px;margin-bottom:18px}
+/* cta */
+.qg .cta{background:var(--rose);color:var(--creme);border-radius:56px;margin:0 16px;overflow:hidden}
+.qg .cta h2{color:var(--creme)}
+.qg .cta .d1{position:absolute;width:120px;left:6%;top:40px;animation:qg-pulse 5s ease-in-out infinite}
+.qg .cta .d2{position:absolute;width:110px;right:7%;bottom:40px;animation:qg-float 6s ease-in-out infinite}
+/* lucile */
+.qg .me .wrap{display:grid;grid-template-columns:1fr 1.2fr;gap:70px;align-items:center}
+.qg .me .visual{aspect-ratio:1/1.15}
+.qg .me .chips{display:flex;gap:10px;margin-bottom:22px;flex-wrap:wrap}
+.qg .sign{font-family:'Hemis','Lexend',sans-serif;color:var(--rose);font-size:34px;margin-top:18px;line-height:1}
+.qg .sign small{display:block;font-family:'Epilogue',Arial,sans-serif;color:var(--noir);font-size:15px;margin-top:8px}
+/* price */
+.qg .price{background:var(--parme);border-radius:56px;margin:0 16px}
+.qg .count{display:inline-flex;gap:10px;margin:10px 0 0}
+.qg .count div{background:#fff;border-radius:18px;padding:12px 16px;min-width:78px;text-align:center}
+.qg .count b{display:block;font-family:'Lexend',Arial,sans-serif;font-weight:800;font-size:30px;color:var(--rose);line-height:1}
+.qg .count span{font-size:12px;text-transform:uppercase;letter-spacing:.1em}
+.qg .plans{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin:56px auto 0;max-width:940px}
+.qg .plan{background:#fff;border-radius:32px;padding:42px 36px;display:flex;flex-direction:column;transition:transform .3s,box-shadow .3s;position:relative}
+.qg .plan:hover{transform:translateY(-8px);box-shadow:0 26px 44px rgba(0,56,255,.14)}
+.qg .plan.best{background:var(--bleu);color:var(--creme)}
+.qg .plan.best h3,.qg .plan.best .amount{color:var(--creme)}
+.qg .plan .tg{position:absolute;top:-16px;right:28px;background:var(--jaune);color:var(--bleu);font-family:'Lexend',Arial,sans-serif;font-weight:800;font-size:13px;letter-spacing:.08em;padding:8px 16px;border-radius:999px;transform:rotate(3deg)}
+.qg .plan h3{color:var(--bleu)}
+.qg .amount{font-family:'Lexend',Arial,sans-serif;font-weight:800;font-size:58px;color:var(--bleu);line-height:1;margin:18px 0 8px}
+.qg .amount s{font-size:24px;font-weight:500;opacity:.55;margin-right:8px}
+.qg .amount small{font-size:18px;font-weight:600}
+.qg .plan ul{list-style:none;padding:0;margin:22px 0 30px;flex:1}
+.qg .plan li{padding-left:30px;position:relative;margin-bottom:10px}
+.qg .plan li::before{content:'';position:absolute;left:0;top:7px;width:16px;height:16px;border-radius:50%;background:var(--rose)}
+.qg .plan.best li::before{background:var(--jaune)}
+.qg .plan .btn{justify-content:center}
+.qg .tva{font-size:14px;margin-top:26px}
+/* shop */
+.qg .shop .box{background:#fff;border-radius:40px;padding:60px;display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center;position:relative;overflow:hidden}
+.qg .shop .box img.fl{width:220px;margin:0 auto;animation:qg-pulse 6s ease-in-out infinite}
+/* faq */
+.qg details{background:#fff;border-radius:22px;padding:22px 28px;margin-bottom:14px}
+.qg summary{font-family:'Lexend',Arial,sans-serif;font-weight:700;font-size:19px;cursor:pointer;color:var(--bleu);list-style:none;display:flex;justify-content:space-between;gap:20px}
+.qg summary::-webkit-details-marker{display:none}
+.qg summary::after{content:'+';color:var(--rose);font-size:28px;line-height:.8;transition:transform .25s}
+.qg details[open] summary::after{transform:rotate(45deg)}
+.qg details p{margin:14px 0 0}
+/* final */
+.qg .final{background:var(--bleu);color:var(--creme);overflow:hidden}
+.qg .final h2{color:var(--creme)}
+.qg .final .opts{display:grid;grid-template-columns:1fr 1fr;gap:22px;max-width:860px;margin:40px auto}
+.qg .final .opt{border-radius:28px;padding:30px;text-align:left}
+.qg .final .opt.a{background:rgba(255,245,227,.12)}
+.qg .final .opt.b{background:var(--rose)}
+.qg .final .opt h3{color:var(--creme)}
+.qg .final .d1{position:absolute;width:130px;right:5%;top:50px;animation:qg-spin 12s linear infinite}
+.qg .final .d2{position:absolute;width:120px;left:4%;bottom:40px;animation:qg-float 6s ease-in-out infinite}
+.qg .foot{background:var(--noir);color:var(--creme);padding:50px 0;font-size:15px}
+.qg .foot .wrap{display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap}
+.qg .foot img{width:100px}
+.qg .foot a{color:var(--creme);text-decoration:none;margin-right:18px}
+.qg .foot a:hover{color:var(--jaune)}
+.qg .metiers{padding:20px 0 110px;text-align:center}
+.qg .cloud{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;max-width:860px;margin:40px auto 0}
+.qg .cloud span{font-family:'Lexend',Arial,sans-serif;font-weight:700;font-size:20px;padding:14px 26px;border-radius:999px;animation:qg-bob 5s ease-in-out infinite}
+.qg .cloud span:nth-child(5n+1){background:var(--bleu);color:var(--creme)}
+.qg .cloud span:nth-child(5n+2){background:var(--jaune);color:var(--bleu);animation-delay:-1s}
+.qg .cloud span:nth-child(5n+3){background:var(--rose);color:var(--creme);animation-delay:-2s}
+.qg .cloud span:nth-child(5n+4){background:var(--parme);color:var(--bleu);animation-delay:-3s}
+.qg .cloud span:nth-child(5n){background:var(--orange);color:var(--creme);animation-delay:-4s}
+
+/* scribble underline */
+.qg .scrib{position:relative;display:inline-block;white-space:nowrap}
+.qg .scrib svg{position:absolute;left:0;bottom:-.12em;width:100%;height:.28em;overflow:visible}
+.qg .scrib path{fill:none;stroke:var(--jaune);stroke-width:6;stroke-linecap:round;stroke-dasharray:340;stroke-dashoffset:340;transition:stroke-dashoffset 1.2s .5s cubic-bezier(.6,0,.2,1)}
+.qg .in .scrib path,.qg .scrib.in path,.qg [data-r].in .scrib path{stroke-dashoffset:0}
+.qg .pain .scrib path{stroke:var(--rose)}
+/* pain v2 */
+.qg .coaster{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:60px;margin:60px auto 0;max-width:1000px;min-height:300px}
+.qg .coaster .wave{position:absolute;left:-4%;top:30px;width:108%;height:240px;z-index:0;pointer-events:none}
+.qg .coaster .wave path{fill:none;stroke:var(--bleu);stroke-width:5;stroke-linecap:round;stroke-dasharray:1600;stroke-dashoffset:1600;transition:stroke-dashoffset 2.4s cubic-bezier(.5,0,.2,1)}
+.qg .coaster.in .wave path{stroke-dashoffset:0}
+.qg .month{position:relative;z-index:1;border-radius:32px;padding:38px 36px;transition:transform .25s ease-out}
+.qg .m1{background:var(--orange);color:var(--creme);transform:rotate(-3deg);margin-top:0}
+.qg .m2{background:var(--parme);color:var(--bleu);transform:rotate(2.5deg);margin-top:90px}
+.qg .mlab{font-family:'Hemis','Lexend',sans-serif;font-size:42px;line-height:1;margin-bottom:18px}
+.qg .m1 .mlab{color:var(--jaune)}
+.qg .month .pop{font-family:'Lexend',Arial,sans-serif;font-weight:600;font-size:20px;line-height:1.35;margin:0 0 10px;opacity:0;transform:translateY(14px) scale(.96);transition:opacity .5s,transform .5s cubic-bezier(.3,1.6,.5,1)}
+.qg .coaster.in .pop{opacity:1;transform:none}
+.qg .coaster.in .m1 .pop:nth-of-type(1){transition-delay:.6s}.qg .coaster.in .m1 .pop:nth-of-type(2){transition-delay:.9s}
+.qg .coaster.in .m2 .pop:nth-of-type(1){transition-delay:1.4s}.qg .coaster.in .m2 .pop:nth-of-type(2){transition-delay:1.7s}
+.qg .buts{max-width:760px;margin:70px auto 0}
+.qg .buts p{font-size:20px;display:flex;gap:16px;align-items:flex-start;margin-bottom:16px}
+.qg .buts .x{flex:none;width:34px;height:34px;border-radius:50%;background:var(--rose);color:var(--creme);display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700}
+.qg .pain .punch{font-size:clamp(26px,3.2vw,38px);max-width:900px;margin:60px auto 0;color:var(--bleu)}
+/* pillars v2 */
+.qg .pil{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin-top:70px;perspective:1000px}
+.qg .pcard{position:relative;border-radius:34px;padding:44px 34px 38px;overflow:hidden;transition:transform .25s ease-out,box-shadow .3s;transform-style:preserve-3d}
+.qg .pcard .big{position:absolute;right:-10px;top:-40px;font-family:'Hemis','Lexend',sans-serif;font-size:220px;line-height:1;opacity:.22;pointer-events:none}
+.qg .pcard img{width:78px;margin-bottom:24px;animation:qg-bob 5s ease-in-out infinite;position:relative}
+.qg .pcard h3{font-size:27px;position:relative}
+.qg .pcard p{position:relative;margin:0;font-size:17px}
+.qg .c1{background:var(--bleu);color:var(--creme)}.qg .c1 h3{color:var(--jaune)}.qg .c1 .big{color:var(--creme)}
+.qg .c2{background:var(--rose);color:var(--creme)}.qg .c2 h3{color:var(--creme)}.qg .c2 .big{color:var(--jaune)}
+.qg .c3{background:var(--jaune);color:var(--bleu)}.qg .c3 h3{color:var(--bleu)}.qg .c3 .big{color:var(--rose)}
+.qg .pil [data-r]{transform:translateY(60px) rotate(-6deg)}
+.qg .pil [data-r="2"]{transform:translateY(80px) rotate(5deg)}
+.qg .pil [data-r].in{transform:none}
+.qg .pcard:hover{box-shadow:0 30px 50px rgba(22,22,29,.18)}
+/* metiers v2 */
+.qg .metiers{padding:30px 0 120px;overflow:hidden}
+.qg .typer{font-size:clamp(34px,5vw,64px)}
+.qg .tw{display:inline-flex;align-items:baseline}
+.qg .tw .h{font-size:1.2em;color:var(--rose)}
+.qg .caret{display:inline-block;width:4px;height:.9em;background:var(--bleu);margin-left:6px;animation:qg-blink .8s steps(1) infinite;align-self:center}
+@keyframes qg-blink{50%{opacity:0}}
+.qg .mq{margin-top:56px;display:flex;flex-direction:column;gap:14px}
+.qg .mrow{overflow:hidden;white-space:nowrap}
+.qg .mtrack{display:inline-flex;align-items:center;width:max-content;animation:qg-ticker 60s linear infinite}
+.qg .r2 .mtrack{animation-direction:reverse;animation-duration:70s}
+.qg .mtrack b{font-family:'Lexend',Arial,sans-serif;font-weight:800;font-size:clamp(36px,5vw,64px);text-transform:lowercase;padding:0 26px;-webkit-text-stroke:2px var(--bleu);color:transparent;transition:color .25s}
+.qg .r2 .mtrack b{-webkit-text-stroke-color:var(--rose)}
+.qg .mtrack b:nth-child(4n+1){color:var(--bleu);-webkit-text-stroke:0}
+.qg .r2 .mtrack b:nth-child(4n+3){color:var(--rose);-webkit-text-stroke:0}
+.qg .mtrack b:hover{color:var(--jaune)}
+.qg .mtrack i{font-style:normal;color:var(--orange);font-size:30px}
+@media(max-width:900px){.qg .coaster,.qg .pil{grid-template-columns:1fr;gap:28px}.qg .m2{margin-top:0}.qg .coaster .wave{display:none}}
+/* sticky mobile */
+.qg .stick{display:none}
+@media(max-width:900px){
+.qg{font-size:17px}
+.qg .sec{padding:76px 0}
+.qg .nav nav a.lk{display:none}
+.qg .hero .wrap,.qg .pain .wrap,.qg .me .wrap,.qg .shop .box,.qg .plans,.qg .incl .grid2,.qg .final .opts{grid-template-columns:1fr}
+.qg .grid3,.qg .stats .wrap{grid-template-columns:1fr}
+.qg .steps{grid-template-columns:1fr 1fr;gap:10px 20px}
+.qg .steps .line{display:none}
+.qg .hero{padding-top:30px;text-align:center}
+.qg .hero .lead{margin-left:auto;margin-right:auto}
+.qg .hero .note{justify-content:center}
+.qg .pillars,.qg .cta,.qg .price{border-radius:36px;margin:0 8px}
+.qg .shop .box{padding:36px 26px}
+.qg .stick{display:block;position:fixed;left:12px;right:12px;bottom:12px;z-index:60}
+.qg .stick .btn{width:100%;justify-content:center;box-shadow:0 10px 30px rgba(0,0,0,.2)}
+.qg .year .deco1,.qg .cta .d1,.qg .final .d2{display:none}
+}
+@media(prefers-reduced-motion:reduce){.qg *{animation:none!important;transition:none!important}.qg [data-r]{opacity:1;transform:none}}
+</style>
+
+<div class="qg">
+
+<header class="nav">
+  <div class="wrap">
+    <a href="/"><img class="logo" src="https://qgdesindep.fr/wp-content/uploads/2026/12/logo-QG-des-indep-rose.png" alt="Le QG des indép'"></a>
+    <nav>
+      <a class="lk" href="/le-qg/">Le QG</a>
+      <a class="lk" href="/atelier/">L'atelier</a>
+      <a class="lk" href="/annuaire/">L'annuaire</a>
+      <a class="lk" href="/membres/">Espace membres</a>
+      <a class="btn b-bleu" href="/le-qg/#tarifs">Je rejoins le QG <span class="ar">↗</span></a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <div class="kick" data-r>Communication · Prospection · Vente</div>
+      <h1 data-r="2">Trouve des clients chaque mois, <span class="h">une action à la fois</span></h1>
+      <p class="lead" data-r="3">Le QG, c'est l'endroit où les indépendants progressent, deviennent autonomes en communication, en prospection et en vente, et se recommandent entre eux. Quel que soit ton métier.</p>
+      <div data-r="4">
+        <a class="btn b-rose" href="#tarifs">Je rejoins le QG <span class="ar">↗</span></a>
+        <p class="note"><span class="dot"></span>Ouverture aux membres fondateurs le 4 janvier · Sans engagement</p>
+      </div>
+    </div>
+    <div class="visual" data-r="2">
+      <div class="blob"></div>
+      <div class="ph"><img src="https://lucileaime.fr/brand-v2/lucile-creative.webp" alt="Lucile Aime, fondatrice du QG des indép'"></div>
+      <img class="wing" src="https://lucileaime.fr/identite/aile-bleue.webp" alt="">
+      <img class="star" src="https://lucileaime.fr/identite/etoile-jaune.webp" alt="">
+      <img class="burst" src="https://lucileaime.fr/identite/fleur-orange.webp" alt="">
+      <div class="badge-f">Le QG pour <span class="cycle"><i>vendre</i><i>briller</i><i>avancer</i></span><small>toute l'année</small></div>
+    </div>
+  </div>
+</section>
+
+<div class="ticker" aria-hidden="true"><div class="track">
+  <span>Communication <b>✦</b> Prospection <b>✦</b> Vente <b>✦</b> Annuaire des membres <b>✦</b> Un live par mois <b>✦</b> L'appli dans ta poche <b>✦</b> Entraide <b>✦</b></span>
+  <span>Communication <b>✦</b> Prospection <b>✦</b> Vente <b>✦</b> Annuaire des membres <b>✦</b> Un live par mois <b>✦</b> L'appli dans ta poche <b>✦</b> Entraide <b>✦</b></span>
+</div></div>
+
+<section class="stats">
+  <div class="wrap">
+    <div class="stat" data-r><div class="n"><span data-count="40">0</span>+</div><p>indépendants ont ouvert le calendrier de l'avent</p></div>
+    <div class="stat" data-r="2"><div class="n"><span data-count="100">0</span>+</div><p>clients accompagnés par Lucile</p></div>
+    <div class="stat" data-r="3"><div class="n"><span data-count="11">0</span> ans</div><p>de développement commercial sur le terrain</p></div>
+  </div>
+</section>
+
+<section class="sec pain">
+  <div class="wrap">
+    <div class="center narrow">
+      <div class="kick" data-r>Tu te reconnais ?</div>
+      <h2 data-r="2">Un mois débordé, <span class="h o scrib">un mois à vide<svg viewBox="0 0 300 20" preserveAspectRatio="none"><path d="M3 14 C60 4,120 20,180 9 S270 6,297 12"/></svg></span></h2>
+    </div>
+    <div class="coaster" data-r>
+      <svg class="wave" viewBox="0 0 1000 220" preserveAspectRatio="none"><path d="M0 170 C120 170,150 30,260 30 S400 190,520 190 S660 20,780 30 S900 180,1000 150"/></svg>
+      <div class="month m1" data-tilt>
+        <div class="mlab">Le mois débordé</div>
+        <p class="pop">Un mois, tu n'as plus le temps de rien.</p>
+        <p class="pop">Pas une minute pour penser à la suite.</p>
+      </div>
+      <div class="month m2" data-tilt>
+        <div class="mlab">Le mois d'après</div>
+        <p class="pop">C'est le vide. Plus de clients en vue,</p>
+        <p class="pop">et tu ne sais pas par où commencer.</p>
+      </div>
+    </div>
+    <div class="buts" data-r>
+      <p><span class="x">✕</span>Tu n'as pas le budget pour déléguer ta com, ni pour te faire accompagner en individuel.</p>
+      <p><span class="x">✕</span>Et une formation de plus, tu sais déjà qu'elle finira dans un dossier.</p>
+    </div>
+    <p class="punch center" data-r>Il ne te manque pas d'informations.<br>Il te manque <span class="h scrib">un endroit<svg viewBox="0 0 300 20" preserveAspectRatio="none"><path d="M3 14 C60 4,120 20,180 9 S270 6,297 12"/></svg></span> où avancer, chaque mois, sur une seule chose.</p>
+  </div>
+</section>
+
+<section class="sec pillars" id="qg">
+  <div class="wrap">
+    <div class="narrow center">
+      <div class="kick" data-r>Le QG des indép'</div>
+      <h2 data-r="2">Bien plus qu'une formation :<br><span class="h scrib">ton QG pour l'année<svg viewBox="0 0 300 20" preserveAspectRatio="none"><path d="M3 14 C60 4,120 20,180 9 S270 6,297 12"/></svg></span></h2>
+      <p data-r="3">Le QG, c'est l'endroit où tu progresses, où tu deviens autonome et où tu développes de vraies compétences en communication, en prospection et en vente. Dès ton arrivée : des guides, des conseils et des outils qui fonctionnent.</p>
+    </div>
+    <div class="pil">
+      <div class="pcard c1" data-r data-tilt><div class="big">1</div><img src="https://lucileaime.fr/identite/picto-intelligence-artificielle.svg" alt=""><h3>Une appli qui t'accompagne</h3><p>Chaque jour, elle te guide dans tes actions de com, de prospection et de vente. Dans ta poche, dès janvier.</p></div>
+      <div class="pcard c2" data-r="2" data-tilt><div class="big">2</div><img src="https://lucileaime.fr/identite/picto-formation.svg" alt=""><h3>Passer à l'action</h3><p>Un live par mois pour appliquer ensemble, arrêter de repousser et ne plus avancer en solo.</p></div>
+      <div class="pcard c3" data-r="3" data-tilt><div class="big">3</div><img src="https://lucileaime.fr/identite/picto-community.svg" alt=""><h3>Te faire recommander</h3><p>L'annuaire des membres et l'entraide au quotidien : les autres pensent à toi quand un client cherche ton métier.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="metiers">
+  <div class="wrap center">
+    <div class="kick" data-r>Pour tous les métiers</div>
+    <h2 class="typer" data-r="2">Tu es <span class="tw"><span class="h" data-words='["coiffeuse", "artisan", "coach", "photographe", "naturopathe", "fleuriste", "courtier", "créatrice de bougies", "graphiste", "réflexologue", "esthéticienne", "couvreur", "assistante freelance", "traiteur", "prof de yoga", "architecte d'intérieur", "voix-off", "vidéaste", "plombier", "rédactrice", "coach sportif", "céramiste", "électricien", "sophrologue", "décoratrice", "boulangère", "consultante", "paysagiste", "styliste", "ostéopathe"]'>coiffeuse</span><span class="caret"></span></span> ?<br>Le QG est fait pour toi.</h2>
+    <p class="narrow" data-r="3">Chaque outil est pensé pour tous les indépendants, pas seulement pour les prestataires de services.</p>
+  </div>
+  <div class="mq" aria-hidden="true">
+    <div class="mrow r1"><div class="mtrack"><b>coiffeuse</b><i>✦</i><b>artisan</b><i>✦</i><b>coach</b><i>✦</i><b>photographe</b><i>✦</i><b>naturopathe</b><i>✦</i><b>fleuriste</b><i>✦</i><b>courtier</b><i>✦</i><b>créatrice de bougies</b><i>✦</i><b>graphiste</b><i>✦</i><b>réflexologue</b><i>✦</i><b>esthéticienne</b><i>✦</i><b>couvreur</b><i>✦</i><b>assistante freelance</b><i>✦</i><b>traiteur</b><i>✦</i><b>prof de yoga</b><i>✦</i><b>coiffeuse</b><i>✦</i><b>artisan</b><i>✦</i><b>coach</b><i>✦</i><b>photographe</b><i>✦</i><b>naturopathe</b><i>✦</i><b>fleuriste</b><i>✦</i><b>courtier</b><i>✦</i><b>créatrice de bougies</b><i>✦</i><b>graphiste</b><i>✦</i><b>réflexologue</b><i>✦</i><b>esthéticienne</b><i>✦</i><b>couvreur</b><i>✦</i><b>assistante freelance</b><i>✦</i><b>traiteur</b><i>✦</i><b>prof de yoga</b><i>✦</i></div></div>
+    <div class="mrow r2"><div class="mtrack"><b>architecte d'intérieur</b><i>✦</i><b>voix-off</b><i>✦</i><b>vidéaste</b><i>✦</i><b>plombier</b><i>✦</i><b>rédactrice</b><i>✦</i><b>coach sportif</b><i>✦</i><b>céramiste</b><i>✦</i><b>électricien</b><i>✦</i><b>sophrologue</b><i>✦</i><b>décoratrice</b><i>✦</i><b>boulangère</b><i>✦</i><b>consultante</b><i>✦</i><b>paysagiste</b><i>✦</i><b>styliste</b><i>✦</i><b>ostéopathe</b><i>✦</i><b>architecte d'intérieur</b><i>✦</i><b>voix-off</b><i>✦</i><b>vidéaste</b><i>✦</i><b>plombier</b><i>✦</i><b>rédactrice</b><i>✦</i><b>coach sportif</b><i>✦</i><b>céramiste</b><i>✦</i><b>électricien</b><i>✦</i><b>sophrologue</b><i>✦</i><b>décoratrice</b><i>✦</i><b>boulangère</b><i>✦</i><b>consultante</b><i>✦</i><b>paysagiste</b><i>✦</i><b>styliste</b><i>✦</i><b>ostéopathe</b><i>✦</i></div></div>
+  </div>
+</section>
+
+<section class="sec incl">
+  <div class="wrap">
+    <div class="narrow center">
+      <div class="kick" data-r>Ce qui t'attend</div>
+      <h2 data-r="2">Tout pour ne plus <span class="h">repousser</span> la vente</h2>
+    </div>
+    <div class="grid2">
+      <div class="item" data-r><div class="tag">Outils</div><h3>Des outils faits sur mesure</h3><p style="margin:0">Comme le calendrier de l'avent : des défis pour te challenger chaque semaine.</p></div>
+      <div class="item" data-r="2"><div class="tag">Guides</div><h3>Des guides et des conseils</h3><p style="margin:0">Pour avancer entre deux lives, au moment où tu en as besoin.</p></div>
+      <div class="item" data-r><div class="tag">Live</div><h3>Un live par mois</h3><p style="margin:0">Pour mettre en pratique avec les autres, poser tes questions et repartir avec ton action.</p></div>
+      <div class="item" data-r="2"><div class="tag">Tarifs membres</div><h3>Des tarifs membres</h3><p style="margin:0">Sur les formations (finançables par tes fonds de formation), les accompagnements individuels et les ateliers.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec year">
+  <img class="deco1" src="https://lucileaime.fr/identite/etoile-jaune.webp" alt="">
+  <div class="wrap">
+    <div class="narrow">
+      <div class="kick" data-r>Ton année au QG</div>
+      <h2 data-r="2">La vente devient une mission <span class="h j">que tu ne repousses plus</span></h2>
+      <p data-r="3">Une année pour apprendre, appliquer et devenir autonome, à ton rythme.</p>
+    </div>
+    <div class="steps" data-steps>
+      <div class="line"><i></i></div>
+      <div class="step" data-r><div class="pt">01</div><div class="when">Dès ton arrivée</div><h3>Tu poses tes bases</h3><p>Des guides prêts, les 24 outils du calendrier, l'annuaire des membres.</p></div>
+      <div class="step" data-r="2"><div class="pt">02</div><div class="when">Janvier</div><h3>Ton coach arrive dans ta poche</h3><p>L'appli qui t'accompagne chaque jour dans tes actions.</p></div>
+      <div class="step" data-r="3"><div class="pt">03</div><div class="when">Chaque mois</div><h3>Tu avances un sujet à la fois</h3><p>Un thème dévoilé le 1er, un live pour passer à l'action.</p></div>
+      <div class="step" data-r="4"><div class="pt">04</div><div class="when">Toute l'année</div><h3>La vente devient un réflexe</h3><p>Com, prospection, vente : tu gagnes en autonomie et tu te fais recommander.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec plus">
+  <div class="wrap">
+    <div class="grid3" style="margin-top:0">
+      <div class="card" data-r><img class="pi" src="https://lucileaime.fr/identite/picto-formation.svg" alt=""><h3>Des formations pensées pour toi</h3><p style="margin:0">Finançables par tes fonds de formation, à tarif membre.</p></div>
+      <div class="card" data-r="2"><img class="pi" src="https://lucileaime.fr/identite/picto-community.svg" alt=""><h3>L'annuaire des membres</h3><p style="margin:0">Ta fiche est visible, les autres te recommandent.</p></div>
+      <div class="card" data-r="3"><img class="pi" src="https://lucileaime.fr/identite/picto-pilotage.svg" alt=""><h3>Le replay de chaque live</h3><p style="margin:0">À regarder quand tu veux, autant de fois que tu veux.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec cta">
+  <img class="d1" src="https://lucileaime.fr/identite/fleur-orange-parme.webp" alt="">
+  <img class="d2" src="https://lucileaime.fr/identite/etoile-bleue.webp" alt="">
+  <div class="narrow center">
+    <h2 data-r>Prêt à avancer <span class="h j">dès janvier ?</span></h2>
+    <p data-r="2" style="font-size:20px">Rejoins les membres fondateurs et garde ton tarif pour toujours.</p>
+    <a class="btn b-jaune" href="#tarifs" data-r="3">Je rejoins le QG <span class="ar">↗</span></a>
+  </div>
+</section>
+
+<section class="sec me">
+  <div class="wrap">
+    <div class="visual" data-r>
+      <div class="blob"></div>
+      <div class="ph"><img src="https://lucileaime.fr/brand-v2/lucile-methode-portrait.jpg" alt="Lucile Aime"></div>
+      <img class="star" src="https://lucileaime.fr/identite/etoile-rose.webp" alt="">
+      <img class="burst" src="https://lucileaime.fr/identite/fleur-rose-bleue.webp" alt="">
+    </div>
+    <div>
+      <div class="chips" data-r><span class="pill" style="background:var(--jaune);color:var(--bleu)">11 ans de terrain</span><span class="pill" style="background:var(--parme);color:var(--bleu)">+100 clients</span></div>
+      <div class="kick" data-r>Un mot de Lucile</div>
+      <h2 data-r="2">Moi, <span class="h">c'est Lucile</span></h2>
+      <p data-r="3">J'ai passé 11 ans dans le bâtiment, en développement commercial, puis 6 ans dans la communication. J'ai accompagné plus de 100 clients.</p>
+      <p data-r="3">En décembre, plus de 40 indépendants ont ouvert avec moi les 24 cases du calendrier de l'avent du QG. Le QG, c'est la suite : la même énergie, toute l'année.</p>
+      <div class="sign" data-r="4">Lucile Aime<small>Consultante en communication, Lyon</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec price" id="tarifs">
+  <div class="wrap">
+    <div class="narrow center">
+      <div class="kick" data-r>Tarif fondateur</div>
+      <h2 data-r="2">Deviens <span class="h">membre fondateur</span></h2>
+      <p data-r="3">Le 18 janvier, le QG passe à 29 € par mois. Les membres fondateurs, eux, gardent leur tarif pour toujours, tant qu'ils restent. Moins d'1 € par jour pour ne plus jamais avancer en solo.</p>
+      <div data-r="3"><p class="small" style="margin:18px 0 0;font-family:'Lexend',sans-serif;font-weight:700;color:var(--bleu)">Le tarif fondateur se termine dans</p>
+      <div class="count" data-deadline="2027-01-18T00:00:00+01:00"><div><b data-u="j">0</b><span>jours</span></div><div><b data-u="h">0</b><span>heures</span></div><div><b data-u="m">0</b><span>min</span></div><div><b data-u="s">0</b><span>sec</span></div></div></div>
+    </div>
+    <div class="plans">
+      <div class="plan" data-r>
+        <h3>Au mois</h3>
+        <p style="margin:0">Pour commencer à ton rythme.</p>
+        <div class="amount"><s>29 €</s>24 €<small> /mois</small></div>
+        <p style="font-size:15px;margin:0">Ton prix à vie · Sans engagement</p>
+        <ul>
+          <li>Des guides et des outils dès ton arrivée</li>
+          <li>L'appli qui t'accompagne chaque jour, dès janvier</li>
+          <li>1 live par mois et son replay</li>
+          <li>L'annuaire et la communauté</li>
+          <li>Tarifs membres sur les formations et accompagnements</li>
+        </ul>
+        <a class="btn b-bleu" href="#tarifs">Je rejoins le QG <span class="ar">↗</span></a>
+      </div>
+      <div class="plan best" data-r="2">
+        <span class="tg">LE PLUS AVANTAGEUX</span>
+        <h3>À l'année</h3>
+        <p style="margin:0">Pour t'engager sur toute l'année, au meilleur prix.</p>
+        <div class="amount"><s>290 €</s>199 €<small> /an</small></div>
+        <p style="font-size:15px;margin:0">Plus de 3 mois offerts par rapport au mensuel</p>
+        <ul>
+          <li>Des guides et des outils dès ton arrivée</li>
+          <li>L'appli qui t'accompagne chaque jour, dès janvier</li>
+          <li>1 live par mois et son replay</li>
+          <li>L'annuaire et la communauté</li>
+          <li>Tarifs membres sur les formations et accompagnements</li>
+        </ul>
+        <a class="btn b-jaune" href="#tarifs">Je rejoins le QG <span class="ar">↗</span></a>
+      </div>
+    </div>
+    <div class="narrow center">
+      <p class="tva">Prix HT. TVA non applicable, article 293 B du CGI.</p>
+      <h3 style="margin-top:30px;color:var(--bleu)">Sans engagement</h3>
+      <p>L'abonnement mensuel s'arrête quand tu veux, en un clic, depuis ton espace. Ton accès reste ouvert jusqu'à la fin du mois déjà payé.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec shop">
+  <div class="wrap">
+    <div class="box" data-r>
+      <div>
+        <div class="kick">L'atelier</div>
+        <h2>Les formations <span class="h">du QG</span></h2>
+        <p>Des formations pensées pour les indépendants, finançables par tes fonds de formation, avec un tarif réservé aux membres. Les premières arrivent en janvier.</p>
+        <a class="btn b-bleu" href="/atelier/">Voir l'atelier <span class="ar">↗</span></a>
+      </div>
+      <img class="fl" src="https://lucileaime.fr/identite/fleur-orange-parme.webp" alt="">
+    </div>
+  </div>
+</section>
+
+<section class="sec faq" style="padding-top:20px">
+  <div class="narrow" style="padding:0 28px">
+    <div class="kick center" data-r>Questions fréquentes</div>
+    <h2 class="center" data-r="2">Tes questions <span class="h">avant de rejoindre</span> le QG</h2>
+    <div data-r="3" style="margin-top:40px">
+      <details><summary>Je peux arrêter quand je veux ?</summary><p>Oui. L'abonnement mensuel est sans engagement : tu arrêtes en un clic, depuis ton espace.</p></details>
+      <details><summary>Je ne pourrai pas venir au live, c'est grave ?</summary><p>Non. Le live est enregistré, et tu le regardes quand tu veux.</p></details>
+      <details><summary>Combien de temps ça me prend ?</summary><p>Quelques minutes par jour avec l'appli, plus le live si tu peux venir. Tu avances à ton rythme.</p></details>
+      <details><summary>Mon métier est un peu à part, ça marche quand même ?</summary><p>Oui. Chaque outil est pensé pour tous les métiers, de la coiffeuse au courtier en passant par l'artisan.</p></details>
+      <details><summary>Et si je veux aller plus loin ?</summary><p>Les formations, finançables par tes fonds de formation, les ateliers et les séances individuelles sont proposés à tarif membre.</p></details>
+    </div>
+    <p class="center" style="margin-top:30px">Une autre question ? Écris-moi à <a href="mailto:lucileaime3.0@gmail.com" style="color:var(--rose);font-weight:600">lucileaime3.0@gmail.com</a></p>
+  </div>
+</section>
+
+<section class="sec final">
+  <img class="d1" src="https://lucileaime.fr/identite/etoile-rose.webp" alt="">
+  <img class="d2" src="https://lucileaime.fr/identite/aile-bleue.webp" alt="" style="filter:brightness(0) invert(.96) sepia(.2)">
+  <div class="wrap center">
+    <h2 data-r>Tu as <span class="h j">deux options</span></h2>
+    <div class="opts">
+      <div class="opt a" data-r="2"><h3>Continuer comme avant</h3><p style="margin:0">Un mois débordé, un mois à vide.</p></div>
+      <div class="opt b" data-r="3"><h3>Rejoindre le QG</h3><p style="margin:0">Et faire de la vente une mission que tu ne repousses plus.</p></div>
+    </div>
+    <a class="btn b-jaune" href="#tarifs" data-r="4">Je rejoins le QG <span class="ar">↗</span></a>
+    <p style="font-size:15px;margin-top:18px">Sans engagement : tu arrêtes quand tu veux.</p>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap">
+    <img src="https://qgdesindep.fr/wp-content/uploads/2026/12/logo-QG-des-indep-creme.png" alt="Le QG des indép'">
+    <div>
+      <a href="/membres/">Espace membres</a><a href="/atelier/">L'atelier</a><a href="/conditions-generales-de-vente/">Conditions de vente</a><a href="https://lucileaime.fr/mentions-legales">Mentions légales</a>
+      <p style="margin:14px 0 0">Une question ? <a href="mailto:lucileaime3.0@gmail.com">lucileaime3.0@gmail.com</a> · © 2026 Lucile Aime</p>
+    </div>
+  </div>
+</footer>
+
+<div class="stick"><a class="btn b-rose" href="#tarifs">Je rejoins le QG <span class="ar">↗</span></a></div>
+</div>
+
+<script>
+(function(){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);
+    e.target.querySelectorAll&&e.target.querySelectorAll('[data-count]').forEach(count);
+    if(e.target.hasAttribute('data-count'))count(e.target);}})},{threshold:.15});
+  document.querySelectorAll('.qg [data-r], .qg [data-steps], .qg .stat').forEach(function(el){io.observe(el)});
+  function count(el){if(el.dataset.done)return;el.dataset.done=1;var to=+el.dataset.count,t0=null;function st(t){if(!t0)t0=t;var p=Math.min((t-t0)/1600,1);el.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(st)}requestAnimationFrame(st)}
+  var c=document.querySelector('.qg .count');
+  if(c){var end=new Date(c.dataset.deadline).getTime();function tick(){var d=Math.max(0,end-Date.now());var s=Math.floor(d/1000);var v={j:Math.floor(s/86400),h:Math.floor(s%86400/3600),m:Math.floor(s%3600/60),s:s%60};
+    c.querySelectorAll('[data-u]').forEach(function(b){b.textContent=v[b.dataset.u]});if(d<=0)c.parentNode.style.display='none'}tick();setInterval(tick,1000)}
+  document.querySelectorAll('.qg .coaster, .qg .scrib').forEach(function(el){io.observe(el)});
+  // tilt
+  if(window.matchMedia('(hover:hover)').matches){document.querySelectorAll('.qg [data-tilt]').forEach(function(c){
+    var base=getComputedStyle(c).transform; 
+    c.addEventListener('mousemove',function(e){var r=c.getBoundingClientRect();var x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform='perspective(900px) rotateY('+(x*10)+'deg) rotateX('+(-y*10)+'deg) translateY(-6px)'});
+    c.addEventListener('mouseleave',function(){c.style.transform=''})})}
+  // typewriter
+  var tw=document.querySelector('.qg .tw .h');
+  if(tw){var ws=JSON.parse(tw.dataset.words),wi=0,ci=ws[0].length,del=true;function step(){var w=ws[wi];if(del){ci--;tw.textContent=w.slice(0,ci);if(ci<=0){del=false;wi=(wi+1)%ws.length}setTimeout(step,45)}else{ci++;tw.textContent=ws[wi].slice(0,ci);if(ci>=ws[wi].length){del=true;setTimeout(step,1500)}else setTimeout(step,85)}}setTimeout(step,1800)}
+  // parallax deco
+  var px=document.querySelectorAll('.qg .visual .wing,.qg .visual .burst,.qg .year .deco1,.qg .cta .d1,.qg .final .d2');
+  window.addEventListener('scroll',function(){var y=window.scrollY;px.forEach(function(el,i){var r=el.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;el.style.translate='0 '+((r.top-innerHeight/2)*-.12)+'px'})},{passive:true});
+})();
+</script>

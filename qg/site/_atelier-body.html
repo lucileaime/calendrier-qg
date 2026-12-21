@@ -1,0 +1,102 @@
+<style>
+.qg .ahero{padding:60px 0 90px;text-align:center;position:relative;overflow:hidden}
+.qg .ahero .d1{position:absolute;width:130px;left:6%;top:60px;animation:qg-float 6s ease-in-out infinite}
+.qg .ahero .d2{position:absolute;width:110px;right:7%;top:120px;animation:qg-spin 12s linear infinite}
+.qg .ahero .d3{position:absolute;width:120px;right:14%;bottom:10px;animation:qg-pulse 5s ease-in-out infinite}
+.qg .tabs{display:inline-flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:20px}
+.qg .tabs a{font-family:'Lexend',Arial,sans-serif;font-weight:700;font-size:16px;padding:12px 22px;border-radius:999px;text-decoration:none;background:#fff;color:var(--bleu);transition:transform .2s,background .2s}
+.qg .tabs a:hover{background:var(--jaune);transform:translateY(-3px)}
+.qg .guides{display:grid;grid-template-columns:repeat(3,1fr);gap:34px;margin-top:50px}
+.qg .guide{background:#fff;border-radius:32px;padding:22px 22px 28px;display:flex;flex-direction:column;transition:transform .25s ease-out,box-shadow .3s}
+.qg .guide:hover{box-shadow:0 30px 50px rgba(0,56,255,.14)}
+.qg .guide .cov{border-radius:20px;overflow:hidden;margin-bottom:20px;transform:rotate(-2deg);transition:transform .4s cubic-bezier(.3,1.5,.5,1)}
+.qg .guide:nth-child(even) .cov{transform:rotate(2deg)}
+.qg .guide:hover .cov{transform:rotate(0) scale(1.03)}
+.qg .guide .tag{font-family:'Lexend',Arial,sans-serif;font-weight:700;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--rose);margin-bottom:8px}
+.qg .guide h3{color:var(--bleu);font-size:23px}
+.qg .guide p{font-size:16px;flex:1}
+.qg .guide .btn{justify-content:center;margin-top:8px}
+.qg .soon{background:var(--parme);border-radius:56px;margin:0 16px}
+.qg .soon .grid2{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:50px}
+.qg .soon .box{background:#fff;border-radius:30px;padding:36px 34px;position:relative}
+.qg .soon .box .tg{position:absolute;top:-14px;left:28px;background:var(--jaune);color:var(--bleu);font-family:'Lexend',Arial,sans-serif;font-weight:800;font-size:12px;letter-spacing:.1em;padding:7px 14px;border-radius:999px;transform:rotate(-3deg)}
+.qg .soon .box h3{color:var(--bleu)}
+/* modal */
+.qg .modal{position:fixed;inset:0;background:rgba(22,22,29,.55);display:none;align-items:center;justify-content:center;z-index:100;padding:20px}
+.qg .modal.on{display:flex;animation:qg-fadein .25s ease}
+@keyframes qg-fadein{from{opacity:0}}
+.qg .mbox{background:var(--creme);border-radius:32px;max-width:520px;width:100%;padding:40px 36px;position:relative;animation:qg-rise .35s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes qg-rise{from{transform:translateY(30px) scale(.96);opacity:0}}
+.qg .mbox .x{position:absolute;top:16px;right:18px;width:40px;height:40px;border-radius:50%;border:0;background:#fff;color:var(--bleu);font-size:20px;cursor:pointer}
+.qg .mbox h3{color:var(--bleu);font-size:26px}
+.qg .mbox .ml-slot{margin-top:20px}
+@media(max-width:900px){.qg .guides,.qg .soon .grid2{grid-template-columns:1fr}.qg .ahero .d1,.qg .ahero .d3{display:none}}
+@media(min-width:901px) and (max-width:1100px){.qg .guides{grid-template-columns:1fr 1fr}}
+</style>
+
+<section class="ahero">
+  <img class="d1" src="https://lucileaime.fr/identite/aile-bleue.webp" alt="">
+  <img class="d2" src="https://lucileaime.fr/identite/etoile-jaune.webp" alt="">
+  <img class="d3" src="https://lucileaime.fr/identite/fleur-orange.webp" alt="">
+  <div class="narrow" style="padding:0 28px">
+    <div class="kick" data-r>L'atelier</div>
+    <h1 data-r="2">Tout ce qu'il te faut pour <span class="h scrib">avancer seul<svg viewBox="0 0 300 20" preserveAspectRatio="none"><path d="M3 14 C60 4,120 20,180 9 S270 6,297 12"/></svg></span></h1>
+    <p data-r="3" style="font-size:20px">Mes guides gratuits, des ressources et les formations du QG. Choisis ce qui correspond à ton besoin du moment.</p>
+    <div class="tabs" data-r="4"><a href="#guides">Les guides gratuits</a><a href="#formations">Les formations</a><a href="#ressources">Les autres ressources</a></div>
+  </div>
+</section>
+
+<section class="sec" id="guides" style="padding-top:20px">
+  <div class="wrap">
+    <div class="center narrow">
+      <div class="kick" data-r>Guides offerts</div>
+      <h2 data-r="2">Mes <span class="h">5 guides</span> pour trouver des clients</h2>
+      <p data-r="3">Chacun te donne une méthode concrète à appliquer tout de suite, quel que soit ton métier. Laisse ton e-mail, tu le reçois directement dans ta boîte.</p>
+    </div>
+    <div class="guides">
+      <div class="guide" data-r data-tilt><div class="cov"><img src="https://qgdesindep.fr/wp-content/uploads/2026/12/guide-fiche-google.jpg" alt="Guide Ta fiche Google qui fait venir des clients"></div><div class="tag">Être trouvé</div><h3>Ta fiche Google qui fait venir des clients</h3><p>Le pas à pas pour qu'on te trouve, même quand tu bosses en solo.</p><a class="btn b-rose" href="#" data-guide="Ta fiche Google qui fait venir des clients">Je le reçois <span class="ar">↗</span></a></div>
+      <div class="guide" data-r="2" data-tilt><div class="cov"><img src="https://qgdesindep.fr/wp-content/uploads/2026/12/guide-site-qui-ramene-des-clients.jpg" alt="Guide Un site qui te ramène des clients"></div><div class="tag">Site internet</div><h3>Un site qui te ramène des clients</h3><p>Clair, trouvé sur Google, et qui donne envie de te contacter : le pas à pas.</p><a class="btn b-rose" href="#" data-guide="Un site qui te ramène des clients">Je le reçois <span class="ar">↗</span></a></div>
+      <div class="guide" data-r="3" data-tilt><div class="cov"><img src="https://qgdesindep.fr/wp-content/uploads/2026/12/guide-instagram.jpg" alt="Guide Instagram qui fait venir des clients"></div><div class="tag">Instagram</div><h3>Instagram qui fait venir des clients</h3><p>Ton profil, ton contenu, tes messages : le pas à pas pour passer d'abonnés à clients.</p><a class="btn b-rose" href="#" data-guide="Instagram qui fait venir des clients">Je le reçois <span class="ar">↗</span></a></div>
+      <div class="guide" data-r data-tilt><div class="cov"><img src="https://qgdesindep.fr/wp-content/uploads/2026/12/guide-prospecter-sans-forcer.jpg" alt="Guide Prospecter sans forcer"></div><div class="tag">Prospection</div><h3>Prospecter sans forcer</h3><p>Trouver qui contacter, écrire le premier message, relancer : le pas à pas pour aller chercher tes clients sans te sentir mal à l'aise.</p><a class="btn b-rose" href="#" data-guide="Prospecter sans forcer">Je le reçois <span class="ar">↗</span></a></div>
+      <div class="guide" data-r="2" data-tilt><div class="cov"><img src="https://qgdesindep.fr/wp-content/uploads/2026/12/guide-trouver-des-clients-chaque-mois.jpg" alt="Guide Trouver des clients chaque mois"></div><div class="tag">Développement commercial</div><h3>Trouver des clients chaque mois</h3><p>Offre, prix, recommandations, partenariats, suivi : le pas à pas pour en finir avec les mois en dents de scie.</p><a class="btn b-rose" href="#" data-guide="Trouver des clients chaque mois">Je le reçois <span class="ar">↗</span></a></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec soon" id="formations">
+  <div class="wrap">
+    <div class="center narrow">
+      <div class="kick" data-r>Les formations</div>
+      <h2 data-r="2">Te former, <span class="h">vraiment</span></h2>
+      <p data-r="3">Des formations pensées et construites avec les vraies problématiques des indépendants, finançables par tes fonds de formation. Les membres du QG en profitent à tarif membre.</p>
+    </div>
+    <div class="grid2">
+      <div class="box" data-r data-tilt><span class="tg">JANVIER</span><h3>Les premières formations arrivent en janvier</h3><p style="margin:0">Laisse ton e-mail pour être prévenu dès leur ouverture.</p><a class="btn b-bleu" href="#" data-guide="Être prévenu des formations" style="margin-top:22px">Me prévenir <span class="ar">↗</span></a></div>
+      <div class="box" data-r="2" data-tilt><span class="tg">MEMBRES DU QG</span><h3>Le tarif membre</h3><p style="margin:0">Les formations, les ateliers et les séances individuelles sont proposés à tarif membre aux membres du QG.</p><a class="btn b-rose" href="/le-qg/" style="margin-top:22px">Découvrir le QG <span class="ar">↗</span></a></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="ressources">
+  <div class="narrow center" style="padding:0 28px">
+    <div class="kick" data-r>Les autres ressources</div>
+    <h2 data-r="2">D'autres outils <span class="h">arrivent</span></h2>
+    <p data-r="3">De nouvelles ressources pour ta com, ta prospection et ta vente rejoindront l'atelier au fil des mois.</p>
+    <a class="btn b-bleu" href="#" data-guide="Être prévenu des nouvelles ressources" data-r="4">Être prévenu <span class="ar">↗</span></a>
+  </div>
+</section>
+
+<div class="modal" id="qg-modal" role="dialog" aria-modal="true">
+  <div class="mbox">
+    <button class="x" type="button" aria-label="Fermer">✕</button>
+    <div class="kick">Ton e-mail</div>
+    <h3 id="qg-modal-title">Reçois ton guide</h3>
+    <p>Indique ton e-mail : tu le reçois directement dans ta boîte.</p>
+    <div class="ml-slot"><!-- MAILERLITE_FORM --><p style="font-size:14px;opacity:.7">Formulaire en cours de branchement.</p></div>
+  </div>
+</div>
+<script>
+(function(){var m=document.getElementById('qg-modal'),t=document.getElementById('qg-modal-title');
+document.querySelectorAll('.qg [data-guide]').forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();t.textContent=b.dataset.guide;m.classList.add('on')})});
+m.querySelector('.x').addEventListener('click',function(){m.classList.remove('on')});m.addEventListener('click',function(e){if(e.target===m)m.classList.remove('on')});})();
+</script>
