@@ -11,6 +11,7 @@
 .qg .fiche:hover{transform:translateY(-6px);box-shadow:0 24px 40px rgba(0,56,255,.12)}
 .qg .fiche .av{width:64px;height:64px;border-radius:50%;object-fit:cover;margin-bottom:14px}
 .qg .fiche h3{color:var(--bleu);font-size:21px;margin-bottom:4px}
+.qg .fiche .flinks{display:flex;flex-wrap:wrap;gap:6px 14px;margin:4px 0 12px}.qg .fiche .flinks a{font-family:'Lexend',sans-serif;font-weight:700;font-size:14px;color:var(--rose);text-decoration:none}.qg .fiche .fcoord{display:flex;flex-direction:column;gap:2px;font-size:14px;margin:0 0 10px}.qg .fiche .fcoord a{color:var(--bleu);text-decoration:none}
 .qg .fiche .meta{font-family:'Lexend',Arial,sans-serif;font-weight:600;color:var(--rose);font-size:14px;margin-bottom:10px}
 .qg .empty{background:var(--parme);border-radius:40px;padding:60px 40px;text-align:center;max-width:820px;margin:50px auto 0}
 .qg .empty h3{color:var(--bleu);font-size:28px}
@@ -106,7 +107,7 @@
         <span class="trib">Membres du QG</span>
         <div class="tname">Fiche membre</div>
         <div class="tprice">Incluse dans le QG</div>
-        <ul><li>Une grande fiche, en tête des résultats</li><li>Ta photo et ta présentation</li><li>Un lien direct vers ton activité</li><li>Recommandé par les autres membres</li><li><b>Avec l'abonnement annuel : 2 mises en avant par an dans le Mag et sur les réseaux du QG des indép'</b></li></ul>
+        <ul><li>Une mise en avant particulière, en tête des résultats</li><li>Ta photo et ta présentation</li><li>Les liens vers ta fiche Google, tes réseaux sociaux et ton site internet</li><li>Tes coordonnées détaillées</li><li>Recommandé par les autres membres</li><li><b>Avec l’abonnement annuel : 2 mises en avant par an dans le Mag et sur les réseaux du QG des indép’</b></li></ul>
         <a class="btn b-jaune" href="/le-qg/#tarifs">Rejoindre le QG <span class="ar">↗</span></a>
       </div>
     </div>
@@ -118,7 +119,9 @@ function norm(s){return (s||'').toLowerCase().normalize('NFD').replace(new RegEx
 function esc(s){var d=document.createElement('div');d.textContent=s||'';return d.innerHTML}
 function render(){var m=norm(qm.value),v=norm(qv.value);var list=data.filter(function(f){return [norm(f.metier).includes(m),norm(f.ville).includes(v)].every(Boolean)});
 var mem=list.filter(function(f){return f.type==='membre'}),sim=list.filter(function(f){return f.type!=='membre'});
-R.innerHTML=mem.map(function(f){return '<div class="fiche"><span class="mb">Membre du QG</span>'+(f.photo?'<img class="av" src="'+esc(f.photo)+'" alt="">':'<div class="av av2">'+esc((f.nom||'?').charAt(0))+'</div>')+'<h3>'+esc(f.nom)+'</h3><div class="meta">'+esc(f.metier)+' · '+esc(f.ville)+'</div><p>'+esc(f.texte)+'</p>'+(f.lien?'<a class="btn b-bleu" style="padding:12px 20px;font-size:15px" href="'+esc(f.lien)+'" target="_blank" rel="noopener">Voir son activité <span class="ar">↗</span></a>':'')+'</div>'}).join('');
+function liens(f){var n={google:'Fiche Google',instagram:'Instagram',facebook:'Facebook',linkedin:'LinkedIn',tiktok:'TikTok'},o='';Object.keys(n).forEach(function(k){if(f[k]){o+='<a href="'+esc(f[k])+'" target="_blank" rel="noopener">'+n[k]+' ↗</a>'}});return o?'<div class="flinks">'+o+'</div>':''}
+function coord(f){var o='';if(f.adresse){o+='<span>'+esc(f.adresse)+'</span>'}if(f.tel){o+='<a href="tel:'+esc(f.tel).replace(/ /g,'')+'">'+esc(f.tel)+'</a>'}if(f.email){o+='<a href="mailto:'+esc(f.email)+'">'+esc(f.email)+'</a>'}return o?'<div class="fcoord">'+o+'</div>':''}
+R.innerHTML=mem.map(function(f){return '<div class="fiche"><span class="mb">Membre du QG</span>'+(f.photo?'<img class="av" src="'+esc(f.photo)+'" alt="">':'<div class="av av2">'+esc((f.nom||'?').charAt(0))+'</div>')+'<h3>'+esc(f.nom)+'</h3><div class="meta">'+esc(f.metier)+' · '+esc(f.ville)+'</div><p>'+esc(f.texte)+'</p>'+coord(f)+liens(f)+(f.lien?'<a class="btn b-bleu" style="padding:12px 20px;font-size:15px" href="'+esc(f.lien)+'" target="_blank" rel="noopener">Voir son site <span class="ar">↗</span></a>':'')+'</div>'}).join('');
 L.innerHTML=sim.length?'<h3 class="lt">Les autres indépendants</h3>'+sim.map(function(f){return '<div class="row"><b>'+esc(f.nom)+'</b><span>'+esc(f.metier)+'</span><span class="v">'+esc(f.ville)+'</span></div>'}).join(''):'';
 E.style.display=list.length?'none':'block'}
 qm.addEventListener('input',render);qv.addEventListener('input',render);
