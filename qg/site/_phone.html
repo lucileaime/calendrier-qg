@@ -1,0 +1,118 @@
+<style>
+.qg .phero .wrap{grid-template-columns:1.05fr 1fr}
+.qg .stage{position:relative;height:640px;display:flex;align-items:center;justify-content:center}
+.qg .stage .blob{position:absolute;inset:8% 6% 4% 6%;background:var(--parme);animation:qg-blob 8s ease-in-out infinite alternate}
+.qg .stage .wing{position:absolute;width:120px;left:-2%;top:10%;animation:qg-float 5.5s ease-in-out infinite;z-index:3}
+.qg .stage .star{position:absolute;width:80px;right:4%;top:2%;animation:qg-spin 9s linear infinite;z-index:3}
+.qg .stage .burst{position:absolute;width:120px;right:-2%;bottom:4%;animation:qg-pulse 5.5s ease-in-out infinite;z-index:1}
+.qg .phone{position:relative;z-index:2;width:300px;height:610px;border-radius:46px;background:var(--noir);padding:12px;box-shadow:0 40px 80px rgba(0,56,255,.28);transform:rotate(-3deg);transition:transform .4s}
+.qg .phone:hover{transform:rotate(0) translateY(-6px)}
+.qg .scr{position:relative;width:100%;height:100%;border-radius:36px;background:var(--creme);overflow:hidden;display:flex;flex-direction:column;font-family:'Epilogue',Arial,sans-serif}
+.qg .notch{position:absolute;top:8px;left:50%;transform:translateX(-50%);width:90px;height:24px;border-radius:20px;background:var(--noir);z-index:5}
+.qg .apphead{padding:42px 20px 12px;display:flex;justify-content:space-between;align-items:center}
+.qg .apphead .hi{font-family:'Lexend',sans-serif;font-weight:800;font-size:19px;color:var(--bleu);line-height:1.1}
+.qg .apphead .hi small{display:block;font-family:'Epilogue',sans-serif;font-weight:500;font-size:12px;color:var(--noir);opacity:.7}
+.qg .apphead .lg{width:42px}
+.qg .appbody{flex:1;overflow:hidden;position:relative}
+.qg .view{position:absolute;inset:0;padding:4px 16px 16px;opacity:0;transform:translateX(20px);transition:opacity .35s,transform .35s;pointer-events:none;overflow:auto}
+.qg .view.on{opacity:1;transform:none;pointer-events:auto}
+.qg .prog{background:var(--bleu);color:var(--creme);border-radius:22px;padding:14px 16px;display:flex;align-items:center;gap:14px;margin-bottom:12px}
+.qg .ring{--p:0;flex:none;width:54px;height:54px;border-radius:50%;background:conic-gradient(var(--jaune) calc(var(--p)*1%),rgba(255,245,227,.2) 0);display:flex;align-items:center;justify-content:center;transition:--p .6s}
+.qg .ring b{width:42px;height:42px;border-radius:50%;background:var(--bleu);display:flex;align-items:center;justify-content:center;font-family:'Lexend',sans-serif;font-size:13px;font-weight:800}
+.qg .prog .t{font-family:'Lexend',sans-serif;font-weight:700;font-size:14px;line-height:1.2}
+.qg .prog .t small{display:block;font-family:'Epilogue',sans-serif;font-weight:500;font-size:11px;opacity:.8;margin-top:3px}
+.qg .lbl{font-family:'Lexend',sans-serif;font-weight:800;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--rose);margin:12px 4px 8px}
+.qg .act{display:flex;gap:12px;align-items:center;background:#fff;border-radius:18px;padding:12px 12px;margin-bottom:8px;cursor:pointer;transition:transform .2s,background .3s;user-select:none}
+.qg .act:hover{transform:translateX(3px)}
+.qg .act .bx{flex:none;width:26px;height:26px;border-radius:50%;border:2.5px solid var(--bleu);display:flex;align-items:center;justify-content:center;color:transparent;font-size:14px;font-weight:800;transition:all .25s}
+.qg .act .tx{font-size:13px;line-height:1.3;color:var(--noir)}
+.qg .act .tx b{display:block;font-family:'Lexend',sans-serif;font-size:10px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:2px}
+.qg .act.k1 .tx b{color:var(--rose)}.qg .act.k2 .tx b{color:var(--orange)}.qg .act.k3 .tx b{color:var(--bleu)}
+.qg .act.done{background:var(--parme)}
+.qg .act.done .bx{background:var(--bleu);color:var(--jaune);border-color:var(--bleu);transform:scale(1.1)}
+.qg .act.done .tx{text-decoration:line-through;opacity:.6}
+.qg .bravo{background:var(--jaune);color:var(--bleu);border-radius:18px;padding:12px;text-align:center;font-family:'Lexend',sans-serif;font-weight:800;font-size:14px;transform:scale(0);transition:transform .45s cubic-bezier(.3,1.7,.5,1)}
+.qg .bravo.on{transform:scale(1)}
+.qg .bravo .h{font-size:20px;color:var(--rose)}
+.qg .pipe{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
+.qg .col{background:#fff;border-radius:14px;padding:8px 6px;min-height:200px}
+.qg .col h6{font-family:'Lexend',sans-serif;font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--bleu);margin:0 0 6px;text-align:center}
+.qg .pc{border-radius:10px;padding:6px;font-size:10px;line-height:1.25;margin-bottom:6px;cursor:grab;transition:transform .3s}
+.qg .pc b{display:block;font-family:'Lexend',sans-serif;font-size:10.5px}
+.qg .pc.c1{background:var(--rose-l)}.qg .pc.c2{background:var(--orange-l)}.qg .pc.c3{background:var(--parme)}
+.qg .pc.move{animation:qg-hop .6s ease}
+@keyframes qg-hop{40%{transform:translateY(-10px) rotate(-4deg)}}
+.qg .hint{font-size:11px;text-align:center;opacity:.65;margin-top:8px}
+.qg .qgc{background:#fff;border-radius:18px;padding:14px;margin-bottom:8px;display:flex;gap:12px;align-items:center}
+.qg .qgc .ic{flex:none;width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center}
+.qg .qgc .ic img{width:28px}
+.qg .qgc b{display:block;font-family:'Lexend',sans-serif;font-size:13px;color:var(--bleu)}
+.qg .qgc span{font-size:11.5px;opacity:.75}
+.qg .tabbar{display:flex;justify-content:space-around;padding:10px 10px 16px;background:#fff;border-top:1px solid var(--parme)}
+.qg .tabbar button{border:0;background:transparent;font-family:'Lexend',sans-serif;font-weight:700;font-size:11px;color:#8a8aa8;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;padding:4px 8px;border-radius:12px;transition:all .2s}
+.qg .tabbar button i{font-style:normal;width:22px;height:22px;border-radius:8px;background:currentColor;opacity:.25;display:block}
+.qg .tabbar button.on{color:var(--bleu);background:var(--parme)}
+.qg .tabbar button.on i{opacity:1;background:var(--rose)}
+.qg .apercu{position:absolute;z-index:4;left:50%;bottom:-6px;transform:translateX(-50%);background:var(--bleu);color:var(--creme);font-family:'Lexend',sans-serif;font-weight:700;font-size:13px;padding:10px 18px;border-radius:999px;white-space:nowrap;box-shadow:0 12px 24px rgba(0,56,255,.25)}
+.qg .apercu .dot{background:var(--jaune);margin-right:8px;animation:qg-blink 1.2s steps(1) infinite}
+.qg .tryme{position:absolute;z-index:4;left:-6%;top:42%;background:#fff;border-radius:18px;padding:12px 16px;font-family:'Lexend',sans-serif;font-weight:700;font-size:14px;color:var(--bleu);box-shadow:0 14px 30px rgba(0,56,255,.14);animation:qg-bob 4s ease-in-out infinite;max-width:170px;line-height:1.25}
+.qg .tryme .h{font-size:20px}
+.qg .confetti{position:absolute;pointer-events:none;width:22px;z-index:10;animation:qg-conf 1.1s ease-out forwards}
+@keyframes qg-conf{0%{opacity:1;transform:translate(0,0) rotate(0) scale(.6)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(260deg) scale(1)}}
+@media(max-width:900px){.qg .stage{height:600px}.qg .tryme{left:0;top:auto;bottom:70px}.qg .stage .wing{display:none}}
+</style>
+<div class="stage" data-r="2">
+  <div class="blob"></div>
+  <img class="wing" src="https://lucileaime.fr/identite/aile-bleue.webp" alt="">
+  <img class="star" src="https://lucileaime.fr/identite/etoile-jaune.webp" alt="">
+  <img class="burst" src="https://lucileaime.fr/identite/fleur-orange.webp" alt="">
+  <div class="tryme">Essaie : <span class="h">coche</span> tes actions du jour</div>
+  <div class="phone" id="qg-phone">
+    <div class="scr">
+      <div class="notch"></div>
+      <div class="apphead"><div class="hi">Ta journée au QG<small>Une action à la fois</small></div><img class="lg" src="https://qgdesindep.fr/wp-content/uploads/2026/12/logo-QG-des-indep-rose.png" alt=""></div>
+      <div class="appbody">
+        <div class="view on" data-v="jour">
+          <div class="prog"><div class="ring" id="qg-ring"><b id="qg-pct">0%</b></div><div class="t" id="qg-prog-t">3 actions aujourd'hui<small>Coche-les quand c'est fait</small></div></div>
+          <div class="lbl">Tes actions du jour</div>
+          <div class="act k1"><div class="bx">✓</div><div class="tx"><b>Com</b>Publie ton post de la semaine</div></div>
+          <div class="act k2"><div class="bx">✓</div><div class="tx"><b>Prospection</b>Relance 2 personnes de ton pipe</div></div>
+          <div class="act k3"><div class="bx">✓</div><div class="tx"><b>Vente</b>Demande une recommandation à un ancien client</div></div>
+          <div class="bravo" id="qg-bravo">Journée <span class="h">bouclée !</span><br><span style="font-weight:500;font-size:12px">À demain pour la suite</span></div>
+        </div>
+        <div class="view" data-v="pipe">
+          <div class="lbl">Ton pipe de vente</div>
+          <div class="pipe">
+            <div class="col" data-c="0"><h6>À contacter</h6><div class="pc c1"><b>Claire</b>Boutique déco</div><div class="pc c2"><b>Marc</b>Coach sportif</div></div>
+            <div class="col" data-c="1"><h6>En discussion</h6><div class="pc c3"><b>Julie</b>Photographe</div></div>
+            <div class="col" data-c="2"><h6>Signé</h6></div>
+          </div>
+          <div class="hint">Touche un contact pour le faire avancer</div>
+        </div>
+        <div class="view" data-v="qg">
+          <div class="lbl">Ce mois-ci au QG</div>
+          <div class="qgc"><div class="ic" style="background:var(--rose-l)"><img src="https://lucileaime.fr/identite/picto-formation.svg" alt=""></div><div><b>Le live du mois</b><span>Pour passer à l'action ensemble</span></div></div>
+          <div class="qgc"><div class="ic" style="background:var(--parme)"><img src="https://lucileaime.fr/identite/picto-community.svg" alt=""></div><div><b>L'annuaire des membres</b><span>Trouve et recommande les autres</span></div></div>
+          <div class="qgc"><div class="ic" style="background:var(--orange-l)"><img src="https://lucileaime.fr/identite/picto-pilotage.svg" alt=""></div><div><b>Le thème du mois</b><span>Dévoilé le 1er de chaque mois</span></div></div>
+          <div class="qgc"><div class="ic" style="background:#fff3a6"><img src="https://lucileaime.fr/identite/picto-intelligence-artificielle.svg" alt=""></div><div><b>L'entraide</b><span>Pose ta question aux membres</span></div></div>
+        </div>
+      </div>
+      <div class="tabbar"><button class="on" data-t="jour"><i></i>Aujourd'hui</button><button data-t="pipe"><i></i>Mon pipe</button><button data-t="qg"><i></i>Le QG</button></div>
+    </div>
+  </div>
+  <div class="apercu"><span class="dot"></span>Aperçu de l'appli · disponible en janvier</div>
+</div>
+<script>
+(function(){var ph=document.getElementById('qg-phone');if(!ph)return;
+var acts=ph.querySelectorAll('.act'),ring=document.getElementById('qg-ring'),pct=document.getElementById('qg-pct'),bravo=document.getElementById('qg-bravo'),pt=document.getElementById('qg-prog-t');
+var stars=['https://lucileaime.fr/identite/etoile-jaune.webp','https://lucileaime.fr/identite/etoile-rose.webp','https://lucileaime.fr/identite/etoile-bleue.webp'];
+function burst(el){var r=el.getBoundingClientRect(),pr=ph.getBoundingClientRect();for(var i=0;i<7;i++){var s=document.createElement('img');s.src=stars[i%3];s.className='confetti';s.style.left=(r.left-pr.left+20)+'px';s.style.top=(r.top-pr.top+10)+'px';s.style.setProperty('--dx',(Math.random()*160-80)+'px');s.style.setProperty('--dy',(-40-Math.random()*90)+'px');ph.appendChild(s);setTimeout(function(x){return function(){x.remove()}}(s),1200)}}
+function upd(){var d=ph.querySelectorAll('.act.done').length,p=Math.round(d/acts.length*100);ring.style.background='conic-gradient(#FFED00 '+p+'%, rgba(255,245,227,.2) 0)';pct.textContent=p+'%';pt.innerHTML=(d===acts.length?'Tout est fait':(acts.length-d)+' action'+(acts.length-d>1?'s':'')+' à faire')+'<small>'+(d?'Tu avances, continue':'Coche-les quand c\'est fait')+'</small>';bravo.classList.toggle('on',d===acts.length)}
+acts.forEach(function(a){a.addEventListener('click',function(){a.classList.toggle('done');if(a.classList.contains('done'))burst(a);upd()})});
+ph.querySelectorAll('.tabbar button').forEach(function(b){b.addEventListener('click',function(){ph.querySelectorAll('.tabbar button').forEach(function(x){x.classList.toggle('on',x===b)});ph.querySelectorAll('.view').forEach(function(v){v.classList.toggle('on',v.dataset.v===b.dataset.t)})})});
+var cols=ph.querySelectorAll('.col');ph.querySelectorAll('.pc').forEach(function(c){c.addEventListener('click',function(){var i=+c.parentNode.dataset.c;if(i<2){cols[i+1].appendChild(c);c.classList.remove('move');void c.offsetWidth;c.classList.add('move');if(i+1===2)burst(c)}})});
+// démo auto si personne ne touche
+var touched=false;ph.addEventListener('click',function(){touched=true},{capture:true});
+setTimeout(function(){if(!touched&&acts[0]&&!acts[0].classList.contains('done')){acts[0].classList.add('done');burst(acts[0]);upd()}},3500);
+})();
+</script>
