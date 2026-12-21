@@ -63,6 +63,7 @@
 .qg .qgt .s1{position:absolute;width:120px;right:4%;top:30px;animation:qg-spin 12s linear infinite}
 @media(max-width:900px){.qg .phero .wrap,.qg .at .wrap,.qg .an .wrap,.qg .qgt .wrap{grid-template-columns:1fr}.qg .pgrid{grid-template-columns:1fr 1fr}.qg .phero{text-align:center}.qg .phero .btns{justify-content:center}.qg .phero .lead{margin-left:auto;margin-right:auto}.qg .stack{height:340px}}
 @media(max-width:560px){.qg .pgrid{grid-template-columns:1fr}.qg .path{min-height:0}}
+.qg .sec.an{padding-bottom:20px}.qg .sec.magt{padding-top:20px}
 .qg .magbox{background:var(--orange);color:var(--creme);border-radius:48px;padding:60px;display:grid;grid-template-columns:1.1fr 1fr;gap:50px;align-items:center}
 .qg .magbox h2{color:var(--creme)}.qg .magbox .kick{color:var(--jaune)}.qg .magbox .h{color:var(--jaune)}
 .qg .magbox .b-rose:hover{background:var(--bleu)}
@@ -227,7 +228,7 @@ setTimeout(function(){if(!touched){if(!acts[0].classList.contains('done')){acts[
       <h2 data-r="2">Qu'est-ce que <span class="h">tu cherches</span> aujourd'hui ?</h2>
     </div>
     <div class="pgrid">
-      <a class="path p1" href="/atelier/" data-r data-tilt><img class="ic" src="https://lucileaime.fr/identite/etoile-rose.webp" alt=""><div class="q">L'atelier</div><h3>Des outils gratuits</h3><p>Mes guides à télécharger et des ressources pour avancer seul, tout de suite.</p><div class="go"><span>↗</span>J'y vais</div></a>
+      <a class="path p1" href="/atelier/" data-r data-tilt><img class="ic" src="https://lucileaime.fr/identite/etoile-rose.webp" alt=""><div class="q">L'atelier</div><h3>Guides et outils</h3><p>Mes guides offerts pour démarrer, et des outils pour vendre plus.</p><div class="go"><span>↗</span>J'y vais</div></a>
       <a class="path p2" href="/atelier/#formations" data-r="2" data-tilt><img class="ic" src="https://lucileaime.fr/identite/etoile-jaune.webp" alt=""><div class="q">Les formations</div><h3>Me former</h3><p>Des formations pensées pour les indépendants, finançables par tes fonds de formation.</p><div class="go"><span>↗</span>Je regarde</div></a>
       <a class="path p3" href="/annuaire/" data-r="3" data-tilt><img class="ic" src="https://lucileaime.fr/identite/fleur-orange.webp" alt=""><div class="q">L'annuaire</div><h3>Trouver un indépendant</h3><p>Cherche un pro par métier et par ville, partout en France.</p><div class="go"><span>↗</span>Je cherche</div></a>
       <a class="path p4" href="/le-qg/" data-r="4" data-tilt><img class="ic" src="https://lucileaime.fr/identite/aile-bleue.webp" alt="" style="filter:brightness(0) invert(1)"><div class="q">Le QG</div><h3>Avancer avec d'autres</h3><p>Un live par mois, une appli, l'entraide et ta fiche dans l'annuaire.</p><div class="go"><span>↗</span>Je découvre</div></a>
@@ -244,11 +245,11 @@ setTimeout(function(){if(!touched){if(!acts[0].classList.contains('done')){acts[
     </div>
     <div>
       <div class="kick" data-r>L'atelier</div>
-      <h2 data-r="2">Des outils <span class="h">gratuits</span> pour avancer tout de suite</h2>
+      <h2 data-r="2">De quoi <span class="h">vendre plus</span>, dès aujourd’hui</h2>
       <ul class="chk" data-r="3">
-        <li>5 guides à télécharger, avec une méthode concrète à appliquer</li>
-        <li>D'autres ressources pour ta com, ta prospection et ta vente</li>
-        <li>Les formations du QG, finançables par tes fonds de formation</li>
+        <li>Des formations finançables par tes fonds de formation, dès janvier</li>
+        <li>Des ateliers et des accompagnements individuels, à tarif membre</li>
+        <li>5 guides offerts pour commencer, avec une méthode concrète</li>
       </ul>
       <a class="btn b-bleu" href="/atelier/" data-r="4">Ouvrir l'atelier <span class="ar">↗</span></a>
     </div>
@@ -264,7 +265,7 @@ setTimeout(function(){if(!touched){if(!acts[0].classList.contains('done')){acts[
       <div class="search" data-r="4"><div class="f">Je cherche <span class="h tw2">une photographe</span></div><div class="sep"></div><div class="f">à <span class="h tw3">Lyon</span></div><a class="btn b-rose" href="/annuaire/" style="padding:14px 22px">Chercher</a></div><div data-r="4" style="margin-top:18px"><a class="btn b-bleu" href="/annuaire/#ajouter">Ajouter ma fiche gratuite <span class="ar">↗</span></a></div>
     </div>
     <div class="cards" data-r="2">
-      <div class="mc"><span class="demo">EXEMPLE</span><div class="av" style="background:var(--jaune);color:var(--bleu)">C</div><div><b>Ton prénom</b><span>Coiffeuse · Ta ville</span></div></div>
+      <div class="mc"><span class="demo">EXEMPLE</span><div class="av" style="background:var(--jaune);color:var(--bleu)">C</div><div><b>Ton prénom</b><span>Fleuriste · Ta ville</span></div></div>
       <div class="mc"><span class="demo">EXEMPLE</span><div class="av" style="background:var(--rose);color:var(--creme)">A</div><div><b>Ton activité</b><span>Artisan · Ta ville</span></div></div>
       <div class="mc"><span class="demo">EXEMPLE</span><div class="av" style="background:var(--parme);color:var(--bleu)">P</div><div><b>Ton lien</b><span>Photographe · Ta ville</span></div></div>
     </div>
