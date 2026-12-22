@@ -341,7 +341,7 @@ body .wp-site-blocks,body .is-layout-constrained,body main{padding:0!important;m
 <section class="lghero"><div class="wrap"><div class="kick">Le QG des indép’</div><h1>Conditions <span class="h">générales de vente</span></h1></div></section>
 <section class="lgbox"><div class="wrap"><div class="lgin">
 <h2>Article 1. Qui vend</h2>
-<p>Le site qgdesindep.fr et l’abonnement au QG des indép’ sont proposés par Lucile Comte, entrepreneuse individuelle, nom commercial Lucile Aime, SIRET 899 254 403 00020, 569 route de Castellane, 69270 Cailloux-sur-Fontaines, France. Contact : <a href="mailto:qgdesindep@gmail.com">qgdesindep@gmail.com</a>.</p>
+<p>Le site qgdesindep.fr et l’abonnement au QG des indép’ sont proposés par Lucile Mollard, entrepreneuse individuelle, nom commercial Lucile Aime, SIRET 899 254 403 00020, 569 route de Castellane, 69270 Cailloux-sur-Fontaines, France. Contact : <a href="mailto:qgdesindep@gmail.com">qgdesindep@gmail.com</a>.</p>
 <p>TVA non applicable, article 293 B du Code général des impôts. Les prix sont indiqués hors taxes et correspondent au prix payé.</p>
 
 <h2>Article 2. Objet</h2>
