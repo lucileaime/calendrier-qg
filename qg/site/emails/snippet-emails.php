@@ -69,3 +69,22 @@ add_action('user_register', function ($user_id) {
         . '</div></div>';
     wp_mail($user->user_email, 'Bienvenue au QG des indép’ : tes accès', $html, array('Content-Type: text/html; charset=UTF-8'));
 }, 20);
+
+add_action('rest_api_init', function () {
+    register_rest_route('qg/v1', '/dbg', array(
+        'methods' => 'GET',
+        'permission_callback' => function () { return current_user_can('manage_options'); },
+        'callback' => function () {
+            global $wpdb;
+            $out = array();
+            $tables = $wpdb->get_col("SHOW TABLES LIKE '" . $wpdb->prefix . "fct_%'");
+            foreach ($tables as $t) {
+                if (!preg_match('/(orders|order_items|order_addresses|customers|order_meta|order_transactions|subscriptions)$/', $t)) continue;
+                $out[$t] = $wpdb->get_col("SHOW COLUMNS FROM `$t`");
+            }
+            $out['_all'] = $tables;
+            $out['_meta'] = $wpdb->get_results("SELECT * FROM {$wpdb->prefix}fct_order_meta ORDER BY id DESC LIMIT 8", ARRAY_A);
+            return $out;
+        },
+    ));
+});
