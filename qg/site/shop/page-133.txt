@@ -347,7 +347,7 @@ body .wp-site-blocks,body .is-layout-constrained,body main{padding:0!important;m
 function tr(s){var k=s.trim(),star='';if(k.slice(-1)==='*'){star=' *';k=k.slice(0,-1).trim()}if(Object.prototype.hasOwnProperty.call(T,k))return T[k]+star;var m=k.match(/^(.*) per (year|month) until canceled$/);if(m)return m[1]+(m[2]==='year'?' par an':' par mois')+', sans engagement de durée';return null}
 function run(root){var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null),n,l=[];while((n=w.nextNode()))l.push(n);l.forEach(function(n){var p=n.parentNode;if(!p||/SCRIPT|STYLE/.test(p.nodeName))return;var r=tr(n.nodeValue);if(r!==null)n.nodeValue=n.nodeValue.replace(n.nodeValue.trim(),r)});
 root.querySelectorAll('[placeholder],[aria-label]').forEach(function(e){['placeholder','aria-label'].forEach(function(a){var v=e.getAttribute(a);if(v){var r=tr(v);if(r!==null)e.setAttribute(a,r)}})})}
-var box=document.querySelector('.qg .shopin');if(!box)return;run(box);var busy=false;new MutationObserver(function(){if(busy)return;busy=true;setTimeout(function(){run(box);busy=false},60)}).observe(box,{childList:true,subtree:true,characterData:true})})();
+function go(){var box=document.querySelector('.qg .shopin');if(!box)return;run(box);var busy=false;new MutationObserver(function(){if(busy)return;busy=true;setTimeout(function(){run(box);busy=false},60)}).observe(box,{childList:true,subtree:true,characterData:true})}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();})();
 </script>
 <section class="shopbox"><div class="wrap"><div class="shopin">
 <!-- /wp:html -->
