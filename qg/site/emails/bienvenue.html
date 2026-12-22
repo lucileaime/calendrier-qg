@@ -1,0 +1,15 @@
+<div style="font-family:Epilogue,Arial,sans-serif;color:#0038FF;font-size:16px;line-height:1.6">
+<p style="font-family:Lexend,Arial,sans-serif;font-size:24px;font-weight:700;margin:0 0 16px">Bienvenue au QG des indép’, {{order.billing.full_name}} !</p>
+<p>Ton paiement est validé : tu fais maintenant partie des membres fondateurs. Ton tarif fondateur est conservé tant que ton abonnement continue.</p>
+<p style="font-family:Lexend,Arial,sans-serif;font-size:18px;font-weight:700;margin:24px 0 8px">Tes accès</p>
+<p><strong>Ton identifiant :</strong> {{order.billing.email}}<br>
+<strong>Ton mot de passe :</strong> pour le créer, clique ici : <a href="https://qgdesindep.fr/wp-login.php?action=lostpassword" style="color:#FF008F">choisir mon mot de passe</a>. Indique ton adresse e-mail, tu recevras un lien pour le définir.</p>
+<p><strong>L’espace membres :</strong> <a href="https://qgdesindep.fr/membres/" style="color:#FF008F">qgdesindep.fr/membres</a><br>
+Le QG ouvre ses portes le 4 janvier 2027. Tu peux déjà te connecter et compléter ton profil.</p>
+<p style="font-family:Lexend,Arial,sans-serif;font-size:18px;font-weight:700;margin:24px 0 8px">Ton abonnement</p>
+{{order.payment_summary}}
+<p>Pour voir tes factures ou gérer ton abonnement : <a href="{{order.customer_dashboard_link}}" style="color:#FF008F">mon compte</a>.</p>
+<p>Une question ? Réponds simplement à cet e-mail ou écris à <a href="mailto:qgdesindep@gmail.com" style="color:#FF008F">qgdesindep@gmail.com</a>.</p>
+<p>À très vite au QG,<br>Lucile</p>
+<p style="font-size:12px;color:#0038FF;opacity:.7;margin-top:24px">Prix HT, TVA non applicable, article 293 B du CGI. {{settings.company_name}}, SIRET {{settings.legal_registration_id}}.</p>
+</div>
