@@ -130,3 +130,10 @@ add_action('template_redirect', function () {
     . '</div></body></html>';
     exit;
 });
+
+// Pas de doublon : l'e-mail WordPress « Détails de connexion » est remplacé par l'e-mail de bienvenue du QG pour les achats
+add_filter('wp_new_user_notification_email', function ($email) {
+    $req = (isset($_SERVER['REQUEST_URI']) ? $_SERVER['REQUEST_URI'] : '') . ' ' . (isset($_REQUEST['action']) ? $_REQUEST['action'] : '');
+    if (strpos($req, 'fluent_cart') !== false || strpos($req, 'fluent-cart') !== false) $email['to'] = '';
+    return $email;
+}, 20);
