@@ -341,7 +341,7 @@ body .wp-site-blocks,body .is-layout-constrained,body main{padding:0!important;m
 <section class="lghero"><div class="wrap"><div class="kick">Le QG des indép’</div><h1>Mentions <span class="h">légales</span></h1></div></section>
 <section class="lgbox"><div class="wrap"><div class="lgin">
 <h2>Éditeur du site</h2>
-<p>Lucile Mollard, entrepreneuse individuelle, nom commercial Lucile Aime<br>
+<p>Lucile Mollard, entrepreneuse individuelle, nom commercial Lucile Mollard EI<br>
 569 route de Castellane, 69270 Cailloux-sur-Fontaines, France<br>
 SIRET : 899 254 403 00020<br>
 TVA non applicable, article 293 B du CGI<br>
@@ -352,10 +352,10 @@ Contact : <a href="mailto:qgdesindep@gmail.com">qgdesindep@gmail.com</a></p>
 <p>IONOS SARL, 7 place de la Gare, 57200 Sarreguemines, France. Téléphone : 0970 808 911.</p>
 
 <h2>Propriété intellectuelle</h2>
-<p>L’ensemble du site qgdesindep.fr (textes, logos, illustrations, guides, visuels) est la propriété de Lucile Aime, sauf mention contraire. Toute reproduction, même partielle, est interdite sans accord écrit. Les portraits publiés dans le Mag et les fiches de l’annuaire restent la propriété des personnes qui les ont fournis.</p>
+<p>L’ensemble du site qgdesindep.fr (textes, logos, illustrations, guides, visuels) est la propriété de Lucile Mollard EI, sauf mention contraire. Toute reproduction, même partielle, est interdite sans accord écrit. Les portraits publiés dans le Mag et les fiches de l’annuaire restent la propriété des personnes qui les ont fournis.</p>
 
 <h2 id="donnees">Données personnelles</h2>
-<p><strong>Responsable du traitement :</strong> Lucile Mollard (Lucile Aime), à l’adresse ci-dessus.</p>
+<p><strong>Responsable du traitement :</strong> Lucile Mollard EI, à l’adresse ci-dessus.</p>
 <p><strong>Données collectées et usage :</strong></p>
 <ul>
 <li>Guides de l’atelier : ton e-mail, pour t’envoyer les guides et les e-mails du QG des indép’. Ces envois passent par MailerLite.</li>
@@ -380,13 +380,13 @@ Contact : <a href="mailto:qgdesindep@gmail.com">qgdesindep@gmail.com</a></p>
   <div class="wrap">
     <div class="fcol brand">
       <img src="https://qgdesindep.fr/wp-content/uploads/2026/12/logo-QG-des-indep-creme.png" alt="Le QG des indép'">
-      <p>Le site des indépendants qui veulent trouver des clients. Par Lucile Aime, consultante en communication à Lyon.</p>
+      <p>Le site des indépendants qui veulent trouver des clients. Par Lucile Mollard EI, consultante en communication à Lyon.</p>
     </div>
     <div class="fcol"><h4>Le site</h4><a href="/le-qg/">Le QG</a><a href="/atelier/">L'atelier</a><a href="/annuaire/">L'annuaire</a><a href="/le-mag/">Le mag</a><a href="/membres/">Espace membres</a></div>
     <div class="fcol"><h4>Contact</h4><a href="mailto:lucileaime3.0@gmail.com">lucileaime3.0@gmail.com</a><a href="https://lucileaime.fr" target="_blank" rel="noopener">lucileaime.fr</a></div>
     <div class="fcol"><h4>Infos</h4><a href="/conditions-generales-de-vente/">Conditions de vente</a><a href="/mentions-legales/">Mentions légales</a></div>
   </div>
-  <div class="wrap fbot">© 2026 Lucile Aime</div>
+  <div class="wrap fbot">© 2026 Lucile Mollard EI</div>
 </footer>
 <button class="totop" type="button" aria-label="Revenir en haut de la page"><span>↑</span></button>
 </div>
