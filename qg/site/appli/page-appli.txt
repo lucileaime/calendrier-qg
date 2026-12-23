@@ -1,0 +1,377 @@
+<!-- wp:html -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;500;600&family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:'Hemis';src:url('/wp-content/uploads/2026/12/Hemis.otf') format('opentype');font-display:swap}
+html,body{margin:0;background:#FFF5E3;overscroll-behavior-y:none}
+body .wp-site-blocks,body .is-layout-constrained,body main{padding:0!important;margin:0!important;max-width:none!important}
+header.wp-block-template-part,footer.wp-block-template-part{display:none!important}
+#qga{--bleu:#0038FF;--rose:#FF008F;--jaune:#FFED00;--orange:#F72900;--parme:#E8D4FF;--creme:#FFF5E3;--noir:#16161D;font-family:'Epilogue',Arial,sans-serif;color:var(--noir);background:var(--creme);min-height:100vh;min-height:100dvh;max-width:480px;margin:0 auto;position:relative;padding-bottom:96px;box-sizing:border-box}
+#qga *{box-sizing:border-box}
+#qga button{font-family:inherit;cursor:pointer}
+#qga .top{display:flex;align-items:center;justify-content:space-between;padding:22px 20px 8px;padding-top:max(22px,env(safe-area-inset-top))}
+#qga .hi{font-family:'Lexend',Arial,sans-serif;font-weight:800;font-size:22px;color:var(--bleu);line-height:1.1}
+#qga .hi small{display:block;font-family:'Epilogue',Arial,sans-serif;font-weight:500;font-size:13px;color:var(--noir);opacity:.7;margin-top:4px}
+#qga .top img{width:54px;height:auto}
+#qga .view{display:none;padding:8px 16px 20px}
+#qga .view.on{display:block;animation:qgaIn .3s ease}
+@keyframes qgaIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+#qga .theme{background:var(--parme);border-radius:22px;padding:16px 18px;margin-bottom:14px}
+#qga .theme .k{font-family:'Lexend',Arial,sans-serif;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--rose)}
+#qga .theme .t{font-family:'Hemis','Lexend',Arial,sans-serif;font-size:26px;color:var(--bleu);line-height:1.1;margin-top:4px}
+#qga .weeks{display:flex;gap:8px;overflow-x:auto;padding:2px 0 12px;scrollbar-width:none}
+#qga .weeks::-webkit-scrollbar{display:none}
+#qga .wk{flex:none;border:2px solid var(--bleu);background:transparent;color:var(--bleu);border-radius:40px;padding:8px 14px;font-family:'Lexend',Arial,sans-serif;font-weight:600;font-size:13px}
+#qga .wk.on{background:var(--bleu);color:var(--creme)}
+#qga .wk.lock{opacity:.45}
+#qga .prog{background:var(--bleu);color:var(--creme);border-radius:22px;padding:16px 18px;display:flex;align-items:center;gap:16px;margin-bottom:14px}
+#qga .ring{flex:none;width:62px;height:62px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:conic-gradient(var(--jaune) var(--p,0%),rgba(255,245,227,.22) 0);transition:background .5s}
+#qga .ring b{width:48px;height:48px;border-radius:50%;background:var(--bleu);display:flex;align-items:center;justify-content:center;font-family:'Lexend',Arial,sans-serif;font-size:15px}
+#qga .prog .l1{font-family:'Lexend',Arial,sans-serif;font-weight:700;font-size:17px;line-height:1.2}
+#qga .prog .l2{font-size:13px;opacity:.85;margin-top:3px}
+#qga .card{background:#fff;border-radius:22px;margin-bottom:12px;border:2px solid transparent;transition:border-color .3s,opacity .3s;overflow:hidden}
+#qga .card.done{border-color:var(--parme)}
+#qga .card .hd{display:flex;align-items:center;gap:12px;padding:16px;width:100%;background:none;border:0;text-align:left;color:inherit}
+#qga .chk{flex:none;width:34px;height:34px;border-radius:50%;border:2.5px solid var(--bleu);display:flex;align-items:center;justify-content:center;background:#fff;transition:background .25s,transform .25s}
+#qga .chk svg{width:18px;height:18px;opacity:0;transition:opacity .2s}
+#qga .card.done .chk{background:var(--bleu);transform:scale(1.05)}
+#qga .card.done .chk svg{opacity:1}
+#qga .tag{display:inline-block;font-family:'Lexend',Arial,sans-serif;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:20px;padding:3px 9px;margin-bottom:5px}
+#qga .tag.Com{background:#FFE3F1;color:var(--rose)}
+#qga .tag.Prospection{background:#E5EBFF;color:var(--bleu)}
+#qga .tag.Vente{background:#FFE6DE;color:var(--orange)}
+#qga .ct{flex:1;min-width:0}
+#qga .ct .tt{font-family:'Lexend',Arial,sans-serif;font-weight:700;font-size:16px;line-height:1.25;color:var(--noir)}
+#qga .card.done .tt{opacity:.55}
+#qga .ct .du{font-size:12px;opacity:.6;margin-top:3px}
+#qga .arr{flex:none;width:22px;height:22px;transition:transform .25s;color:var(--bleu)}
+#qga .card.open .arr{transform:rotate(180deg)}
+#qga .bd{display:none;padding:0 18px 18px;font-size:15px;line-height:1.55}
+#qga .card.open .bd{display:block}
+#qga .bd .why{background:var(--creme);border-radius:14px;padding:12px 14px;margin-bottom:12px}
+#qga .bd ol{margin:0 0 14px;padding-left:20px}
+#qga .bd li{margin-bottom:8px}
+#qga .bd a.lk{display:inline-block;color:var(--rose);font-weight:600;margin-bottom:14px}
+#qga .btn{display:block;width:100%;border:0;border-radius:40px;padding:14px 18px;font-family:'Lexend',Arial,sans-serif;font-weight:700;font-size:15px;background:var(--rose);color:#fff}
+#qga .btn.alt{background:transparent;color:var(--bleu);border:2px solid var(--bleu)}
+#qga .bravo{display:none;text-align:center;background:var(--jaune);border-radius:22px;padding:18px;margin-top:6px}
+#qga .bravo.on{display:block;animation:qgaIn .4s ease}
+#qga .bravo .b1{font-family:'Hemis','Lexend',Arial,sans-serif;font-size:28px;color:var(--bleu)}
+#qga .bravo .b2{font-size:14px;margin-top:4px}
+#qga .locked{background:#fff;border-radius:22px;padding:22px;text-align:center}
+#qga .locked .l1{font-family:'Lexend',Arial,sans-serif;font-weight:700;font-size:18px;color:var(--bleu)}
+#qga .locked .l2{font-size:14px;margin-top:6px;opacity:.75}
+#qga .sec{font-family:'Lexend',Arial,sans-serif;font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--bleu);margin:18px 2px 8px;display:flex;justify-content:space-between}
+#qga .sec span{opacity:.5}
+#qga .pc{background:#fff;border-radius:18px;padding:12px 14px;margin-bottom:8px;display:flex;align-items:center;gap:10px}
+#qga .pc .nm{flex:1;min-width:0}
+#qga .pc .nm b{display:block;font-family:'Lexend',Arial,sans-serif;font-size:15px}
+#qga .pc .nm small{display:block;font-size:13px;opacity:.65;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#qga .mv{flex:none;width:36px;height:36px;border-radius:50%;border:2px solid var(--parme);background:#fff;color:var(--bleu);display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700}
+#qga .mv.del{color:var(--orange)}
+#qga .empty{font-size:14px;opacity:.6;padding:6px 4px 4px}
+#qga .addf{background:#fff;border-radius:22px;padding:16px;margin-bottom:6px}
+#qga .addf input{width:100%;border:2px solid var(--parme);border-radius:14px;padding:12px 14px;font-family:inherit;font-size:16px;margin-bottom:8px;background:#fff;color:var(--noir)}
+#qga .addf input:focus{outline:none;border-color:var(--bleu)}
+#qga .stats{display:flex;gap:8px;margin-bottom:6px}
+#qga .stats div{flex:1;background:#fff;border-radius:18px;padding:12px 8px;text-align:center}
+#qga .stats b{display:block;font-family:'Lexend',Arial,sans-serif;font-size:24px;color:var(--bleu)}
+#qga .stats small{font-size:12px;opacity:.7}
+#qga .tile{display:flex;align-items:center;gap:14px;background:#fff;border-radius:22px;padding:16px;margin-bottom:10px;text-decoration:none;color:inherit}
+#qga .tile .ic{flex:none;width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+#qga .tile .ic svg{width:24px;height:24px}
+#qga .tile b{display:block;font-family:'Lexend',Arial,sans-serif;font-size:16px}
+#qga .tile small{display:block;font-size:13px;opacity:.7;margin-top:2px}
+#qga .nav{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:480px;background:#fff;border-top:2px solid var(--parme);display:flex;padding:8px 8px;padding-bottom:max(10px,env(safe-area-inset-bottom));z-index:20}
+#qga .nav button{flex:1;border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:3px;font-family:'Lexend',Arial,sans-serif;font-weight:600;font-size:12px;color:var(--noir);opacity:.5;padding:6px 0}
+#qga .nav button svg{width:24px;height:24px}
+#qga .nav button.on{opacity:1;color:var(--bleu)}
+#qga .inst{display:none;background:var(--bleu);color:var(--creme);border-radius:22px;padding:14px 16px;margin:0 16px 10px;font-size:14px;align-items:center;gap:12px}
+#qga .inst.on{display:flex}
+#qga .inst b{font-family:'Lexend',Arial,sans-serif}
+#qga .inst button{flex:none;border:0;border-radius:30px;background:var(--jaune);color:var(--bleu);font-weight:700;padding:9px 14px;font-size:13px}
+#qga .inst .x{background:transparent;color:var(--creme);padding:4px 6px;font-size:18px}
+#qga .toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%) translateY(20px);background:var(--noir);color:#fff;border-radius:30px;padding:10px 18px;font-size:14px;opacity:0;transition:all .3s;z-index:30;pointer-events:none;white-space:nowrap}
+#qga .toast.on{opacity:1;transform:translateX(-50%)}
+</style>
+
+<div id="qga">
+  <div class="top">
+    <div class="hi"><span id="qga-hello">Bonjour</span><small id="qga-sub">Une action à la fois</small></div>
+    <img src="https://qgdesindep.fr/wp-content/uploads/2026/12/logo-QG-des-indep-rose.png" alt="Le QG des indép’">
+  </div>
+  <div class="inst" id="qga-inst"><div style="flex:1"><b>Installe l’appli</b><br><span id="qga-inst-txt">Pour la retrouver sur ton écran d’accueil.</span></div><button type="button" id="qga-inst-go">Installer</button><button type="button" class="x" id="qga-inst-x" aria-label="Fermer">×</button></div>
+
+  <section class="view on" id="v-semaine">
+    <div class="theme"><div class="k" id="qga-mois">Le thème du mois</div><div class="t" id="qga-theme"></div></div>
+    <div class="weeks" id="qga-weeks"></div>
+    <div id="qga-week"></div>
+  </section>
+
+  <section class="view" id="v-pipe">
+    <div class="stats"><div><b id="st-a">0</b><small>à contacter</small></div><div><b id="st-d">0</b><small>en discussion</small></div><div><b id="st-s">0</b><small>signés</small></div></div>
+    <div class="sec">Ajouter un contact</div>
+    <form class="addf" id="qga-add" autocomplete="off">
+      <input name="nom" placeholder="Nom ou prénom" required maxlength="60">
+      <input name="info" placeholder="Métier, entreprise ou note (facultatif)" maxlength="90">
+      <button class="btn" type="submit">Ajouter à « À contacter »</button>
+    </form>
+    <div id="qga-cols"></div>
+  </section>
+
+  <section class="view" id="v-qg">
+    <div class="theme"><div class="k">Ce mois-ci au QG</div><div class="t" id="qga-theme2"></div></div>
+    <a class="tile" href="/membres/"><span class="ic" style="background:#FFE3F1;color:#FF008F"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><polygon points="10,8 16,12 10,16" fill="currentColor" stroke="none"/></svg></span><span><b>Le live du mois</b><small>Date et lien dans l’espace membres</small></span></a>
+    <a class="tile" href="/membres/"><span class="ic" style="background:#E5EBFF;color:#0038FF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H8l-4 4z"/></svg></span><span><b>L’entraide</b><small>Pose ta question aux membres</small></span></a>
+    <a class="tile" href="/annuaire/"><span class="ic" style="background:#E8D4FF;color:#0038FF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2c2.6.2 4.6 2 5.4 5.3"/></svg></span><span><b>L’annuaire des membres</b><small>Trouve et recommande les autres</small></span></a>
+    <a class="tile" href="/le-mag/"><span class="ic" style="background:#FFF7A8;color:#0038FF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><span><b>Le Mag</b><small>Les indépendants du QG à l’honneur</small></span></a>
+    <a class="tile" href="/atelier/"><span class="ic" style="background:#FFE6DE;color:#F72900"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/></svg></span><span><b>L’atelier</b><small>Guides, outils et formations</small></span></a>
+    <a class="tile" href="/account/"><span class="ic" style="background:#fff;border:2px solid #E8D4FF;color:#0038FF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.2-6 8-6s7 2 8 6"/></svg></span><span><b>Mon compte</b><small>Abonnement et factures</small></span></a>
+  </section>
+
+  <nav class="nav">
+    <button type="button" class="on" data-v="v-semaine"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M8.5 15l2 2 4-4"/></svg>Cette semaine</button>
+    <button type="button" data-v="v-pipe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="10" y="4" width="5" height="11" rx="1.5"/><rect x="17" y="4" width="4" height="7" rx="1.5"/></svg>Mon pipe</button>
+    <button type="button" data-v="v-qg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Le QG</button>
+  </nav>
+  <div class="toast" id="qga-toast"></div>
+</div>
+
+<script>
+/* Programme de l'appli du QG des indép'. Une semaine = 3 conseils (com, prospection, vente).
+   "debut" = lundi où la semaine se débloque (format AAAA-MM-JJ). */
+window.QG_PROGRAMME = {
+  mois: "Janvier 2027",
+  theme: "Trouver tes premiers clients de l'année",
+  intro: "Ce mois-ci, on va chercher les clients là où ils sont déjà : dans ton réseau, chez tes anciens clients et autour de ton métier.",
+  semaines: [
+    {
+      debut: "2027-01-04",
+      titre: "Commence par ceux qui te connaissent",
+      conseils: [
+        {
+          id: "s1-com", cat: "Com", duree: "30 min",
+          titre: "Dis que tu es disponible en janvier",
+          pourquoi: "Ton entourage ne sait pas toujours que tu as de la place. Tant que tu ne le dis pas, personne ne pense à toi.",
+          etapes: [
+            "Écris un post ou une story : ce que tu proposes, pour qui, et quand tu as de la place.",
+            "Termine par une seule façon de te contacter (message privé, téléphone ou lien).",
+            "Publie-le avant vendredi."
+          ]
+        },
+        {
+          id: "s1-prospection", cat: "Prospection", duree: "45 min",
+          titre: "Ressors les « plus tard »",
+          pourquoi: "Les personnes qui t'ont dit « pas maintenant » l'an dernier sont souvent prêtes en janvier.",
+          etapes: [
+            "Liste 10 personnes : devis non signés, demandes restées sans suite, contacts croisés en salon ou en réseau.",
+            "Ajoute-les dans ton pipe, colonne « À contacter ».",
+            "Envoie un message simple à 3 d'entre elles cette semaine : prends des nouvelles et demande où en est leur projet."
+          ]
+        },
+        {
+          id: "s1-vente", cat: "Vente", duree: "30 min",
+          titre: "Recontacte 3 anciens clients",
+          pourquoi: "Un client qui t'a déjà fait confiance revient plus facilement qu'un inconnu ne se décide.",
+          etapes: [
+            "Choisis 3 anciens clients contents de ton travail.",
+            "Envoie-leur un message personnel : demande comment ça va depuis votre dernière collaboration.",
+            "Propose la suite logique de ce que tu as fait pour eux (entretien, nouvelle commande, étape suivante)."
+          ]
+        }
+      ]
+    },
+    {
+      debut: "2027-01-11",
+      titre: "Rends-toi facile à trouver et à recommander",
+      conseils: [
+        {
+          id: "s2-com", cat: "Com", duree: "20 min",
+          titre: "Remets ta fiche Google à jour",
+          pourquoi: "Beaucoup de clients te découvrent en tapant ton métier et ta ville. Une fiche vivante inspire confiance.",
+          etapes: [
+            "Ajoute 3 photos récentes de ton travail ou de ton lieu.",
+            "Publie une actualité : ce que tu proposes en janvier.",
+            "Vérifie tes horaires et ton numéro. Le guide « Ta fiche Google qui fait venir des clients » t'aide pas à pas."
+          ],
+          lien: { texte: "Ouvrir le guide fiche Google", url: "https://qgdesindep.fr/wp-content/uploads/2026/12/guide-fiche-google.pdf" }
+        },
+        {
+          id: "s2-prospection", cat: "Prospection", duree: "20 min",
+          titre: "Demande 2 recommandations",
+          pourquoi: "Un client content recommande volontiers, à condition qu'on le lui demande et qu'on lui facilite la tâche.",
+          etapes: [
+            "Choisis 2 clients satisfaits.",
+            "Demande-leur s'ils connaissent quelqu'un à qui ton travail pourrait servir.",
+            "Joins une phrase prête à transférer : qui tu es, ce que tu fais, comment te joindre."
+          ]
+        },
+        {
+          id: "s2-vente", cat: "Vente", duree: "30 min",
+          titre: "Prépare ta réponse à « c'est combien ? »",
+          pourquoi: "Un prix lâché seul fait fuir. Un prix expliqué, avec une prochaine étape, fait avancer la discussion.",
+          etapes: [
+            "Écris ta réponse type : ton prix, ce qui est inclus, et ce qui fait la différence.",
+            "Ajoute une prochaine étape claire : un appel, un rendez-vous ou une date de démarrage.",
+            "Garde-la dans les notes de ton téléphone pour l'envoyer en un clic."
+          ]
+        }
+      ]
+    },
+    {
+      debut: "2027-01-18",
+      titre: "Va chercher les clients là où ils sont",
+      conseils: [
+        {
+          id: "s3-com", cat: "Com", duree: "30 min",
+          titre: "Montre un résultat concret",
+          pourquoi: "Un exemple réel convainc plus qu'une liste de services.",
+          etapes: [
+            "Choisis une réalisation récente : un avant/après, un projet terminé, un client aidé.",
+            "Raconte-la en 3 temps : la situation de départ, ce que tu as fait, le résultat.",
+            "Publie-la, avec l'accord de ton client si tu le cites."
+          ]
+        },
+        {
+          id: "s3-prospection", cat: "Prospection", duree: "45 min",
+          titre: "Trouve ceux qui ont déjà tes clients",
+          pourquoi: "Un professionnel qui travaille avec la même clientèle que toi peut t'envoyer des clients chaque mois.",
+          etapes: [
+            "Liste 5 métiers complémentaires au tien (ceux que tes clients voient avant ou après toi).",
+            "Trouve un professionnel près de chez toi pour 2 de ces métiers. L'annuaire du QG peut t'aider.",
+            "Contacte-les pour vous présenter et voir comment vous recommander l'un l'autre."
+          ],
+          lien: { texte: "Ouvrir l'annuaire", url: "https://qgdesindep.fr/annuaire/" }
+        },
+        {
+          id: "s3-vente", cat: "Vente", duree: "30 min",
+          titre: "Relance tes devis sans réponse",
+          pourquoi: "Un devis sans réponse n'est pas un refus. Souvent, la personne a juste oublié ou attend un signe.",
+          etapes: [
+            "Liste tous les devis envoyés sans réponse depuis plus de 7 jours.",
+            "Relance chacun avec une question simple : « Est-ce que ce projet est toujours d'actualité pour toi ? »",
+            "Note les réponses dans ton pipe."
+          ]
+        }
+      ]
+    },
+    {
+      debut: "2027-01-25",
+      titre: "Transforme et garde ce qui marche",
+      conseils: [
+        {
+          id: "s4-com", cat: "Com", duree: "30 min",
+          titre: "Réponds à la question qu'on te pose le plus",
+          pourquoi: "Si une question revient souvent, d'autres clients se la posent sans oser te la poser.",
+          etapes: [
+            "Note la question qu'on te pose le plus souvent.",
+            "Réponds-y simplement, avec un exemple concret.",
+            "Publie ta réponse en post, en story ou sur ta fiche Google."
+          ]
+        },
+        {
+          id: "s4-prospection", cat: "Prospection", duree: "15 min",
+          titre: "Fais-toi connaître des autres membres",
+          pourquoi: "Les membres du QG sont aussi ton réseau : plus ils te connaissent, plus ils pensent à toi.",
+          etapes: [
+            "Présente-toi dans l'espace d'entraide : ton métier, ta ville, le client idéal que tu cherches.",
+            "Complète ta fiche dans l'annuaire.",
+            "Recommande un autre membre à quelqu'un de ton entourage."
+          ],
+          lien: { texte: "Aller dans l'espace membres", url: "https://qgdesindep.fr/membres/" }
+        },
+        {
+          id: "s4-vente", cat: "Vente", duree: "20 min",
+          titre: "Fais le bilan de ton mois",
+          pourquoi: "Savoir d'où viennent tes clients te permet de miser juste en février.",
+          etapes: [
+            "Ouvre ton pipe : compte tes contacts, tes discussions en cours et tes clients signés.",
+            "Repère l'action de janvier qui t'a apporté le plus de réponses.",
+            "Choisis-la comme action prioritaire pour février."
+          ]
+        }
+      ]
+    }
+  ]
+};
+
+(function(){
+var P=window.QG_PROGRAMME, C=window.QG_APP||{}, $=function(i){return document.getElementById(i)};
+var CHECK='<svg viewBox="0 0 24 24" fill="none" stroke="#FFF5E3" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+var ARR='<svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>';
+var COLS=[['a','À contacter'],['d','En discussion'],['s','Signé']];
+var S={fait:{},pipe:[]};
+try{var c=JSON.parse(localStorage.getItem('qga-etat')||'null');if(c){S=c}}catch(e){}
+if(!S.fait)S.fait={};if(!S.pipe)S.pipe=[];
+function esc(t){var d=document.createElement('div');d.textContent=t==null?'':String(t);return d.innerHTML}
+function toast(m){var t=$('qga-toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.k);toast.k=setTimeout(function(){t.classList.remove('on')},1800)}
+var saveT;
+function save(){try{localStorage.setItem('qga-etat',JSON.stringify(S))}catch(e){}
+  clearTimeout(saveT);saveT=setTimeout(function(){if(!C.nonce)return;fetch('/wp-json/qg/v1/appli',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json','X-WP-Nonce':C.nonce},body:JSON.stringify({etat:S})}).catch(function(){})},500)}
+function load(){if(!C.nonce)return;fetch('/wp-json/qg/v1/appli',{credentials:'same-origin',headers:{'X-WP-Nonce':C.nonce}}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j){if(j.etat){S=j.etat;if(!S.fait)S.fait={};if(!S.pipe)S.pipe=[];try{localStorage.setItem('qga-etat',JSON.stringify(S))}catch(e){}renderWeek();renderPipe()}}}).catch(function(){})}
+
+/* Semaines */
+var MOIS=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
+function dt(s){var p=s.split('-');return new Date(+p[0],+p[1]-1,+p[2])}
+function jour(s){var d=dt(s);return 'lundi '+d.getDate()+' '+MOIS[d.getMonth()]}
+var now=new Date();
+function ouverte(w){if(C.admin)return true;return now>=dt(w.debut)}
+var cur=0;P.semaines.forEach(function(w,i){if(ouverte(w))cur=i});
+function renderWeeks(){var h='';P.semaines.forEach(function(w,i){h+='<button type="button" class="wk'+(i===cur?' on':'')+(ouverte(w)?'':' lock')+'" data-i="'+i+'">Semaine '+(i+1)+'</button>'});$('qga-weeks').innerHTML=h}
+function renderWeek(){renderWeeks();var w=P.semaines[cur],box=$('qga-week');
+  if(!ouverte(w)){box.innerHTML='<div class="locked"><div class="l1">Patience, ça arrive</div><div class="l2">Tes 3 conseils de la semaine '+(cur+1)+' se débloquent le '+jour(w.debut)+'.</div></div>';return}
+  var n=0;w.conseils.forEach(function(c){if(S.fait[c.id])n++});
+  var h='<div class="prog"><div class="ring" style="--p:'+Math.round(n/3*100)+'%"><b>'+n+'/3</b></div><div><div class="l1">'+esc(w.titre)+'</div><div class="l2">3 conseils à faire à ton rythme cette semaine</div></div></div>';
+  w.conseils.forEach(function(c){var d=!!S.fait[c.id];
+    h+='<div class="card'+(d?' done':'')+'" data-id="'+c.id+'"><button type="button" class="hd"><span class="chk" data-act="chk">'+CHECK+'</span><span class="ct"><span class="tag '+c.cat+'">'+esc(c.cat)+'</span><span class="tt" style="display:block">'+esc(c.titre)+'</span><span class="du" style="display:block">'+esc(c.duree)+'</span></span>'+ARR+'</button>'
+     +'<div class="bd"><div class="why">'+esc(c.pourquoi)+'</div><ol>'+c.etapes.map(function(e){return '<li>'+esc(e)+'</li>'}).join('')+'</ol>'
+     +(c.lien?'<a class="lk" href="'+esc(c.lien.url)+'" target="_blank" rel="noopener">'+esc(c.lien.texte)+' →</a>':'')
+     +'<button type="button" class="btn'+(d?' alt':'')+'" data-act="chk">'+(d?'Je n’ai pas fini':'C’est fait')+'</button></div></div>'});
+  h+='<div class="bravo'+(n===3?' on':'')+'"><div class="b1">Semaine bouclée !</div><div class="b2">Bravo. Les prochains conseils arrivent lundi.</div></div>';
+  box.innerHTML=h}
+$('qga-weeks').addEventListener('click',function(e){var b=e.target.closest('.wk');if(!b)return;cur=+b.getAttribute('data-i');renderWeek()});
+$('qga-week').addEventListener('click',function(e){var card=e.target.closest('.card');if(!card)return;var id=card.getAttribute('data-id');
+  if(e.target.closest('[data-act=chk]')){var was=!!S.fait[id];if(was){delete S.fait[id]}else{S.fait[id]=new Date().toISOString().slice(0,10)}save();var open=card.classList.contains('open');renderWeek();
+    var nc=document.querySelector('#qga-week .card[data-id="'+id+'"]');if(nc){if(open){if(was)nc.classList.add('open')}}
+    if(!was){var w=P.semaines[cur],n=0;w.conseils.forEach(function(c){if(S.fait[c.id])n++});toast(n===3?'Semaine bouclée, bravo !':'Bien joué, c’est coché')}return}
+  if(e.target.closest('.hd'))card.classList.toggle('open')});
+
+/* Pipe */
+function renderPipe(){var cnt={a:0,d:0,s:0},h='';S.pipe.forEach(function(p){cnt[p.col]=(cnt[p.col]||0)+1});
+  $('st-a').textContent=cnt.a;$('st-d').textContent=cnt.d;$('st-s').textContent=cnt.s;
+  COLS.forEach(function(col,ci){var list=S.pipe.filter(function(p){return p.col===col[0]});
+    h+='<div class="sec">'+col[1]+'<span>'+list.length+'</span></div>';
+    if(!list.length)h+='<div class="empty">'+(ci===0?'Ajoute les personnes à recontacter.':'Personne pour l’instant.')+'</div>';
+    list.forEach(function(p){h+='<div class="pc" data-id="'+p.id+'"><span class="nm"><b>'+esc(p.nom)+'</b>'+(p.info?'<small>'+esc(p.info)+'</small>':'')+'</span>'
+      +(ci>0?'<button type="button" class="mv" data-m="-1" aria-label="Reculer">‹</button>':'')
+      +(ci<2?'<button type="button" class="mv" data-m="1" aria-label="Avancer">›</button>':'')
+      +'<button type="button" class="mv del" data-m="x" aria-label="Supprimer">×</button></div>'})});
+  $('qga-cols').innerHTML=h}
+$('qga-add').addEventListener('submit',function(e){e.preventDefault();var f=e.target,nom=f.nom.value.trim();if(!nom)return;
+  S.pipe.push({id:'p'+Date.now(),nom:nom,info:f.info.value.trim(),col:'a'});f.reset();save();renderPipe();toast('Contact ajouté')});
+$('qga-cols').addEventListener('click',function(e){var b=e.target.closest('.mv');if(!b)return;var id=b.closest('.pc').getAttribute('data-id'),m=b.getAttribute('data-m');
+  var i=S.pipe.findIndex(function(p){return p.id===id});if(i<0)return;
+  if(m==='x'){if(!confirm('Retirer ce contact de ton pipe ?'))return;S.pipe.splice(i,1)}
+  else{var order=['a','d','s'],k=order.indexOf(S.pipe[i].col)+(+m);if(k<0)k=0;if(k>2)k=2;S.pipe[i].col=order[k];if(order[k]==='s')toast('Signé, bravo !')}
+  save();renderPipe()});
+
+/* Navigation */
+document.querySelectorAll('#qga .nav button').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('#qga .nav button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');document.querySelectorAll('#qga .view').forEach(function(v){v.classList.remove('on')});$(b.getAttribute('data-v')).classList.add('on');window.scrollTo(0,0)})});
+
+/* En-tête */
+var h=now.getHours();$('qga-hello').textContent=(h<18?'Bonjour':'Bonsoir')+(C.prenom?' '+C.prenom:'');
+$('qga-mois').textContent='Le thème de '+P.mois.toLowerCase();$('qga-theme').textContent=P.theme;$('qga-theme2').textContent=P.theme;
+
+/* Installation */
+var deferred=null,inst=$('qga-inst'),stand=window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone;
+var ios=/iphone|ipad|ipod/i.test(navigator.userAgent),seen=false;try{seen=localStorage.getItem('qga-inst-x')==='1'}catch(e){}
+if(!stand){if(!seen){if(ios){$('qga-inst-txt').textContent='Touche Partager, puis « Sur l’écran d’accueil ».';$('qga-inst-go').style.display='none';inst.classList.add('on')}}}
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;if(!stand){if(!seen)inst.classList.add('on')}});
+$('qga-inst-go').addEventListener('click',function(){if(deferred){deferred.prompt();deferred=null;inst.classList.remove('on')}});
+$('qga-inst-x').addEventListener('click',function(){inst.classList.remove('on');try{localStorage.setItem('qga-inst-x','1')}catch(e){}});
+if('serviceWorker' in navigator){navigator.serviceWorker.register('/?qg_sw=1',{scope:'/appli/'}).catch(function(){})}
+
+renderWeek();renderPipe();load();
+})();
+</script>
+
+<!-- /wp:html -->
