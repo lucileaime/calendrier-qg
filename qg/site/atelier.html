@@ -552,7 +552,7 @@ fetch('/wp-json/qg/v1/idee',{method:'POST',headers:{'Content-Type':'application/
 F.addEventListener('submit',function(e){e.preventDefault();if(F.site_web_hp.value){return}var mail=F.email.value.trim();M.textContent='Envoi en cours...';
 var formations=T.textContent.indexOf('formations')>-1;
 var p;if(formations){p=fetch('/wp-json/qg/v1/idee',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:mail,idee:'Être prévenu de l’ouverture des formations',consent:'1'})})}
-else{var fd=new FormData();fd.append('fields[email]',mail);fd.append('ml-submit','1');fd.append('anticsrf','true');p=fetch('https://assets.mailerlite.com/jsonp/276064/forms/207493492781352170/subscribe',{method:'POST',body:fd,mode:'no-cors'})}
+else{p=fetch('/wp-json/qg/v1/guides',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:mail})}).then(function(r){if(!r.ok)throw new Error('x');return r})}
 p.then(function(){F.reset();M.textContent=formations?'C’est noté ! Tu seras prévenu dès l’ouverture.':'C’est envoyé ! Regarde ta boîte mail : tes guides arrivent dans quelques minutes (pense aux indésirables).'}).catch(function(){M.textContent='Une erreur est survenue, réessaie.'})})})();
 </script>
 <div class="fb" id="qg-fb" role="dialog" aria-modal="true">

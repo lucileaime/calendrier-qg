@@ -137,3 +137,83 @@ add_filter('wp_new_user_notification_email', function ($email) {
     if (strpos($req, 'fluent_cart') !== false || strpos($req, 'fluent-cart') !== false) $email['to'] = '';
     return $email;
 }, 20);
+
+// Guides de l'atelier : contact ajouté dans Brevo (liste « QG · Guides ») + e-mail des 5 guides
+function qg_brevo_key() {
+    $s = get_option('fluentmail-settings');
+    if (empty($s['connections'])) return '';
+    foreach ($s['connections'] as $c) {
+        $p = $c['provider_settings'];
+        if ($p['provider'] === 'sendinblue' && !empty($p['api_key'])) {
+            $k = $p['api_key'];
+            if (empty($p['disable_encryption']) || $p['disable_encryption'] !== 'yes') {
+                if (function_exists('fluentMailEncryptDecrypt')) $k = fluentMailEncryptDecrypt($k, 'd');
+            }
+            return $k;
+        }
+    }
+    return '';
+}
+function qg_brevo($method, $path, $body = null) {
+    $args = array('method' => $method, 'timeout' => 15, 'headers' => array('api-key' => qg_brevo_key(), 'accept' => 'application/json', 'content-type' => 'application/json'));
+    if ($body !== null) $args['body'] = wp_json_encode($body);
+    $r = wp_remote_request('https://api.brevo.com/v3' . $path, $args);
+    if (is_wp_error($r)) return array('code' => 0, 'body' => null);
+    return array('code' => wp_remote_retrieve_response_code($r), 'body' => json_decode(wp_remote_retrieve_body($r), true));
+}
+function qg_brevo_liste($nom) {
+    $opt = 'qg_brevo_liste_' . md5($nom);
+    $id = intval(get_option($opt));
+    if ($id) return $id;
+    $l = qg_brevo('GET', '/contacts/lists?limit=50');
+    if (!empty($l['body']['lists'])) foreach ($l['body']['lists'] as $x) if ($x['name'] === $nom) { update_option($opt, $x['id']); return $x['id']; }
+    $f = qg_brevo('GET', '/contacts/folders?limit=10');
+    $folder = !empty($f['body']['folders']) ? $f['body']['folders'][0]['id'] : 0;
+    if (!$folder) { $nf = qg_brevo('POST', '/contacts/folders', array('name' => 'Le QG des indép')); $folder = isset($nf['body']['id']) ? $nf['body']['id'] : 0; }
+    $c = qg_brevo('POST', '/contacts/lists', array('name' => $nom, 'folderId' => $folder));
+    if (!empty($c['body']['id'])) { update_option($opt, $c['body']['id']); return $c['body']['id']; }
+    return 0;
+}
+function qg_guides_email() {
+    $g = array(
+        array('Ta fiche Google qui fait venir des clients', 'guide-fiche-google'),
+        array('Instagram qui fait venir des clients', 'guide-instagram'),
+        array('Un site qui te ramène des clients', 'guide-site-qui-ramene-des-clients'),
+        array('Prospecter sans forcer', 'guide-prospecter-sans-forcer'),
+        array('Trouver des clients chaque mois', 'guide-trouver-des-clients-chaque-mois'),
+    );
+    $r = '#FF008F';
+    $lis = '';
+    foreach ($g as $x) $lis .= '<tr><td style="padding:10px 0;border-bottom:1px solid #E8D4FF"><a href="https://qgdesindep.fr/wp-content/uploads/2026/12/' . $x[1] . '.pdf" style="color:' . $r . ';font-weight:700;text-decoration:none;font-family:Lexend,Arial,sans-serif">' . esc_html($x[0]) . ' →</a></td></tr>';
+    return '<div style="background:#FFF5E3;padding:32px 20px;font-family:Epilogue,Arial,sans-serif">'
+        . '<div style="max-width:560px;margin:0 auto;background:#ffffff;border:2px solid #E8D4FF;border-radius:22px;padding:32px;color:#0038FF;font-size:16px;line-height:1.6">'
+        . '<p style="text-align:center;margin:0 0 18px"><img src="https://qgdesindep.fr/wp-content/uploads/2026/12/logo-QG-des-indep-rose.png" alt="Le QG des indép’" style="height:70px"></p>'
+        . '<p style="font-family:Lexend,Arial,sans-serif;font-size:24px;font-weight:700;margin:0 0 16px">Tes guides du QG des indép’ sont là</p>'
+        . '<p>Merci pour ta confiance. Voici tes 5 guides, à télécharger en un clic :</p>'
+        . '<table style="width:100%;border-collapse:collapse;margin:8px 0 20px">' . $lis . '</table>'
+        . '<p>Le QG des indép’ ouvre le 4 janvier : outils, annuaire, Mag et masterclass pour trouver des clients chaque mois. <a href="https://qgdesindep.fr/le-qg/" style="color:' . $r . '">Découvrir le QG</a></p>'
+        . '<p>À très vite,<br>Lucile</p>'
+        . '<p style="font-size:12px;opacity:.7;margin-top:24px">Tu reçois cet e-mail car tu as demandé les guides sur qgdesindep.fr. Pour ne plus rien recevoir, réponds simplement « stop » à cet e-mail.<br>Le QG des indép’ · Lucile Mollard EI · 569 route de Castellane, 69270 Cailloux-sur-Fontaines</p>'
+        . '</div></div>';
+}
+add_action('rest_api_init', function () {
+    register_rest_route('qg/v1', '/guides', array(
+        'methods' => 'POST',
+        'permission_callback' => '__return_true',
+        'callback' => function ($req) {
+            $email = sanitize_email($req->get_param('email'));
+            if (!is_email($email)) return new WP_Error('email', 'Adresse e-mail invalide.', array('status' => 400));
+            if ($req->get_param('site_web_hp')) return array('ok' => true);
+            $ip = isset($_SERVER['REMOTE_ADDR']) ? $_SERVER['REMOTE_ADDR'] : '';
+            $t = 'qg_g_' . md5($ip);
+            $n = intval(get_transient($t));
+            if ($n > 8) return new WP_Error('trop', 'Trop de demandes, réessaie plus tard.', array('status' => 429));
+            set_transient($t, $n + 1, HOUR_IN_SECONDS);
+            $liste = qg_brevo_liste('QG · Guides de l’atelier');
+            $brevo = qg_brevo('POST', '/contacts', array('email' => $email, 'listIds' => $liste ? array($liste) : array(), 'updateEnabled' => true, 'attributes' => array('SOURCE' => 'Guides atelier')));
+            if ($brevo['code'] >= 400) $brevo = qg_brevo('POST', '/contacts', array('email' => $email, 'listIds' => $liste ? array($liste) : array(), 'updateEnabled' => true));
+            $ok = wp_mail($email, 'Tes guides du QG des indép’ sont là', qg_guides_email(), array('Content-Type: text/html; charset=UTF-8', 'Reply-To: Le QG des indép’ <qgdesindep@gmail.com>'));
+            return array('ok' => (bool) $ok, 'brevo' => $brevo['code'], 'liste' => $liste);
+        },
+    ));
+});
