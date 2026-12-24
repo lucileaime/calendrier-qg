@@ -97,7 +97,7 @@ add_action('rest_api_init', function () {
             'callback' => function ($req) {
                 $c = $req->get_param('contenu');
                 if (!is_array($c)) return new WP_Error('contenu', 'Contenu invalide', array('status' => 400));
-                update_option('qg_atelier_' . $req['slug'], wp_slash(wp_json_encode($c)), false);
+                update_option('qg_atelier_' . $req['slug'], wp_json_encode($c, JSON_UNESCAPED_UNICODE), false);
                 return array('ok' => true);
             }),
     ));
