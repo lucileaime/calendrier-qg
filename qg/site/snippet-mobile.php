@@ -24,6 +24,7 @@ add_action('wp_footer', function () { ?>
 }
 @media (min-width:701px) and (max-width:1100px){.qg .nav.open .qg-menu{left:auto;width:360px}}
 html,body{overflow-x:clip}
+.qg .fan .hint2{left:0;right:0;margin-left:auto;margin-right:auto;width:max-content;max-width:calc(100% - 32px)}
 #qgf fieldset{min-width:0}
 #qgf input[type=file]{width:100%}
 #qgf input,#qgf textarea,#qgf select{max-width:100%;box-sizing:border-box}
