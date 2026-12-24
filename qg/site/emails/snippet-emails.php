@@ -252,3 +252,20 @@ add_action('rest_api_init', function () {
         },
     ));
 });
+
+// Admin : gestion des campagnes Brevo depuis le site (réservé à l'administratrice)
+add_action('rest_api_init', function () {
+    register_rest_route('qg/v1', '/brevo-admin', array(
+        'methods' => 'POST',
+        'permission_callback' => function () { return current_user_can('manage_options'); },
+        'callback' => function ($req) {
+            $j = json_decode($req->get_body(), true);
+            $m = isset($j['method']) ? strtoupper($j['method']) : 'GET';
+            $p = isset($j['path']) ? $j['path'] : '';
+            if (!preg_match('#^/(emailCampaigns|senders|contacts/lists|account)#', $p)) return new WP_Error('qg', 'Chemin non autorisé', array('status' => 403));
+            if (!in_array($m, array('GET', 'POST', 'PUT'), true)) return new WP_Error('qg', 'Méthode non autorisée', array('status' => 403));
+            if ($m === 'POST' && preg_match('#/sendNow$#', $p)) return new WP_Error('qg', 'Envoi réel bloqué ici', array('status' => 403));
+            return qg_brevo($m, $p, isset($j['body']) ? $j['body'] : null);
+        },
+    ));
+});
