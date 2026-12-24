@@ -48,7 +48,9 @@ add_action('template_redirect', function () {
     }
     if (!qg_est_appli()) return;
     if (!is_user_logged_in()) { wp_safe_redirect(wp_login_url(home_url('/appli/'))); exit; }
-    if (!qg_est_membre()) { wp_safe_redirect(home_url('/le-qg/?appli=1#tarifs')); exit; }
+    $membre = qg_est_membre();
+    if (is_page('ma-fiche')) { if (!$membre) { wp_safe_redirect(home_url('/le-qg/?appli=1#tarifs')); exit; } }
+    if (!$membre) { $atelier = function_exists('qg_a_un_atelier') ? qg_a_un_atelier() : false; if (!$atelier) { wp_safe_redirect(home_url('/le-qg/?appli=1#tarifs')); exit; } }
 }, 5);
 
 add_filter('show_admin_bar', function ($show) { return qg_est_appli() ? false : $show; }, 99);
@@ -65,7 +67,7 @@ add_action('wp_head', function () {
     echo '<meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Le QG">';
     echo '<link rel="apple-touch-icon" href="' . esc_url(get_option('qg_icone_180')) . '">';
     echo '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">';
-    echo '<script>window.QG_APP=' . wp_json_encode(array('nonce' => wp_create_nonce('wp_rest'), 'prenom' => $prenom, 'admin' => current_user_can('manage_options'))) . ';</script>';
+    echo '<script>window.QG_APP=' . wp_json_encode(array('nonce' => wp_create_nonce('wp_rest'), 'prenom' => $prenom, 'admin' => current_user_can('manage_options'), 'membre' => qg_est_membre())) . ';</script>';
 }, 1);
 
 add_action('rest_api_init', function () {

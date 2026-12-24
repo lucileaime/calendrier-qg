@@ -48,8 +48,15 @@ add_filter('gettext', function ($t, $text, $domain) {
 add_action('user_register', function ($user_id) {
     $req = (isset($_SERVER['REQUEST_URI']) ? $_SERVER['REQUEST_URI'] : '') . ' ' . (isset($_REQUEST['action']) ? $_REQUEST['action'] : '');
     if (strpos($req, 'fluent_cart') === false && strpos($req, 'fluent-cart') === false) return;
+    add_action('shutdown', function () use ($user_id) { qg_bienvenue_envoyer($user_id); });
+}, 20);
+
+function qg_bienvenue_envoyer($user_id) {
     $user = get_userdata($user_id);
     if (!$user) return;
+    $membre = function_exists('qg_est_membre') ? qg_est_membre($user_id) : true;
+    $atelier = (!$membre && function_exists('qg_a_un_atelier')) ? qg_a_un_atelier($user_id) : false;
+    if ($atelier) { qg_bienvenue_atelier($user); return; }
     $key = get_password_reset_key($user);
     if (is_wp_error($key)) return;
     $lien = network_site_url('wp-login.php?action=rp&key=' . $key . '&login=' . rawurlencode($user->user_login), 'login');
@@ -72,7 +79,31 @@ add_action('user_register', function ($user_id) {
         . '<p style="font-size:12px;opacity:.7;margin-top:24px">Le QG des indép’ · Lucile Mollard EI · SIRET 899 254 403 00020</p>'
         . '</div></div>';
     wp_mail($user->user_email, 'Bienvenue au QG des indép’ : tes accès', $html, array('Content-Type: text/html; charset=UTF-8'));
-}, 20);
+}
+
+function qg_bienvenue_atelier($user) {
+    $key = get_password_reset_key($user);
+    if (is_wp_error($key)) return;
+    $lien = network_site_url('wp-login.php?action=rp&key=' . $key . '&login=' . rawurlencode($user->user_login), 'login');
+    $prenom = $user->first_name ? $user->first_name : $user->display_name;
+    if (strpos($prenom, '@') !== false) $prenom = '';
+    $c = '#0038FF'; $r = '#FF008F';
+    $html = '<div style="background:#FFF5E3;padding:32px 20px;font-family:Epilogue,Arial,sans-serif">'
+        . '<div style="max-width:560px;margin:0 auto;background:#ffffff;border:2px solid #E8D4FF;border-radius:22px;padding:32px;color:' . $c . ';font-size:16px;line-height:1.6">'
+        . '<p style="font-family:Lexend,Arial,sans-serif;font-size:24px;font-weight:700;margin:0 0 16px">Ton atelier t’attend' . ($prenom ? ', ' . esc_html($prenom) : '') . ' !</p>'
+        . '<p>Merci pour ton achat. Ton atelier est disponible tout de suite, dans l’appli du QG, sur ton téléphone comme sur ton ordinateur.</p>'
+        . '<p style="font-family:Lexend,Arial,sans-serif;font-size:18px;font-weight:700;margin:24px 0 8px">Tes accès</p>'
+        . '<p><strong>Ton identifiant :</strong> ' . esc_html($user->user_email) . '<br>'
+        . '<strong>Ton mot de passe :</strong> à créer en un clic ici : <a href="' . esc_url($lien) . '" style="color:' . $r . ';font-weight:700">je choisis mon mot de passe</a></p>'
+        . '<p><strong>Ton atelier :</strong> <a href="https://qgdesindep.fr/appli/#ateliers" style="color:' . $r . '">qgdesindep.fr/appli</a>, onglet « Ateliers ».<br>Sur ton téléphone, ajoute l’appli à ton écran d’accueil pour la retrouver en un geste.</p>'
+        . '<p>Tes réponses s’enregistrent au fur et à mesure : tu peux t’arrêter et reprendre quand tu veux.</p>'
+        . '<p>Pour voir ta facture : <a href="https://qgdesindep.fr/account/" style="color:' . $r . '">mon compte</a>.</p>'
+        . '<p>Une question ? Écris-moi à <a href="mailto:qgdesindep@gmail.com" style="color:' . $r . '">qgdesindep@gmail.com</a>.</p>'
+        . '<p>Belle année 2027,<br>Lucile</p>'
+        . '<p style="font-size:12px;opacity:.7;margin-top:24px">Le QG des indép’ · Lucile Mollard EI · SIRET 899 254 403 00020</p>'
+        . '</div></div>';
+    wp_mail($user->user_email, 'Ton atelier est prêt : tes accès', $html, array('Content-Type: text/html; charset=UTF-8'));
+}
 
 
 // Facture conforme, générée automatiquement à partir de chaque paiement (lien : /?qg_facture=<identifiant de transaction>)
