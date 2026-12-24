@@ -161,7 +161,8 @@ header.wp-block-template-part,footer.wp-block-template-part{display:none!importa
 #qga .at-k.pp0 small{color:var(--rose)}
 #qga .at-k.pp2{background:var(--rose);color:#fff}
 #qga .at-k.pp2 small{color:var(--jaune)}
-#qga .at-note{background:#fff;border-radius:16px;padding:12px 14px;font-size:14px;line-height:1.5;margin:8px 0}
+#qga .at-note,#qga .at-note.warn,#qga .at-note.ok{background:#fff;border-radius:16px;padding:12px 14px;font-size:14px;line-height:1.5;margin:8px 0;color:#16161D;opacity:1;visibility:visible}
+#qga .at-note b{color:#0038FF}
 #qga .at-note.warn{border-left:5px solid var(--orange)}
 #qga .at-note.ok{border-left:5px solid var(--bleu)}
 #qga .at-vide{background:rgba(255,255,255,.6);border:2px dashed var(--parme);border-radius:16px;padding:14px;font-size:14px;opacity:.85}
@@ -364,6 +365,7 @@ var CHECK='<svg viewBox="0 0 24 24" fill="none" stroke="#FFF5E3" stroke-width="3
 var MOIS=['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'];
 var ROUE=[['ca','Chiffre d’affaires'],['clients','Clients'],['temps','Temps de travail'],['energie','Énergie'],['perso','Vie perso et famille'],['fierte','Fierté de mon travail']];
 var SEM=[['prod','Production','de production'],['vente','Vente','de vente'],['com','Com','de com'],['admin','Admin','d’admin'],['off','Off','off']];
+var MC=['Janv.','Févr.','Mars','Avr.','Mai','Juin','Juil.','Août','Sept.','Oct.','Nov.','Déc.'];
 var JOURS=['Lundi','Mardi','Mercredi','Jeudi','Vendredi'];
 function esc(t){var d=document.createElement('div');d.textContent=t==null?'':String(t);return d.innerHTML.split('"').join('&quot;')}
 function nb(v){if(v==null)return 0;var s=String(v).split(' ').join('').split(' ').join('').split(' ').join('').split(',').join('.');var n=parseFloat(s);return isNaN(n)?0:n}
@@ -497,7 +499,7 @@ function suivi(){CUR={id:'suivi'};var h='<button type="button" class="at-back" d
   +'<div class="at-nav"><button type="button" class="btn alt" data-act="accueil">Retour à l’atelier</button></div>';box.innerHTML=h;maj();window.scrollTo(0,0)}
 function objMois(i,v){if(i<3){var x=nb(R.v['t1_'+i+'_obj']);return x||v._om||0}var q=Math.floor(i/3),y=nb(R.v['an_'+q+'_obj']);return (y||(v._obj/4))/3}
 function suiviTab(v){var h='<div class="at-sv"><div class="hd"><span>Mois</span><span>CA réel</span><span>Clients</span><span>Conv.</span></div>';
-  MOIS.forEach(function(m,i){var s=R.suivi[i]||{};h+='<div class="rw"><span><b>'+m.slice(0,4)+(m.length>4?'.':'')+'</b><small>obj. '+fmt(objMois(i,v))+' €</small></span><input type="number" inputmode="decimal" min="0" data-sv="'+i+'" data-k="ca" value="'+esc(s.ca||'')+'" placeholder="€"><input type="number" inputmode="numeric" min="0" data-sv="'+i+'" data-k="cl" value="'+esc(s.cl||'')+'"><input type="number" inputmode="numeric" min="0" data-sv="'+i+'" data-k="cv" value="'+esc(s.cv||'')+'"></div>'});
+  MOIS.forEach(function(m,i){var s=R.suivi[i]||{};h+='<div class="rw"><span><b>'+MC[i]+'</b><small>obj. '+fmt(objMois(i,v))+' €</small></span><input type="number" inputmode="decimal" min="0" data-sv="'+i+'" data-k="ca" value="'+esc(s.ca||'')+'" placeholder="€"><input type="number" inputmode="numeric" min="0" data-sv="'+i+'" data-k="cl" value="'+esc(s.cl||'')+'"><input type="number" inputmode="numeric" min="0" data-sv="'+i+'" data-k="cv" value="'+esc(s.cv||'')+'"></div>'});
   return h+'</div>'}
 function suiviGraph(v){var max=1,rows=[],cr=0,co=0,last=-1;
   for(var i=0;i<12;i++){var s=R.suivi[i]||{},ca=nb(s.ca),ob=objMois(i,v);rows.push([ca,ob]);if(ca>max)max=ca;if(ob>max)max=ob;if(s.ca!=null){if(s.ca!==''){last=i}}}
@@ -552,7 +554,7 @@ function mixSum(v){if(!R.mix.length)return '<div class="at-vide">Ajoute ta premi
   if(v._obj){if(v._ecart>0){var o1=R.mix[0],px=nb(o1.prix)*(o1.type==='m'?Math.max(1,nb(o1.mo)):1);h+='<div class="at-note warn">Il te manque <b>'+v.ecart+' €</b>.'+(px?' Soit environ '+Math.ceil(v._ecart/px)+' vente'+(Math.ceil(v._ecart/px)>1?'s':'')+' de plus de « '+esc(o1.nom||'ton offre 1')+' ».':'')+'</div>'}
     else{h+='<div class="at-note ok">Ton plan de ventes atteint ton objectif. Bravo.</div>'}}
   return h}
-function saisonHtml(v){var h='<div class="at-ms">';MOIS.forEach(function(m,i){var s=R.saison[i]||'';h+='<button type="button" class="'+s+'" data-ms="'+i+'">'+m.slice(0,4)+(m.length>4?'.':'')+'</button>'});
+function saisonHtml(v){var h='<div class="at-ms">';MOIS.forEach(function(m,i){var s=R.saison[i]||'';h+='<button type="button" class="'+s+'" data-ms="'+i+'">'+MC[i]+'</button>'});
   h+='</div><div class="at-leg"><span class="fort">Mois fort</span><span class="calme">Mois calme</span><span>Touche un mois pour changer</span></div><div data-calc="saisonsum"></div>';return h}
 function decal(){var c=String(val('cycle')||'');if(c.indexOf('Moins')===0)return 0;if(c.indexOf('1 à 4')===0)return 1;if(c.indexOf('1 à 3')===0)return 2;return 4}
 function saisonSum(){var fort=[],calme=[],d=decal(),lance=[];
