@@ -129,7 +129,7 @@ add_action('template_redirect', function () {
     . '<table><thead><tr><th>Désignation</th><th class="c">Qté</th><th class="r">Prix unitaire HT</th><th class="r">Total HT</th></tr></thead><tbody>' . $lignes . '</tbody></table>'
     . '<div class="tot"><div><span>Total HT</span><span>' . $e($total) . '</span></div><div><span>TVA</span><span>0,00 €</span></div><div class="big"><span>Total TTC</span><span>' . $e($total) . '</span></div></div>'
     . '<div class="paid">Facture acquittée le ' . esc_html($date) . ' par ' . esc_html($o->payment_method_title ? $o->payment_method_title : 'PayPal') . '</div>'
-    . '<div class="legal">TVA non applicable, article 293 B du CGI.<br>Pas d’escompte pour paiement anticipé. En cas de retard de paiement, pénalités calculées au taux de trois fois le taux d’intérêt légal et, pour les clients professionnels, indemnité forfaitaire de 40 € pour frais de recouvrement (articles L441-10 et D441-5 du Code de commerce).<br>Conditions générales de vente : qgdesindep.fr/conditions-generales-de-vente</div>'
+    . '<div class="legal">TVA non applicable, article 293 B du CGI.<br>Pas d’escompte pour paiement anticipé. En cas de retard de paiement, pénalités calculées au taux de trois fois le taux d’intérêt légal et, pour les clients professionnels, indemnité forfaitaire de 40 € pour frais de recouvrement (articles L441-10 et D441-5 du Code de commerce).<br>Conditions générales de vente : qgdesindep.fr/conditions-generales-de-vente<br>Médiateur de la consommation : Société Médiation Professionnelle, www.mediateur-consommation-smp.fr, Alteritae, 5 rue Salvaing, 12000 Rodez</div>'
     . '</div></body></html>';
     exit;
 });

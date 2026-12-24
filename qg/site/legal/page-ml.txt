@@ -371,7 +371,7 @@ Contact : <a href="mailto:qgdesindep@gmail.com">qgdesindep@gmail.com</a></p>
 <p>Le site utilise les cookies nécessaires à son fonctionnement : connexion à l’espace membres, panier et paiement. Il ne dépose pas de cookie publicitaire.</p>
 
 <h2>Médiation de la consommation</h2>
-<p>Société Médiation Professionnelle, 24 rue Albert de Mun, 33000 Bordeaux, <a href="https://www.mediateur-consommation-smp.fr" target="_blank" rel="noopener">www.mediateur-consommation-smp.fr</a>.</p>
+<p>Pour tout litige de la consommation qui n’a pas trouvé de solution directement auprès de Lucile Mollard EI, le consommateur peut saisir gratuitement le médiateur de la consommation :<br>Société Médiation Professionnelle<br><a href="https://www.mediateur-consommation-smp.fr" target="_blank" rel="noopener">www.mediateur-consommation-smp.fr</a><br>Alteritae, 5 rue Salvaing, 12000 Rodez</p>
 <p>Voir aussi les <a href="/conditions-generales-de-vente/">conditions générales de vente</a>.</p>
 <p class="maj">Dernière mise à jour : 22 décembre 2026.</p>
 
