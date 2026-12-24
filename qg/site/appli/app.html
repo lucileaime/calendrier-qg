@@ -392,6 +392,6 @@ if('serviceWorker' in navigator){navigator.serviceWorker.register('/?qg_sw=1',{s
 var membre=C.membre!==false;
 if(!membre){document.querySelectorAll('#qga .nav button').forEach(function(b){if(b.getAttribute('data-v')!=='v-ateliers')b.style.display='none'});$('qga-sub').textContent='Tes ateliers';aller('v-ateliers')}
 if(membre){renderWeek();renderPipe();load()}
-var hs=location.hash||'';if(hs.indexOf('#atelier')===0){aller('v-ateliers');var sl=hs.split('/')[1];if(sl){atCharge=true;window.QG_ATELIERS.ouvrir(sl)}}
+var hs=location.hash||'';if(hs.indexOf('#atelier')===0){var sl=hs.split('/')[1];if(sl){atCharge=true}aller('v-ateliers');if(sl){window.QG_ATELIERS.ouvrir(sl)}}
 })();
 </script>
