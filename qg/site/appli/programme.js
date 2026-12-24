@@ -154,3 +154,23 @@ window.QG_PROGRAMME = {
     }
   ]
 };
+
+/* Case bonus : actions en plus, surtout prospection et vente, tirées au hasard quand les 3 conseils de la semaine sont cochés */
+window.QG_BONUS = [
+  { id: "b1", cat: "Prospection", duree: "15 min", titre: "Un message à un ancien contact", etapes: ["Ouvre tes messages ou tes e-mails d’il y a 6 mois.", "Choisis une personne avec qui tu avais échangé sans suite.", "Envoie-lui un message simple pour prendre des nouvelles."] },
+  { id: "b2", cat: "Vente", duree: "10 min", titre: "Relance un devis", etapes: ["Choisis un devis envoyé sans réponse.", "Relance avec une question fermée : « Tu veux qu’on bloque une date ? »", "Note la réponse dans ton pipe."] },
+  { id: "b3", cat: "Prospection", duree: "20 min", titre: "Commente 5 publications de clients potentiels", etapes: ["Trouve 5 personnes qui pourraient avoir besoin de toi sur Instagram, LinkedIn ou Facebook.", "Laisse un commentaire utile et sincère sur leur dernière publication.", "Ajoute les plus intéressantes dans ton pipe."] },
+  { id: "b4", cat: "Vente", duree: "15 min", titre: "Demande un avis Google", etapes: ["Choisis un client content de ton travail.", "Envoie-lui le lien direct vers ton avis Google.", "Remercie-le quand il l’a laissé."] },
+  { id: "b5", cat: "Prospection", duree: "20 min", titre: "Présente-toi à un voisin de métier", etapes: ["Pense à un professionnel près de chez toi qui a les mêmes clients que toi.", "Envoie-lui un message ou passe le voir pour te présenter.", "Propose de vous recommander l’un l’autre."] },
+  { id: "b6", cat: "Vente", duree: "20 min", titre: "Crée une offre de lancement de l’année", etapes: ["Choisis une prestation ou un produit que tu veux vendre ce mois-ci.", "Ajoute un petit plus, limité dans le temps ou en nombre.", "Envoie-la à 3 personnes de ton pipe."] },
+  { id: "b7", cat: "Prospection", duree: "15 min", titre: "Rejoins un groupe où sont tes clients", etapes: ["Cherche un groupe local ou un réseau où se trouvent tes clients.", "Rejoins-le et lis les dernières discussions.", "Réponds à une question en apportant ton expertise."] },
+  { id: "b8", cat: "Vente", duree: "15 min", titre: "Appelle au lieu d’écrire", etapes: ["Choisis une personne en discussion dans ton pipe.", "Appelle-la plutôt que d’envoyer un énième message.", "Termine l’appel par une prochaine étape claire."] },
+  { id: "b9", cat: "Prospection", duree: "10 min", titre: "Ajoute 3 contacts à ton pipe", etapes: ["Pense à 3 personnes qui pourraient avoir besoin de toi cette année.", "Ajoute-les dans ton pipe, colonne « À contacter ».", "Choisis celle que tu contactes en premier."] },
+  { id: "b10", cat: "Vente", duree: "20 min", titre: "Propose la suite à un client actuel", etapes: ["Choisis un client avec qui tu travailles en ce moment.", "Réfléchis à ce dont il aura besoin après.", "Propose-le-lui avant la fin de votre mission."] },
+  { id: "b11", cat: "Prospection", duree: "15 min", titre: "Partage ta fiche du QG", etapes: ["Ouvre ta fiche dans l’annuaire du QG.", "Partage-la en story ou dans un message à ton réseau.", "Ajoute une phrase sur le client que tu cherches ce mois-ci."] },
+  { id: "b12", cat: "Vente", duree: "15 min", titre: "Raconte un client satisfait", etapes: ["Choisis un client content, avec son accord.", "Raconte en quelques lignes son besoin et ce que tu as fait.", "Publie-le ou envoie-le à un prospect qui a le même besoin."] },
+  { id: "b13", cat: "Prospection", duree: "20 min", titre: "Prépare ta présentation en 30 secondes", etapes: ["Écris en 3 phrases : ce que tu fais, pour qui, et le résultat que tu apportes.", "Dis-la à voix haute jusqu’à ce qu’elle sonne naturelle.", "Utilise-la à ton prochain rendez-vous ou événement."] },
+  { id: "b14", cat: "Vente", duree: "10 min", titre: "Fais un point sur ton pipe", etapes: ["Ouvre ton pipe.", "Fais avancer au moins un contact d’une colonne.", "Note la prochaine action pour chaque personne « En discussion »."] },
+  { id: "b15", cat: "Com", duree: "15 min", titre: "Montre les coulisses de ton travail", etapes: ["Prends une photo ou une vidéo de toi en train de travailler.", "Explique en une phrase ce que tu fais et pour qui.", "Publie-la en story avec un moyen de te contacter."] },
+  { id: "b16", cat: "Prospection", duree: "15 min", titre: "Recommande un membre du QG", etapes: ["Ouvre l’annuaire du QG.", "Choisis un membre dont le travail peut servir à quelqu’un de ton entourage.", "Mets-les en relation. Les recommandations reviennent souvent."] }
+];

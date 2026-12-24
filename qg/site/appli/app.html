@@ -145,13 +145,13 @@ var ARR='<svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" 
 var COLS=[['a','À contacter'],['d','En discussion'],['s','Signé']];
 var S={fait:{},pipe:[]};
 try{var c=JSON.parse(localStorage.getItem('qga-etat')||'null');if(c){S=c}}catch(e){}
-if(!S.fait)S.fait={};if(!S.pipe)S.pipe=[];
+if(!S.fait)S.fait={};if(!S.pipe)S.pipe=[];if(!S.bonusFait)S.bonusFait={};
 function esc(t){var d=document.createElement('div');d.textContent=t==null?'':String(t);return d.innerHTML}
 function toast(m){var t=$('qga-toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.k);toast.k=setTimeout(function(){t.classList.remove('on')},1800)}
 var saveT;
 function save(){try{localStorage.setItem('qga-etat',JSON.stringify(S))}catch(e){}
   clearTimeout(saveT);saveT=setTimeout(function(){if(!C.nonce)return;fetch('/wp-json/qg/v1/appli',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json','X-WP-Nonce':C.nonce},body:JSON.stringify({etat:S})}).catch(function(){})},500)}
-function load(){if(!C.nonce)return;fetch('/wp-json/qg/v1/appli',{credentials:'same-origin',headers:{'X-WP-Nonce':C.nonce}}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j){if(j.etat){S=j.etat;if(!S.fait)S.fait={};if(!S.pipe)S.pipe=[];try{localStorage.setItem('qga-etat',JSON.stringify(S))}catch(e){}renderWeek();renderPipe()}}}).catch(function(){})}
+function load(){if(!C.nonce)return;fetch('/wp-json/qg/v1/appli',{credentials:'same-origin',headers:{'X-WP-Nonce':C.nonce}}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j){if(j.etat){S=j.etat;if(!S.fait)S.fait={};if(!S.pipe)S.pipe=[];if(!S.bonusFait)S.bonusFait={};try{localStorage.setItem('qga-etat',JSON.stringify(S))}catch(e){}renderWeek();renderPipe()}}}).catch(function(){})}
 
 /* Semaines */
 var MOIS=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
@@ -171,9 +171,21 @@ function renderWeek(){renderWeeks();var w=P.semaines[cur],box=$('qga-week');
      +(c.lien?'<a class="lk" href="'+esc(c.lien.url)+'" target="_blank" rel="noopener">'+esc(c.lien.texte)+' →</a>':'')
      +'<button type="button" class="btn'+(d?' alt':'')+'" data-act="chk">'+(d?'Je n’ai pas fini':'C’est fait')+'</button></div></div>'});
   h+='<div class="bravo'+(n===3?' on':'')+'"><div class="b1">Semaine bouclée !</div><div class="b2">Bravo. Les prochains conseils arrivent lundi.</div></div>';
+  if(n===3){h+=bonusHtml()}
   box.innerHTML=h}
+function bonusDispo(){var B=window.QG_BONUS||[];return B.filter(function(b){return !S.bonusFait[b.id]})}
+function bonusHtml(){var B=window.QG_BONUS||[],nb=Object.keys(S.bonusFait).length,cur=null;
+  B.forEach(function(b){if(b.id===S.bonusCur)cur=b});
+  var h='<div class="sec" style="margin-top:22px">Case bonus<span>'+nb+' faite'+(nb>1?'s':'')+'</span></div>';
+  if(!cur){if(!bonusDispo().length){return h+'<div class="locked"><div class="l1">Toutes les actions bonus sont faites</div><div class="l2">Impressionnant. De nouvelles actions arrivent bientôt.</div></div>'}
+    return h+'<div class="locked"><div class="l1">Envie d’aller plus loin ?</div><div class="l2" style="margin-bottom:14px">Tire une action en plus, surtout pour prospecter et vendre.</div><button type="button" class="btn" data-act="tirer">Tirer une action bonus</button></div>'}
+  return h+'<div class="card open" data-bonus="'+cur.id+'"><div class="hd" style="cursor:default"><span class="ct"><span class="tag '+cur.cat+'">Bonus · '+esc(cur.cat)+'</span><span class="tt" style="display:block">'+esc(cur.titre)+'</span><span class="du" style="display:block">'+esc(cur.duree)+'</span></span></div><div class="bd"><ol>'+cur.etapes.map(function(e){return '<li>'+esc(e)+'</li>'}).join('')+'</ol><button type="button" class="btn" data-act="bfait">C’est fait</button><button type="button" class="btn alt" data-act="tirer" style="margin-top:8px">Tirer une autre action</button></div></div>'}
 $('qga-weeks').addEventListener('click',function(e){var b=e.target.closest('.wk');if(!b)return;cur=+b.getAttribute('data-i');renderWeek()});
-$('qga-week').addEventListener('click',function(e){var card=e.target.closest('.card');if(!card)return;var id=card.getAttribute('data-id');
+$('qga-week').addEventListener('click',function(e){var ba=e.target.closest('[data-act=tirer],[data-act=bfait]');if(ba){var act=ba.getAttribute('data-act');
+    if(act==='bfait'){S.bonusFait[S.bonusCur]=new Date().toISOString().slice(0,10);S.bonusCur=null;toast('Action bonus faite, bravo !')}
+    else{var d=bonusDispo().filter(function(b){return b.id!==S.bonusCur});if(!d.length){d=bonusDispo()}if(d.length){S.bonusCur=d[Math.floor(Math.random()*d.length)].id}}
+    save();renderWeek();return}
+  var card=e.target.closest('.card');if(!card)return;var id=card.getAttribute('data-id');if(!id)return;
   if(e.target.closest('[data-act=chk]')){var was=!!S.fait[id];if(was){delete S.fait[id]}else{S.fait[id]=new Date().toISOString().slice(0,10)}save();var open=card.classList.contains('open');renderWeek();
     var nc=document.querySelector('#qga-week .card[data-id="'+id+'"]');if(nc){if(open){if(was)nc.classList.add('open')}}
     if(!was){var w=P.semaines[cur],n=0;w.conseils.forEach(function(c){if(S.fait[c.id])n++});toast(n===3?'Semaine bouclée, bravo !':'Bien joué, c’est coché')}return}

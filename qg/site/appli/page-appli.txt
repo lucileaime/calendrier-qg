@@ -295,6 +295,26 @@ window.QG_PROGRAMME = {
   ]
 };
 
+/* Case bonus : actions en plus, surtout prospection et vente, tirées au hasard quand les 3 conseils de la semaine sont cochés */
+window.QG_BONUS = [
+  { id: "b1", cat: "Prospection", duree: "15 min", titre: "Un message à un ancien contact", etapes: ["Ouvre tes messages ou tes e-mails d’il y a 6 mois.", "Choisis une personne avec qui tu avais échangé sans suite.", "Envoie-lui un message simple pour prendre des nouvelles."] },
+  { id: "b2", cat: "Vente", duree: "10 min", titre: "Relance un devis", etapes: ["Choisis un devis envoyé sans réponse.", "Relance avec une question fermée : « Tu veux qu’on bloque une date ? »", "Note la réponse dans ton pipe."] },
+  { id: "b3", cat: "Prospection", duree: "20 min", titre: "Commente 5 publications de clients potentiels", etapes: ["Trouve 5 personnes qui pourraient avoir besoin de toi sur Instagram, LinkedIn ou Facebook.", "Laisse un commentaire utile et sincère sur leur dernière publication.", "Ajoute les plus intéressantes dans ton pipe."] },
+  { id: "b4", cat: "Vente", duree: "15 min", titre: "Demande un avis Google", etapes: ["Choisis un client content de ton travail.", "Envoie-lui le lien direct vers ton avis Google.", "Remercie-le quand il l’a laissé."] },
+  { id: "b5", cat: "Prospection", duree: "20 min", titre: "Présente-toi à un voisin de métier", etapes: ["Pense à un professionnel près de chez toi qui a les mêmes clients que toi.", "Envoie-lui un message ou passe le voir pour te présenter.", "Propose de vous recommander l’un l’autre."] },
+  { id: "b6", cat: "Vente", duree: "20 min", titre: "Crée une offre de lancement de l’année", etapes: ["Choisis une prestation ou un produit que tu veux vendre ce mois-ci.", "Ajoute un petit plus, limité dans le temps ou en nombre.", "Envoie-la à 3 personnes de ton pipe."] },
+  { id: "b7", cat: "Prospection", duree: "15 min", titre: "Rejoins un groupe où sont tes clients", etapes: ["Cherche un groupe local ou un réseau où se trouvent tes clients.", "Rejoins-le et lis les dernières discussions.", "Réponds à une question en apportant ton expertise."] },
+  { id: "b8", cat: "Vente", duree: "15 min", titre: "Appelle au lieu d’écrire", etapes: ["Choisis une personne en discussion dans ton pipe.", "Appelle-la plutôt que d’envoyer un énième message.", "Termine l’appel par une prochaine étape claire."] },
+  { id: "b9", cat: "Prospection", duree: "10 min", titre: "Ajoute 3 contacts à ton pipe", etapes: ["Pense à 3 personnes qui pourraient avoir besoin de toi cette année.", "Ajoute-les dans ton pipe, colonne « À contacter ».", "Choisis celle que tu contactes en premier."] },
+  { id: "b10", cat: "Vente", duree: "20 min", titre: "Propose la suite à un client actuel", etapes: ["Choisis un client avec qui tu travailles en ce moment.", "Réfléchis à ce dont il aura besoin après.", "Propose-le-lui avant la fin de votre mission."] },
+  { id: "b11", cat: "Prospection", duree: "15 min", titre: "Partage ta fiche du QG", etapes: ["Ouvre ta fiche dans l’annuaire du QG.", "Partage-la en story ou dans un message à ton réseau.", "Ajoute une phrase sur le client que tu cherches ce mois-ci."] },
+  { id: "b12", cat: "Vente", duree: "15 min", titre: "Raconte un client satisfait", etapes: ["Choisis un client content, avec son accord.", "Raconte en quelques lignes son besoin et ce que tu as fait.", "Publie-le ou envoie-le à un prospect qui a le même besoin."] },
+  { id: "b13", cat: "Prospection", duree: "20 min", titre: "Prépare ta présentation en 30 secondes", etapes: ["Écris en 3 phrases : ce que tu fais, pour qui, et le résultat que tu apportes.", "Dis-la à voix haute jusqu’à ce qu’elle sonne naturelle.", "Utilise-la à ton prochain rendez-vous ou événement."] },
+  { id: "b14", cat: "Vente", duree: "10 min", titre: "Fais un point sur ton pipe", etapes: ["Ouvre ton pipe.", "Fais avancer au moins un contact d’une colonne.", "Note la prochaine action pour chaque personne « En discussion »."] },
+  { id: "b15", cat: "Com", duree: "15 min", titre: "Montre les coulisses de ton travail", etapes: ["Prends une photo ou une vidéo de toi en train de travailler.", "Explique en une phrase ce que tu fais et pour qui.", "Publie-la en story avec un moyen de te contacter."] },
+  { id: "b16", cat: "Prospection", duree: "15 min", titre: "Recommande un membre du QG", etapes: ["Ouvre l’annuaire du QG.", "Choisis un membre dont le travail peut servir à quelqu’un de ton entourage.", "Mets-les en relation. Les recommandations reviennent souvent."] }
+];
+
 (function(){
 var P=window.QG_PROGRAMME, C=window.QG_APP||{}, $=function(i){return document.getElementById(i)};
 var CHECK='<svg viewBox="0 0 24 24" fill="none" stroke="#FFF5E3" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
@@ -302,13 +322,13 @@ var ARR='<svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" 
 var COLS=[['a','À contacter'],['d','En discussion'],['s','Signé']];
 var S={fait:{},pipe:[]};
 try{var c=JSON.parse(localStorage.getItem('qga-etat')||'null');if(c){S=c}}catch(e){}
-if(!S.fait)S.fait={};if(!S.pipe)S.pipe=[];
+if(!S.fait)S.fait={};if(!S.pipe)S.pipe=[];if(!S.bonusFait)S.bonusFait={};
 function esc(t){var d=document.createElement('div');d.textContent=t==null?'':String(t);return d.innerHTML}
 function toast(m){var t=$('qga-toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.k);toast.k=setTimeout(function(){t.classList.remove('on')},1800)}
 var saveT;
 function save(){try{localStorage.setItem('qga-etat',JSON.stringify(S))}catch(e){}
   clearTimeout(saveT);saveT=setTimeout(function(){if(!C.nonce)return;fetch('/wp-json/qg/v1/appli',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json','X-WP-Nonce':C.nonce},body:JSON.stringify({etat:S})}).catch(function(){})},500)}
-function load(){if(!C.nonce)return;fetch('/wp-json/qg/v1/appli',{credentials:'same-origin',headers:{'X-WP-Nonce':C.nonce}}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j){if(j.etat){S=j.etat;if(!S.fait)S.fait={};if(!S.pipe)S.pipe=[];try{localStorage.setItem('qga-etat',JSON.stringify(S))}catch(e){}renderWeek();renderPipe()}}}).catch(function(){})}
+function load(){if(!C.nonce)return;fetch('/wp-json/qg/v1/appli',{credentials:'same-origin',headers:{'X-WP-Nonce':C.nonce}}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j){if(j.etat){S=j.etat;if(!S.fait)S.fait={};if(!S.pipe)S.pipe=[];if(!S.bonusFait)S.bonusFait={};try{localStorage.setItem('qga-etat',JSON.stringify(S))}catch(e){}renderWeek();renderPipe()}}}).catch(function(){})}
 
 /* Semaines */
 var MOIS=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
@@ -328,9 +348,21 @@ function renderWeek(){renderWeeks();var w=P.semaines[cur],box=$('qga-week');
      +(c.lien?'<a class="lk" href="'+esc(c.lien.url)+'" target="_blank" rel="noopener">'+esc(c.lien.texte)+' →</a>':'')
      +'<button type="button" class="btn'+(d?' alt':'')+'" data-act="chk">'+(d?'Je n’ai pas fini':'C’est fait')+'</button></div></div>'});
   h+='<div class="bravo'+(n===3?' on':'')+'"><div class="b1">Semaine bouclée !</div><div class="b2">Bravo. Les prochains conseils arrivent lundi.</div></div>';
+  if(n===3){h+=bonusHtml()}
   box.innerHTML=h}
+function bonusDispo(){var B=window.QG_BONUS||[];return B.filter(function(b){return !S.bonusFait[b.id]})}
+function bonusHtml(){var B=window.QG_BONUS||[],nb=Object.keys(S.bonusFait).length,cur=null;
+  B.forEach(function(b){if(b.id===S.bonusCur)cur=b});
+  var h='<div class="sec" style="margin-top:22px">Case bonus<span>'+nb+' faite'+(nb>1?'s':'')+'</span></div>';
+  if(!cur){if(!bonusDispo().length){return h+'<div class="locked"><div class="l1">Toutes les actions bonus sont faites</div><div class="l2">Impressionnant. De nouvelles actions arrivent bientôt.</div></div>'}
+    return h+'<div class="locked"><div class="l1">Envie d’aller plus loin ?</div><div class="l2" style="margin-bottom:14px">Tire une action en plus, surtout pour prospecter et vendre.</div><button type="button" class="btn" data-act="tirer">Tirer une action bonus</button></div>'}
+  return h+'<div class="card open" data-bonus="'+cur.id+'"><div class="hd" style="cursor:default"><span class="ct"><span class="tag '+cur.cat+'">Bonus · '+esc(cur.cat)+'</span><span class="tt" style="display:block">'+esc(cur.titre)+'</span><span class="du" style="display:block">'+esc(cur.duree)+'</span></span></div><div class="bd"><ol>'+cur.etapes.map(function(e){return '<li>'+esc(e)+'</li>'}).join('')+'</ol><button type="button" class="btn" data-act="bfait">C’est fait</button><button type="button" class="btn alt" data-act="tirer" style="margin-top:8px">Tirer une autre action</button></div></div>'}
 $('qga-weeks').addEventListener('click',function(e){var b=e.target.closest('.wk');if(!b)return;cur=+b.getAttribute('data-i');renderWeek()});
-$('qga-week').addEventListener('click',function(e){var card=e.target.closest('.card');if(!card)return;var id=card.getAttribute('data-id');
+$('qga-week').addEventListener('click',function(e){var ba=e.target.closest('[data-act=tirer],[data-act=bfait]');if(ba){var act=ba.getAttribute('data-act');
+    if(act==='bfait'){S.bonusFait[S.bonusCur]=new Date().toISOString().slice(0,10);S.bonusCur=null;toast('Action bonus faite, bravo !')}
+    else{var d=bonusDispo().filter(function(b){return b.id!==S.bonusCur});if(!d.length){d=bonusDispo()}if(d.length){S.bonusCur=d[Math.floor(Math.random()*d.length)].id}}
+    save();renderWeek();return}
+  var card=e.target.closest('.card');if(!card)return;var id=card.getAttribute('data-id');if(!id)return;
   if(e.target.closest('[data-act=chk]')){var was=!!S.fait[id];if(was){delete S.fait[id]}else{S.fait[id]=new Date().toISOString().slice(0,10)}save();var open=card.classList.contains('open');renderWeek();
     var nc=document.querySelector('#qga-week .card[data-id="'+id+'"]');if(nc){if(open){if(was)nc.classList.add('open')}}
     if(!was){var w=P.semaines[cur],n=0;w.conseils.forEach(function(c){if(S.fait[c.id])n++});toast(n===3?'Semaine bouclée, bravo !':'Bien joué, c’est coché')}return}
