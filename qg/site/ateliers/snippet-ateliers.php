@@ -82,12 +82,13 @@ add_action('rest_api_init', function () {
             'callback' => function ($req) {
                 $c = get_option('qg_atelier_' . $req['slug']);
                 $r = get_user_meta(get_current_user_id(), 'qg_at_' . $req['slug'], true);
-                return array('contenu' => $c ? json_decode($c, true) : null, 'reponses' => $r ? json_decode($r, true) : null);
+                return array('contenu' => $c ? json_decode($c, true) : null, 'reponses' => $r ? json_decode($r) : null);
             }),
         array('methods' => 'POST', 'permission_callback' => function ($req) { return qg_acces_atelier($req['slug']); },
             'callback' => function ($req) {
-                $r = $req->get_param('reponses');
-                if (!is_array($r)) return new WP_Error('reponses', 'Données invalides', array('status' => 400));
+                $r = json_decode($req->get_body());
+                $r = ($r && isset($r->reponses)) ? $r->reponses : null;
+                if (!is_object($r)) return new WP_Error('reponses', 'Données invalides', array('status' => 400));
                 $json = wp_json_encode($r);
                 if (strlen($json) > 150000) return new WP_Error('reponses', 'Trop de données', array('status' => 400));
                 update_user_meta(get_current_user_id(), 'qg_at_' . $req['slug'], wp_slash($json));

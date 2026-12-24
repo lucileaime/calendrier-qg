@@ -71,7 +71,7 @@ function ouvrir(slug,etapeId){if(CACHE[slug]){SLUG=slug;A=CACHE[slug].A;R=CACHE[
   api('atelier/'+slug).then(function(j){if(!j){box.innerHTML='<div class="locked"><div class="l1">Accès impossible</div><div class="l2">Cet atelier n’est pas encore débloqué sur ton compte.</div></div>';return}
     A=j.contenu;R=j.reponses||null;
     if(!R){try{R=JSON.parse(localStorage.getItem('qgat-'+slug)||'null')}catch(e){}}
-    if(!R)R={};if(!R.v)R.v={};if(!R.fait)R.fait={};if(!R.mix)R.mix=[];if(!R.saison)R.saison={};if(!R.roue)R.roue={};if(!R.semaine)R.semaine={};if(!R.cal)R.cal={};if(!R.suivi)R.suivi={};if(R.rappels==null)R.rappels=true;
+    if(!R)R={};['v','fait','saison','roue','semaine','cal','suivi'].forEach(function(k){if(Array.isArray(R[k]))R[k]={}});if(Array.isArray(R.mix)===false)R.mix=[];if(!R.v)R.v={};if(!R.fait)R.fait={};if(!R.mix)R.mix=[];if(!R.saison)R.saison={};if(!R.roue)R.roue={};if(!R.semaine)R.semaine={};if(!R.cal)R.cal={};if(!R.suivi)R.suivi={};if(R.rappels==null)R.rappels=true;
     DEF={};A.etapes.concat(A.outils||[]).forEach(function(e){e.blocs.forEach(function(b){if(b.t==='champ'){if(b.d!=null)DEF[b.id]=b.d}})});
     CACHE[slug]={A:A,R:R};if(etapeId){etape(etapeId)}else{accueil()}})}
 function nbFait(){var n=0;A.etapes.forEach(function(e){if(R.fait[e.id])n++});return n}
