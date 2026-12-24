@@ -48,6 +48,8 @@ function qg_a_un_atelier($uid = 0) {
 add_action('init', function () {
     if (empty($_GET['fluent-cart']) || $_GET['fluent-cart'] !== 'instant_checkout' || empty($_GET['item_id'])) return;
     $item = intval($_GET['item_id']);
+    // Offre « 3 mois offerts » : uniquement avec le lien personnel
+    if ($item === 5 && (empty($_GET['cle']) || strtoupper($_GET['cle']) !== 'SABINE3MOIS')) { wp_safe_redirect(home_url('/le-qg/')); exit; }
     foreach (qg_ateliers() as $slug => $a) {
         if ($item !== intval($a['item_membre'])) continue;
         if (!is_user_logged_in()) { wp_safe_redirect(wp_login_url(home_url($a['page'] . '?membre=1'))); exit; }
