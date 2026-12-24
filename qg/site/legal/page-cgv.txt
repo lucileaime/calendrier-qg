@@ -358,16 +358,16 @@ body .wp-site-blocks,body .is-layout-constrained,body main{padding:0!important;m
 <li>l’annuaire et l’entraide entre membres ;</li>
 <li>des tarifs membres sur les formations et les accompagnements.</li>
 </ul>
-<p>L’abonnement annuel comprend en plus une mise en avant garantie 2 fois dans l’année, dans le Mag et sur les réseaux du QG des indép’.</p>
+<p>L’abonnement 6 mois comprend en plus une mise en avant garantie, dans le Mag et sur les réseaux du QG des indép’, sur chaque période de 6 mois.</p>
 <p>Le contenu du QG évolue au fil des mois. Lucile Mollard EI peut faire évoluer les ressources et le format des rendez-vous, sans réduire l’essentiel de ce qui est décrit ci-dessus.</p>
 
 <h2>Article 4. Prix</h2>
-<p>Tarif membre fondateur, pour toute souscription jusqu’au 17 janvier 2027 inclus : 24 € par mois ou 199 € par an.</p>
-<p>À partir du 18 janvier 2027 : 29 € par mois ou 290 € par an.</p>
-<p>Le tarif fondateur, mensuel comme annuel, est conservé à chaque renouvellement tant que l’abonnement n’est pas interrompu. En cas de résiliation, une nouvelle souscription se fait au tarif en vigueur à ce moment-là.</p>
+<p>Tarif membre fondateur, pour toute souscription jusqu’au 31 janvier 2027 inclus : 24 € par mois ou 115 € pour 6 mois.</p>
+<p>À partir du 1er février 2027 : 29 € par mois ou 140 € pour 6 mois.</p>
+<p>Le tarif fondateur, mensuel comme 6 mois, est conservé à chaque renouvellement tant que l’abonnement n’est pas interrompu. En cas de résiliation, une nouvelle souscription se fait au tarif en vigueur à ce moment-là.</p>
 
 <h2>Article 5. Commande et paiement</h2>
-<p>La commande se fait en ligne sur qgdesindep.fr. Le paiement est réalisé par PayPal (compte PayPal ou carte bancaire via PayPal), au moment de la commande puis à chaque échéance : chaque mois pour l’abonnement mensuel, chaque année pour l’abonnement annuel.</p>
+<p>La commande se fait en ligne sur qgdesindep.fr. Le paiement est réalisé par PayPal (compte PayPal ou carte bancaire via PayPal), au moment de la commande puis à chaque échéance : chaque mois pour l’abonnement mensuel, tous les 6 mois pour l’abonnement 6 mois.</p>
 <p>Un e-mail de confirmation est envoyé après chaque paiement. En cas d’échec de paiement, l’accès à l’espace membres peut être suspendu jusqu’à régularisation.</p>
 
 <h2>Article 6. Accès</h2>
@@ -375,7 +375,7 @@ body .wp-site-blocks,body .is-layout-constrained,body main{padding:0!important;m
 
 <h2>Article 7. Durée, renouvellement et résiliation</h2>
 <p><strong>Abonnement mensuel.</strong> Sans engagement de durée. Il se renouvelle automatiquement chaque mois. Il peut être résilié à tout moment depuis l’espace « Mon compte » ou par e-mail à <a href="mailto:qgdesindep@gmail.com">qgdesindep@gmail.com</a>. La résiliation prend effet à la fin du mois en cours, déjà payé.</p>
-<p><strong>Abonnement annuel.</strong> Il est souscrit pour un an et se renouvelle automatiquement pour un an. Un rappel est envoyé par e-mail au moins 30 jours avant la date de renouvellement. L’abonnement peut être résilié à tout moment avant cette date, sans frais : il reste alors actif jusqu’à la fin de l’année payée, puis il n’est pas renouvelé. L’année en cours n’est pas remboursée, sauf dans le cas prévu à l’article 8.</p>
+<p><strong>Abonnement 6 mois.</strong> Il est souscrit pour 6 mois et se renouvelle automatiquement pour 6 mois. Un rappel est envoyé par e-mail au moins 30 jours avant la date de renouvellement. L’abonnement peut être résilié à tout moment avant cette date, sans frais : il reste alors actif jusqu’à la fin des 6 mois payés, puis il n’est pas renouvelé. La période en cours n’est pas remboursée, sauf dans le cas prévu à l’article 8.</p>
 <p>Lucile Mollard EI peut mettre fin à l’abonnement d’un membre qui ne respecte pas les règles de l’article 9, après un premier avertissement par e-mail, sauf manquement grave.</p>
 
 <h2>Article 8. Droit de rétractation</h2>
