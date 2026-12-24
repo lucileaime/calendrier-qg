@@ -315,13 +315,13 @@ var MOIS=['janvier','février','mars','avril','mai','juin','juillet','août','se
 function dt(s){var p=s.split('-');return new Date(+p[0],+p[1]-1,+p[2])}
 function jour(s){var d=dt(s);return 'lundi '+d.getDate()+' '+MOIS[d.getMonth()]}
 var now=new Date();
-function ouverte(w){if(C.admin)return true;return now>=dt(w.debut)}
+function ouverte(w){if(C.admin)return true;if(w===P.semaines[0])return true;return now>=dt(w.debut)}
 var cur=0;P.semaines.forEach(function(w,i){if(now>=dt(w.debut))cur=i});
 function renderWeeks(){var h='';P.semaines.forEach(function(w,i){h+='<button type="button" class="wk'+(i===cur?' on':'')+(ouverte(w)?'':' lock')+'" data-i="'+i+'">Semaine '+(i+1)+'</button>'});$('qga-weeks').innerHTML=h}
 function renderWeek(){renderWeeks();var w=P.semaines[cur],box=$('qga-week');
   if(!ouverte(w)){box.innerHTML='<div class="locked"><div class="l1">Patience, ça arrive</div><div class="l2">Tes 3 conseils de la semaine '+(cur+1)+' se débloquent le '+jour(w.debut)+'.</div></div>';return}
   var n=0;w.conseils.forEach(function(c){if(S.fait[c.id])n++});
-  var h='<div class="prog"><div class="ring" style="--p:'+Math.round(n/3*100)+'%"><b>'+n+'/3</b></div><div><div class="l1">'+esc(w.titre)+'</div><div class="l2">3 conseils à faire à ton rythme cette semaine</div></div></div>';
+  var h='<div class="prog"><div class="ring" style="--p:'+Math.round(n/3*100)+'%"><b>'+n+'/3</b></div><div><div class="l1">'+esc(w.titre)+'</div><div class="l2">'+(now<dt(w.debut)?'En avant-première : le programme démarre le '+jour(w.debut):'3 conseils à faire à ton rythme cette semaine')+'</div></div></div>';
   w.conseils.forEach(function(c){var d=!!S.fait[c.id];
     h+='<div class="card'+(d?' done':'')+'" data-id="'+c.id+'"><button type="button" class="hd"><span class="chk" data-act="chk">'+CHECK+'</span><span class="ct"><span class="tag '+c.cat+'">'+esc(c.cat)+'</span><span class="tt" style="display:block">'+esc(c.titre)+'</span><span class="du" style="display:block">'+esc(c.duree)+'</span></span>'+ARR+'</button>'
      +'<div class="bd"><div class="why">'+esc(c.pourquoi)+'</div><ol>'+c.etapes.map(function(e){return '<li>'+esc(e)+'</li>'}).join('')+'</ol>'
