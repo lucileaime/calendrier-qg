@@ -177,7 +177,7 @@ function calcHtml(c,v){
     else{h+='</div><div class="at-vide">Remplis ta prestation phare pour comparer.</div>'}
     return h}
   if(c==='hausse'){var p=nb(String(val('hausse')||'+10').split('+').join('').split('%').join(''))/100;if(!p)return '';var perte=1-1/(1+p),base=v._obj||nb(val('ca2026'));
-    var pp=nb(R.v.px_prix),np=pp*(1+p),ar=Math.round(np/5)*5,nouv='';
+    var pp=nb(R.v.px_prix),np=Math.round(pp*(1+p)*100)/100,ar=Math.round(np/5)*5,nouv='';
     if(pp){var hh=nb(R.v.px_heures);nouv=carte('Ton nouveau prix pour « '+esc(R.v.px_nom||'ta prestation')+' »',fmt(np)+' €','au lieu de '+fmt(pp)+' €'+(ar!==Math.round(np)?', ou '+fmt(ar)+' € en arrondissant':'')+(hh?' · soit '+fmt(np/hh)+' € de l’heure':''),'pp0')}
     else{nouv='<div class="at-vide">Remplis le prix de ta prestation phare juste au-dessus : ton nouveau prix s’affiche ici.</div>'}
     return '<div class="at-paliers">'+nouv+carte('À clients égaux','+'+fmt(base*p)+' €','sur ton année')+carte('Tu peux perdre jusqu’à',Math.floor(perte*100)+' % de tes clients',(v._ventes?'soit '+Math.floor(v._ventes*perte)+' ventes sur '+fmt(v._ventes)+', ':'')+'sans perdre de chiffre d’affaires','pp2')+'</div>'}
