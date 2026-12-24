@@ -247,6 +247,65 @@ header.wp-block-template-part,footer.wp-block-template-part{display:none!importa
 #qga .res img{flex:none;width:46px;height:60px;object-fit:cover;border-radius:8px}
 #qga .res b{display:block;font-family:'Lexend',Arial,sans-serif;font-size:15px;color:var(--bleu);line-height:1.25}
 #qga .res small{display:block;font-size:12px;opacity:.7;margin-top:2px}
+
+#qga .at-suivi{background:var(--bleu);color:var(--creme)}
+#qga .at-suivi b{color:var(--creme)}
+#qga .at-suivi .at-go{color:var(--jaune)}
+#qga .at-tool{border:2px solid var(--parme)}
+#qga .at-tool.lk{opacity:.6}
+#qga .at-roue{background:#fff;border-radius:20px;padding:16px;margin-bottom:10px}
+#qga .at-roue .rl label{display:flex;justify-content:space-between;align-items:center;gap:10px;font-family:'Lexend',Arial,sans-serif;font-weight:600;font-size:14px;margin-bottom:8px}
+#qga .at-roue .rl label span{display:flex;align-items:center;gap:10px;flex:0 0 52%}
+#qga .at-roue input[type=range]{flex:1;accent-color:#FF008F}
+#qga .at-roue .rl b{width:22px;text-align:right;color:var(--rose);font-size:16px}
+#qga .at-radar{width:100%;max-width:380px;display:block;margin:6px auto 0}
+#qga .at-sem{display:grid;grid-template-columns:80px 1fr 1fr;gap:6px;align-items:center}
+#qga .at-sem .hh{font-family:'Lexend',Arial,sans-serif;font-weight:700;font-size:12px;text-align:center;color:var(--bleu)}
+#qga .at-sem .jj{font-family:'Lexend',Arial,sans-serif;font-weight:600;font-size:13px}
+#qga .at-sem button{border:2px dashed var(--parme);background:#fff;border-radius:14px;padding:12px 4px;font-family:'Lexend',Arial,sans-serif;font-weight:700;font-size:13px;color:var(--bleu)}
+#qga .at-sem button.prod,#qga .at-leg.sem .prod:before,#qgat-plan .pl-sem .prod{background:#FF008F;border:2px solid #FF008F;color:#fff}
+#qga .at-sem button.vente,#qga .at-leg.sem .vente:before,#qgat-plan .pl-sem .vente{background:#0038FF;border:2px solid #0038FF;color:#FFF5E3}
+#qga .at-sem button.com,#qga .at-leg.sem .com:before,#qgat-plan .pl-sem .com{background:#FFED00;border:2px solid #FFED00;color:#0038FF}
+#qga .at-sem button.admin,#qga .at-leg.sem .admin:before,#qgat-plan .pl-sem .admin{background:#E8D4FF;border:2px solid #E8D4FF;color:#0038FF}
+#qga .at-sem button.off,#qga .at-leg.sem .off:before,#qgat-plan .pl-sem .off{background:#fff;border:2px solid #16161D;color:#16161D}
+#qga .at-cat{background:#fff;border-radius:20px;padding:14px 16px;margin-bottom:10px}
+#qga .at-cat summary{cursor:pointer;font-family:'Lexend',Arial,sans-serif;font-weight:700;font-size:16px;color:var(--bleu);display:flex;justify-content:space-between;list-style:none}
+#qga .at-cat summary::-webkit-details-marker{display:none}
+#qga .at-cat summary span{color:var(--rose)}
+#qga .at-msg{border-top:2px dashed var(--parme);padding-top:12px;margin-top:12px}
+#qga .at-msg b{font-family:'Lexend',Arial,sans-serif;font-size:14px;color:var(--rose)}
+#qga .at-msg .at-pt{margin:8px 0 10px}
+#qga .at-msg .btn{padding:10px 14px;font-size:14px}
+#qga .at-cal{display:grid;grid-template-columns:1fr;gap:10px}
+#qga .at-cal .cm{background:#fff;border-radius:20px;padding:14px 16px;border:2px solid transparent}
+#qga .at-cal .cm.on{border-color:var(--rose)}
+#qga .at-cal .ch{display:flex;justify-content:space-between;align-items:center;gap:10px}
+#qga .at-cal .ch b{font-family:'Hemis','Lexend',Arial,sans-serif;font-weight:400;font-size:24px;color:var(--bleu)}
+#qga .at-cal .ch button{border:2px solid var(--rose);background:#fff;color:var(--rose);border-radius:30px;padding:6px 12px;font-weight:700;font-size:13px}
+#qga .at-cal .cm.on .ch button{background:var(--rose);color:#fff}
+#qga .at-cal ul{margin:8px 0;padding-left:18px;font-size:14px;line-height:1.45}
+#qga .at-cal p{margin:0;font-size:14px;line-height:1.5;color:var(--bleu);font-weight:600}
+#qga .at-gbox{background:#fff;border-radius:20px;padding:14px}
+#qga .at-chart{width:100%;display:block}
+#qga .at-leg .obj:before{background:#E8D4FF;border-color:#E8D4FF}
+#qga .at-leg .ok2:before{background:#0038FF;border-color:#0038FF}
+#qga .at-leg .ko:before{background:#FF008F;border-color:#FF008F}
+#qga .at-sv{background:#fff;border-radius:20px;padding:10px 12px;margin-top:10px}
+#qga .at-sv .hd,#qga .at-sv .rw{display:grid;grid-template-columns:1.1fr 1.2fr .8fr .8fr;gap:6px;align-items:center}
+#qga .at-sv .hd{font-family:'Lexend',Arial,sans-serif;font-weight:700;font-size:12px;color:var(--bleu);padding:4px 0 8px}
+#qga .at-sv .rw{padding:5px 0;border-top:1px solid var(--parme)}
+#qga .at-sv .rw b{display:block;font-family:'Lexend',Arial,sans-serif;font-size:14px}
+#qga .at-sv .rw small{font-size:11px;opacity:.65}
+#qga .at-sv input{width:100%;border:2px solid var(--parme);border-radius:10px;padding:8px;font-family:inherit;font-size:15px}
+#qga .at-rap{display:flex;gap:10px;align-items:flex-start;font-size:14px;margin:14px 2px}
+#qga .at-rap input{width:20px;height:20px;accent-color:#FF008F;flex:none}
+#qgat-plan .pl-row{display:grid;grid-template-columns:260px 1fr;gap:20px;align-items:center}
+#qgat-plan .pl-radar svg{width:100%}
+#qgat-plan .pl-sem{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+#qgat-plan .pl-sem div{display:flex;flex-direction:column;gap:4px}
+#qgat-plan .pl-sem small{font-family:'Lexend',Arial,sans-serif;font-weight:700;font-size:11px;color:#0038FF}
+#qgat-plan .pl-sem span{border-radius:8px;padding:6px 4px;font-size:11px;font-weight:700;text-align:center;border:2px solid #E8D4FF}
+@media(max-width:560px){#qgat-plan .pl-row{grid-template-columns:1fr}}
 </style>
 
 <div id="qga">
@@ -303,6 +362,9 @@ var C=window.QG_APP||{},$=function(i){return document.getElementById(i)};
 var box=$('qgat'),LIST=null,A=null,R=null,SLUG=null,CUR=null,DEF={},saveT=null;
 var CHECK='<svg viewBox="0 0 24 24" fill="none" stroke="#FFF5E3" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 var MOIS=['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'];
+var ROUE=[['ca','Chiffre d’affaires'],['clients','Clients'],['temps','Temps de travail'],['energie','Énergie'],['perso','Vie perso et famille'],['fierte','Fierté de mon travail']];
+var SEM=[['prod','Production','de production'],['vente','Vente','de vente'],['com','Com','de com'],['admin','Admin','d’admin'],['off','Off','off']];
+var JOURS=['Lundi','Mardi','Mercredi','Jeudi','Vendredi'];
 function esc(t){var d=document.createElement('div');d.textContent=t==null?'':String(t);return d.innerHTML.split('"').join('&quot;')}
 function nb(v){if(v==null)return 0;var s=String(v).split(' ').join('').split(' ').join('').split(' ').join('').split(',').join('.');var n=parseFloat(s);return isNaN(n)?0:n}
 function dateFr(s){var p=String(s).split('-');if(p.length<3)return s;return (+p[2])+' '+MOIS[(+p[1])-1].toLowerCase()+' '+p[0]}
@@ -337,6 +399,15 @@ function calcule(){var v={},r=R.v;
   v.canal_temps=r.canal_temps||'';v.energie=r.energie||'';v.creneau=r.creneau||'';v.levier=r.levier||'';
   var ob=r.objections;v.objection1=Array.isArray(ob)?((ob[0]||{}).q||''):'';
   var rg=r.regles;v.regles=Array.isArray(rg)?rg.filter(Boolean).join(' ; '):'';
+  ['fiertes','lecons','recharge','vide','non','t1_marche','t1_coince'].forEach(function(k){var x=r[k];v[k]=Array.isArray(x)?x.filter(Boolean).join(' ; '):''});
+  v.sentir=r.sentir||'';v.heures=fmt(nb(val('heures')));v.vacances=r.vacances==null?'':fmt(nb(r.vacances));v.decision_prix=r.decision_prix||'';
+  var mx=null,mn=null;ROUE.forEach(function(d){var s=R.roue[d[0]];if(s==null)return;if(mx==null){mx=d;mn=d}if(s>R.roue[mx[0]])mx=d;if(s<R.roue[mn[0]])mn=d});v.roue_max=mx?mx[1]:'';v.roue_min=mn?mn[1]:'';
+  var hf=nb(val('heures'))*mt*4.33*nb(val('facturable'))/100;v._hf=hf;v._tmin=hf>0?obj/hf:0;v.taux_min=v._tmin?fmt(v._tmin):'';
+  var pp=nb(r.px_prix),ph=nb(r.px_heures);v._treel=ph>0?pp/ph:0;v.taux_reel=v._treel?fmt(v._treel):'';v.px_nom=r.px_nom||'';v.px_prix=pp?fmt(pp):'';v.px_heures=ph?(Math.round(ph*10)/10).toLocaleString('fr-FR'):'';
+  v._ventes=ventes;
+  var cnt={};Object.keys(R.semaine).forEach(function(k){var x=R.semaine[k];cnt[x]=(cnt[x]||0)+1});v._sem=cnt;
+  v.semaine_resume=SEM.filter(function(s){return cnt[s[0]]}).map(function(s){return cnt[s[0]]+' demi-journée'+(cnt[s[0]]>1?'s':'')+' '+s[2]}).join(', ');
+  var t1=0;for(var q=0;q<3;q++){var sm=R.suivi[q];if(sm)t1+=nb(sm.ca)}v._t1=t1;v.ca_t1=fmt(t1);
   return v}
 function remplir(s,v){Object.keys(v).forEach(function(k){if(k.charAt(0)!=='_'){var x=v[k];s=s.split('{'+k+'}').join(x===''?'…':x)}});return s}
 
@@ -357,8 +428,8 @@ function ouvrir(slug,etapeId){SLUG=slug;box.innerHTML='<div class="at-load">Ouve
   api('atelier/'+slug).then(function(j){if(!j){box.innerHTML='<div class="locked"><div class="l1">Accès impossible</div><div class="l2">Cet atelier n’est pas encore débloqué sur ton compte.</div></div>';return}
     A=j.contenu;R=j.reponses||null;
     if(!R){try{R=JSON.parse(localStorage.getItem('qgat-'+slug)||'null')}catch(e){}}
-    if(!R)R={};if(!R.v)R.v={};if(!R.fait)R.fait={};if(!R.mix)R.mix=[];if(!R.saison)R.saison={};
-    DEF={};A.etapes.forEach(function(e){e.blocs.forEach(function(b){if(b.t==='champ'){if(b.d!=null)DEF[b.id]=b.d}})});
+    if(!R)R={};if(!R.v)R.v={};if(!R.fait)R.fait={};if(!R.mix)R.mix=[];if(!R.saison)R.saison={};if(!R.roue)R.roue={};if(!R.semaine)R.semaine={};if(!R.cal)R.cal={};if(!R.suivi)R.suivi={};if(R.rappels==null)R.rappels=true;
+    DEF={};A.etapes.concat(A.outils||[]).forEach(function(e){e.blocs.forEach(function(b){if(b.t==='champ'){if(b.d!=null)DEF[b.id]=b.d}})});
     if(etapeId){etape(etapeId)}else{accueil()}})}
 function nbFait(){var n=0;A.etapes.forEach(function(e){if(R.fait[e.id])n++});return n}
 function accueil(){CUR=null;var n=nbFait(),tot=A.etapes.length,pct=Math.round(n/tot*100),next=null;
@@ -369,7 +440,11 @@ function accueil(){CUR=null;var n=nbFait(),tot=A.etapes.length,pct=Math.round(n/
    +(next?'<button type="button" class="btn" data-go="'+next.id+'">'+(n?'Reprendre : ':'Commencer : ')+esc(next.titre)+'</button>':'<button type="button" class="btn" data-act="plan">Voir mon plan 2027</button>')+'</div>';
   A.etapes.forEach(function(e,i){var d=!!R.fait[e.id];h+='<button type="button" class="card at-step'+(d?' done':'')+'" data-go="'+e.id+'"><span class="hd"><span class="chk">'+(d?CHECK:'<em>'+(i?i:'•')+'</em>')+'</span><span class="ct"><span class="tt" style="display:block">'+esc(e.titre)+'</span><span class="du" style="display:block">'+esc(e.duree)+(d?' · faite':'')+'</span></span></span></button>'});
   if(n){h+='<button type="button" class="btn alt" style="margin-top:8px" data-act="plan">'+(n===tot?'Mon plan 2027':'Voir mon plan (en cours)')+'</button>'}
+  h+='<div class="sec" style="margin-top:26px">Ton suivi 2027</div><button type="button" class="at-card at-suivi" data-go="suivi"><span class="at-tag">Tous les mois</span><b>Ton CA réel face à ton objectif</b><small>Chaque mois, note tes chiffres : l’atelier te dit si tu es dans les clous et quoi faire le mois suivant.</small><span class="at-go">Ouvrir mon suivi →</span></button>';
+  if(A.outils){h+='<div class="sec" style="margin-top:22px">Ta boîte à outils<span>'+A.outils.length+'</span></div>';
+    A.outils.forEach(function(o){var lk=ferme(o);h+='<button type="button" class="at-card at-tool'+(lk?' lk':'')+'" data-go="'+o.id+'"><b>'+esc(o.titre)+'</b><small>'+esc(o.resume||'')+'</small><span class="at-go">'+(lk?esc(o.duree):'Ouvrir →')+'</span></button>'})}
   box.innerHTML=h;window.scrollTo(0,0)}
+function ferme(o){if(!o.ouvre)return false;if(C.admin)return false;return new Date().toISOString().slice(0,10)<o.ouvre}
 
 /* ---------- Une étape ---------- */
 function champ(b){var v=R.v[b.id],h='<div class="at-f"><label>'+esc(b.l||'')+'</label>';
@@ -395,9 +470,11 @@ function bloc(b){
   if(b.t==='paliers_def')return '<div class="at-pal">'+b.x.map(function(p,i){return '<div class="p'+i+'"><b>'+esc(p[0])+'</b><span>'+esc(p[1])+'</span></div>'}).join('')+'</div>';
   if(b.t==='sources')return '<div class="at-src">'+b.x.map(function(p,i){return '<div><em>'+(i+1)+'</em><b>'+esc(p[0])+'</b><span>'+esc(p[1])+'</span></div>'}).join('')+'</div>';
   if(b.t==='chemin')return '<div class="at-path">'+b.x.map(function(p,i){return '<span>'+esc(p)+'</span>'+(i<b.x.length-1?'<i>→</i>':'')}).join('')+'</div>';
+  if(b.t==='messages')return b.x.map(function(c,i){return '<details class="at-cat"'+(i?'':' open')+'><summary>'+esc(c[0])+'<span>'+c[1].length+'</span></summary>'+c[1].map(function(m){return '<div class="at-msg"><b>'+esc(m[0])+'</b><div class="at-pt">'+esc(m[1])+'</div><button type="button" class="btn alt" data-act="copier">Copier</button></div>'}).join('')+'</details>'}).join('');
+  if(b.t==='calendrier')return '<div class="at-cal">'+b.x.map(function(m,i){var on=!!R.cal[i];return '<div class="cm'+(on?' on':'')+'"><div class="ch"><b>'+esc(m[0])+'</b><button type="button" data-cal="'+i+'">'+(on?'Temps fort ✓':'+ Temps fort')+'</button></div><ul>'+m[1].map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul><p>'+esc(m[2])+'</p></div>'}).join('')+'</div>';
   if(b.t==='fin')return '<div class="at-fin"><div class="b1">Ton plan est prêt</div><p>Tu as fait le travail que la plupart des indépendants ne font jamais. Garde ton plan sous les yeux et reviens le comparer à tes vrais chiffres fin mars.</p><button type="button" class="btn" data-act="plan">Voir et imprimer mon plan 2027</button></div>';
   return ''}
-function etape(id){var idx=-1;A.etapes.forEach(function(e,i){if(e.id===id)idx=i});if(idx<0)return accueil();
+function etape(id){if(id==='suivi')return suivi();var idx=-1;A.etapes.forEach(function(e,i){if(e.id===id)idx=i});if(idx<0){var o=null;(A.outils||[]).forEach(function(x){if(x.id===id)o=x});return o?outil(o):accueil()}
   var e=A.etapes[idx];CUR=e;var d=!!R.fait[e.id];
   var h='<button type="button" class="at-back" data-act="accueil">← '+esc(A.titre)+'</button>'
    +'<div class="at-dots">'+A.etapes.map(function(x,i){return '<span class="'+(R.fait[x.id]?'ok':'')+(i===idx?' cur':'')+'"></span>'}).join('')+'</div>'
@@ -408,6 +485,31 @@ function etape(id){var idx=-1;A.etapes.forEach(function(e,i){if(e.id===id)idx=i}
    +'<button type="button" class="btn'+(d?' alt':'')+'" data-act="fini">'+(d?(idx<A.etapes.length-1?'Étape suivante →':'Retour à l’atelier'):'J’ai terminé cette étape')+'</button></div>';
   box.innerHTML=h;maj();window.scrollTo(0,0)}
 
+function outil(o){CUR=o;var h='<button type="button" class="at-back" data-act="accueil">← '+esc(A.titre)+'</button><div class="at-eh"><div class="k">Ta boîte à outils</div><h2>'+esc(o.titre)+'</h2></div>';
+  if(ferme(o)){h+='<div class="locked"><div class="l1">Patience</div><div class="l2">Ton point d’étape s’ouvre le '+dateFr(o.ouvre)+'. D’ici là, note tes chiffres chaque mois dans ton suivi.</div></div>'}
+  else{o.blocs.forEach(function(b){h+=bloc(b)})}
+  h+='<div class="at-nav"><button type="button" class="btn alt" data-act="accueil">Retour à l’atelier</button></div>';box.innerHTML=h;maj();window.scrollTo(0,0)}
+function suivi(){CUR={id:'suivi'};var h='<button type="button" class="at-back" data-act="accueil">← '+esc(A.titre)+'</button><div class="at-eh"><div class="k">Tous les mois</div><h2>Ton suivi 2027</h2></div>'
+  +'<p class="at-p">Au début de chaque mois, note les chiffres du mois passé. Pas besoin d’être précise à l’euro près : ce qui compte, c’est de regarder.</p>'
+  +'<div class="at-calc" data-calc="suivigraph"></div><div class="at-calc" data-calc="suivitab"></div>'
+  +'<label class="at-rap"><input type="checkbox" data-act="rappels"'+(R.rappels?' checked':'')+'> Recevoir un e-mail le 1er de chaque mois pour penser à mon suivi</label>'
+  +'<div class="at-nav"><button type="button" class="btn alt" data-act="accueil">Retour à l’atelier</button></div>';box.innerHTML=h;maj();window.scrollTo(0,0)}
+function objMois(i,v){if(i<3){var x=nb(R.v['t1_'+i+'_obj']);return x||v._om||0}var q=Math.floor(i/3),y=nb(R.v['an_'+q+'_obj']);return (y||(v._obj/4))/3}
+function suiviTab(v){var h='<div class="at-sv"><div class="hd"><span>Mois</span><span>CA réel</span><span>Clients</span><span>Conv.</span></div>';
+  MOIS.forEach(function(m,i){var s=R.suivi[i]||{};h+='<div class="rw"><span><b>'+m.slice(0,4)+(m.length>4?'.':'')+'</b><small>obj. '+fmt(objMois(i,v))+' €</small></span><input type="number" inputmode="decimal" min="0" data-sv="'+i+'" data-k="ca" value="'+esc(s.ca||'')+'" placeholder="€"><input type="number" inputmode="numeric" min="0" data-sv="'+i+'" data-k="cl" value="'+esc(s.cl||'')+'"><input type="number" inputmode="numeric" min="0" data-sv="'+i+'" data-k="cv" value="'+esc(s.cv||'')+'"></div>'});
+  return h+'</div>'}
+function suiviGraph(v){var max=1,rows=[],cr=0,co=0,last=-1;
+  for(var i=0;i<12;i++){var s=R.suivi[i]||{},ca=nb(s.ca),ob=objMois(i,v);rows.push([ca,ob]);if(ca>max)max=ca;if(ob>max)max=ob;if(s.ca!=null){if(s.ca!==''){last=i}}}
+  for(var k=0;k<=last;k++){cr+=rows[k][0];co+=rows[k][1]}
+  var W=640,H=200,bw=W/12,svg='<svg viewBox="0 0 '+W+' '+(H+24)+'" class="at-chart">';
+  rows.forEach(function(r,i){var x=i*bw,ho=r[1]/max*H,hr=r[0]/max*H;svg+='<rect x="'+(x+6)+'" y="'+(H-ho)+'" width="'+(bw-12)+'" height="'+ho+'" rx="6" fill="#E8D4FF"/>';if(r[0])svg+='<rect x="'+(x+14)+'" y="'+(H-hr)+'" width="'+(bw-28)+'" height="'+hr+'" rx="5" fill="'+(r[0]>=r[1]?'#0038FF':'#FF008F')+'"/>';svg+='<text x="'+(x+bw/2)+'" y="'+(H+18)+'" text-anchor="middle" font-size="13" font-family="Lexend" fill="#16161D">'+MOIS[i].charAt(0)+'</text>'});
+  svg+='</svg>';var h='<div class="at-gbox">'+svg+'<div class="at-leg"><span class="obj">Objectif</span><span class="ok2">Atteint</span><span class="ko">En dessous</span></div></div>';
+  if(last<0)return h+'<div class="at-vide">Note ton premier mois pour voir où tu en es.</div>';
+  var ec=co-cr,next=last<11?last+1:null;
+  if(ec<=0){h+='<div class="at-note ok">Bravo : à fin '+MOIS[last].toLowerCase()+', tu as fait <b>'+fmt(cr)+' €</b>, soit '+fmt(-ec)+' € d’avance sur ton objectif. Garde ton rythme de conversations.</div>'}
+  else{var px=v._panier||(v._ventes?v._tot/v._ventes:0),nbv=px?Math.ceil(ec/px):0;
+    h+='<div class="at-note warn">À fin '+MOIS[last].toLowerCase()+', tu as fait <b>'+fmt(cr)+' €</b> sur '+fmt(co)+' € prévus. Il te manque <b>'+fmt(ec)+' €</b>.'+(next!=null?' Pour rattraper en '+MOIS[next].toLowerCase()+' : '+(nbv?'environ '+nbv+' vente'+(nbv>1?'s':'')+' de plus, donc ':'')+'lance '+(v._cs?v._cs+Math.ceil((nbv||1)/((nb(val('tx_sign'))||4)/10)/((nb(val('tx_rdv'))||3)/10)/4.3):'plus de')+' conversations par semaine.':'')+'</div>'}
+  return h}
 /* ---------- Calculs affichés ---------- */
 function carte(t,n,s,cls){return '<div class="at-k'+(cls?' '+cls:'')+'"><small>'+t+'</small><b>'+n+'</b>'+(s?'<span>'+s+'</span>':'')+'</div>'}
 function calcHtml(c,v){
@@ -420,6 +522,20 @@ function calcHtml(c,v){
   if(c==='saison'){return saisonHtml(v)}
   if(c==='t1'){return t1Html(v)}
   if(c==='annee'){return anneeHtml(v)}
+  if(c==='roue'){return roueHtml()}
+  if(c==='prix'){if(!v._tmin)return '<div class="at-vide">Fais l’étape 2 (ton objectif) et note tes heures à l’étape du bilan perso : ton taux minimum s’affiche ici.</div>';
+    var h='<div class="at-paliers">'+carte('Ton taux horaire minimum pour 2027',v.taux_min+' €','pour atteindre '+v.objectif+' € avec '+v.heures+' h par semaine','pp0');
+    if(v._treel){h+=carte('Ton taux horaire réel sur « '+esc(v.px_nom||'ta prestation')+' »',v.taux_reel+' €',v.px_prix+' € pour '+v.px_heures+' h',v._treel>=v._tmin?'':'pp2');
+      var pm=v._tmin*nb(R.v.px_heures);h+='</div>'+(v._treel>=v._tmin?'<div class="at-note ok">Ton prix couvre ton objectif. Tu peux garder ce prix, ou l’augmenter pour travailler moins.</div>':'<div class="at-note warn">Pour atteindre ton objectif, « '+esc(v.px_nom||'ta prestation')+' » devrait être au moins à <b>'+fmt(pm)+' €</b>, au lieu de '+v.px_prix+' €.</div>')}
+    else{h+='</div><div class="at-vide">Remplis ta prestation phare pour comparer.</div>'}
+    return h}
+  if(c==='hausse'){var p=nb(String(val('hausse')||'+10').split('+').join('').split('%').join(''))/100;if(!p)return '';var perte=1-1/(1+p),base=v._obj||nb(val('ca2026'));
+    return '<div class="at-paliers">'+carte('À clients égaux','+'+fmt(base*p)+' €','sur ton année')+carte('Tu peux perdre jusqu’à',Math.floor(perte*100)+' % de tes clients',(v._ventes?'soit '+Math.floor(v._ventes*perte)+' ventes sur '+fmt(v._ventes)+', ':'')+'sans perdre de chiffre d’affaires','pp2')+'</div>'}
+  if(c==='semaine'){return semHtml()}
+  if(c==='semsum'){return semSum(v)}
+  if(c==='bilant1'){var ob=0;for(var i=0;i<3;i++)ob+=objMois(i,v);return '<div class="at-paliers">'+carte('Ton CA du 1er trimestre',v.ca_t1+' €','d’après ton suivi mensuel')+carte('Ton objectif du trimestre',fmt(ob)+' €',v._t1>=ob?'Objectif atteint, bravo':'Il manque '+fmt(ob-v._t1)+' €',v._t1>=ob?'':'pp2')+'</div>'+(v._t1?'':'<div class="at-vide">Remplis ton suivi de janvier à mars pour voir ton bilan.</div>')}
+  if(c==='suivitab'){return suiviTab(v)}
+  if(c==='suivigraph'){return suiviGraph(v)}
   return ''}
 function mixHtml(v){var h='<div class="at-mix">';
   R.mix.forEach(function(o,i){h+='<div class="at-of" data-mx="'+i+'"><div class="r1"><input type="text" data-mk="nom" value="'+esc(o.nom||'')+'" placeholder="Nom de l’offre" maxlength="80"><button type="button" class="mv del" data-act="mxdel" aria-label="Retirer">×</button></div>'
@@ -455,12 +571,27 @@ function anneeHtml(v){var h='',T=['T1 · janvier à mars','T2 · avril à juin',
    +'<label>Objectif de CA</label><div class="at-u"><input type="number" inputmode="decimal" min="0" step="any" data-f="'+k+'_obj" value="'+esc(R.v[k+'_obj']||'')+'" placeholder="'+(v._obj?fmt(v._obj/4):'')+'"><span>€</span></div>'
    +'<label>Mon focus</label><input type="text" data-f="'+k+'_focus" value="'+esc(R.v[k+'_focus']||'')+'" maxlength="200" placeholder="Ex : lancer mon offre récurrente">'
    +'<label>Mes temps off</label><input type="text" data-f="'+k+'_off" value="'+esc(R.v[k+'_off']||'')+'" maxlength="200" placeholder="Ex : 1 semaine en avril"></div>'});return h}
+function roueHtml(){var h='<div class="at-roue"><div class="rl">';ROUE.forEach(function(d){var s=R.roue[d[0]];h+='<label>'+d[1]+'<span><input type="range" min="1" max="10" step="1" data-roue="'+d[0]+'" value="'+(s||5)+'"><b>'+(s||'·')+'</b></span></label>'});
+  return h+'</div><div data-calc="rouesvg"></div></div>'}
+function roueSvg(){var N=ROUE.length,c=130,R0=100,pts=[],g='';
+  for(var k=1;k<=5;k++){var rr=R0*k/5,pp=[];for(var i=0;i<N;i++){var a=Math.PI*2*i/N-Math.PI/2;pp.push((c+rr*Math.cos(a)).toFixed(1)+','+(c+rr*Math.sin(a)).toFixed(1))}g+='<polygon points="'+pp.join(' ')+'" fill="none" stroke="#E8D4FF" stroke-width="1.5"/>'}
+  ROUE.forEach(function(d,i){var a=Math.PI*2*i/N-Math.PI/2,s=(R.roue[d[0]]||0)/10*R0;pts.push((c+s*Math.cos(a)).toFixed(1)+','+(c+s*Math.sin(a)).toFixed(1));var lx=c+(R0+18)*Math.cos(a),ly=c+(R0+18)*Math.sin(a);g+='<text x="'+lx.toFixed(1)+'" y="'+(ly+4).toFixed(1)+'" text-anchor="'+(Math.abs(Math.cos(a))<0.3?'middle':(Math.cos(a)>0?'start':'end'))+'" font-size="11" font-family="Lexend" font-weight="600" fill="#0038FF">'+d[1].split(' ')[0]+'</text>'});
+  return '<svg viewBox="-60 -10 380 280" class="at-radar">'+g+'<polygon points="'+pts.join(' ')+'" fill="rgba(255,0,143,.25)" stroke="#FF008F" stroke-width="3" stroke-linejoin="round"/></svg>'}
+function semHtml(){var h='<div class="at-sem"><div></div><div class="hh">Matin</div><div class="hh">Après-midi</div>';
+  JOURS.forEach(function(j,d){h+='<div class="jj">'+j+'</div>';['m','a'].forEach(function(p){var k=d+p,s=R.semaine[k]||'',lab='';SEM.forEach(function(x){if(x[0]===s)lab=x[1]});h+='<button type="button" class="'+s+'" data-sem="'+k+'">'+(lab||'+')+'</button>'})});
+  return h+'</div><div class="at-leg sem">'+SEM.map(function(x){return '<span class="'+x[0]+'">'+x[1]+'</span>'}).join('')+'</div><div data-calc="semsum"></div>'}
+function semSum(v){var c=v._sem,n=0;Object.keys(c).forEach(function(k){n+=c[k]});if(!n)return '<div class="at-vide">Touche les demi-journées pour construire ta semaine.</div>';
+  var h='<div class="at-note">'+esc(v.semaine_resume.charAt(0).toUpperCase()+v.semaine_resume.slice(1))+'.</div>';
+  if((c.vente||0)<2)h+='<div class="at-note warn">La vente n’a que '+(c.vente||0)+' demi-journée. Pour lancer tes '+(v.conv_semaine||'')+' conversations par semaine et faire tes relances, prévois-en au moins 2.</div>';
+  if(!c.off)h+='<div class="at-note warn">Pas de demi-journée off ? Ton énergie est ton premier outil de travail. Protège au moins un créneau.</div>';
+  return h}
 function maj(){if(!CUR)return;var v=calcule();
   box.querySelectorAll('[data-calc]').forEach(function(el){var c=el.getAttribute('data-calc');
-    if(c==='mixsum'){el.innerHTML=mixSum(v);return}if(c==='saisonsum'){el.innerHTML=saisonSum();return}
-    if(el.getAttribute('data-done')==='1'){if(['mix','saison','t1','annee'].indexOf(c)>=0)return}
+    if(c==='mixsum'){el.innerHTML=mixSum(v);return}if(c==='saisonsum'){el.innerHTML=saisonSum();return}if(c==='rouesvg'){el.innerHTML=roueSvg();return}if(c==='semsum'){el.innerHTML=semSum(v);return}
+    if(c==='suivitab'){if(el.getAttribute('data-done')==='1')return}
+    if(el.getAttribute('data-done')==='1'){if(['mix','saison','t1','annee','roue','semaine'].indexOf(c)>=0)return}
     el.innerHTML=calcHtml(c,v);el.setAttribute('data-done','1');
-    var s=el.querySelector('[data-calc]');if(s){if(s.getAttribute('data-calc')==='mixsum')s.innerHTML=mixSum(v);else s.innerHTML=saisonSum()}});
+    var s=el.querySelector('[data-calc]');if(s){var sc=s.getAttribute('data-calc');if(sc==='mixsum')s.innerHTML=mixSum(v);if(sc==='saisonsum')s.innerHTML=saisonSum();if(sc==='rouesvg')s.innerHTML=roueSvg();if(sc==='semsum')s.innerHTML=semSum(v)}});
   box.querySelectorAll('[data-tpl]').forEach(function(el){el.textContent=remplir(el.getAttribute('data-tpl'),v)});
   box.querySelectorAll('[data-ret]').forEach(function(el){var L=JSON.parse(el.getAttribute('data-ret'));el.innerHTML='<b>Ce que tu retiens</b>'+L.map(function(x){return '<p>'+esc(remplir(x,v))+'</p>'}).join('')})}
 function placeholdersT(){var v=calcule();box.querySelectorAll('input[data-f$="_obj"]').forEach(function(el){var k=el.getAttribute('data-f');if(k.indexOf('t1_')===0)el.placeholder=v._om?fmt(v._om):'';if(k.indexOf('an_')===0)el.placeholder=v._obj?fmt(v._obj/4):''})}
@@ -481,13 +612,20 @@ function plan(){var v=calcule(),r=R.v,h='';
   h+='<h2>Mon année</h2><table class="pl-t"><tr><th>Trimestre</th><th>Objectif</th><th>Focus</th><th>Temps off</th></tr>'+['T1','T2','T3','T4'].map(function(t,i){var k='an_'+i;return '<tr><td>'+t+'</td><td>'+fmt(nb(r[k+'_obj'])||(v._obj/4)||0)+' €</td><td>'+esc(r[k+'_focus']||'')+'</td><td>'+esc(r[k+'_off']||'')+'</td></tr>'}).join('')+'</table>';
   var fs=0;for(var i=0;i<12;i++){if(R.saison[i]==='fort')fs++}
   if(fs){h+='<p>'+saisonSum().split('<div class="at-note">').join('').split('</div>').join(' ')+'</p>'}
+  if(Object.keys(R.roue).length){h+='<h2>Mon bilan perso</h2><div class="pl-row"><div class="pl-radar">'+roueSvg()+'</div><div><p>'+(v.sentir?'En 2027, je veux me sentir : <b>'+esc(v.sentir)+'</b>.<br>':'')+(r.heures?'Temps de travail : '+v.heures+' h par semaine. ':'')+(v.vacances?'Vacances en 2026 : '+v.vacances+' semaines.':'')+'</p>'+(v.recharge?'<p><b>Ce qui me recharge :</b> '+esc(v.recharge)+'</p>':'')+(v.vide?'<p><b>Ce qui me vide :</b> '+esc(v.vide)+'</p>':'')+'</div></div>'}
+  if(v._tmin){h+='<h2>Mes prix</h2><p>Taux horaire minimum pour 2027 : <b>'+v.taux_min+' €</b>.'+(v._treel?' Taux réel sur « '+esc(v.px_nom)+' » : '+v.taux_reel+' €.':'')+'</p>'+(r.decision_prix?'<p><b>Ma décision :</b> '+esc(r.decision_prix)+'</p>':'')}
+  if(v.semaine_resume){h+='<h2>Ma semaine type</h2><div class="pl-sem">'+JOURS.map(function(j,d){return '<div><small>'+j+'</small>'+['m','a'].map(function(p){var s=R.semaine[d+p]||'',lab='';SEM.forEach(function(x){if(x[0]===s)lab=x[1]});return '<span class="'+s+'">'+(lab||'·')+'</span>'}).join('')+'</div>'}).join('')+'</div>'+(v.non?'<p><b>J’arrête :</b> '+esc(v.non)+'</p>':'')}
+  var cal=[];(A.outils||[]).forEach(function(o){o.blocs.forEach(function(b){if(b.t==='calendrier')b.x.forEach(function(m,i){if(R.cal[i])cal.push(m)})})});
+  if(cal.length)h+='<h2>Mes temps forts 2027</h2><ul>'+cal.map(function(m){return '<li><b>'+esc(m[0])+'</b> : '+esc(m[2])+'</li>'}).join('')+'</ul>';
   if(Array.isArray(r.regles))h+='<h2>Mes règles 2027</h2><ul>'+li(r.regles)+'</ul>';
   if(Array.isArray(r.lecons))h+='<h2>Mes leçons de 2026</h2><ul>'+li(r.lecons)+'</ul>';
   h+='<p class="pl-f">Point d’étape prévu le '+esc(dateFr(r.point_mars||'2027-03-31'))+'. Atelier Cap 2027 · Le QG des indép’ · qgdesindep.fr</p></div>';
   var o=$('qgat-plan');o.innerHTML=h;o.classList.add('on');$('qga').style.display='none';document.body.classList.add('qgat-print');window.scrollTo(0,0)}
 
 /* ---------- Événements ---------- */
-box.addEventListener('click',function(e){var t=e.target.closest('[data-open],[data-go],[data-act],[data-o],[data-ms]');if(!t)return;
+box.addEventListener('click',function(e){var t=e.target.closest('[data-open],[data-go],[data-act],[data-o],[data-ms],[data-sem],[data-cal]');if(!t)return;
+  if(t.hasAttribute('data-sem')){var k=t.getAttribute('data-sem'),s0=R.semaine[k]||'',ix=-1;SEM.forEach(function(x,i){if(x[0]===s0)ix=i});var nx=ix+1<SEM.length?SEM[ix+1]:null;if(nx){R.semaine[k]=nx[0];t.className=nx[0];t.textContent=nx[1]}else{delete R.semaine[k];t.className='';t.textContent='+'}save();maj();return}
+  if(t.hasAttribute('data-cal')){var ci=t.getAttribute('data-cal');if(R.cal[ci]){delete R.cal[ci]}else{R.cal[ci]=true}var on=!!R.cal[ci];t.textContent=on?'Temps fort ✓':'+ Temps fort';t.closest('.cm').classList.toggle('on',on);save();return}
   if(t.hasAttribute('data-open')){ouvrir(t.getAttribute('data-open'));return}
   if(t.hasAttribute('data-go')){etape(t.getAttribute('data-go'));return}
   if(t.hasAttribute('data-o')){var g=t.parentNode,id=g.getAttribute('data-ch'),multi=g.getAttribute('data-multi')==='1',max=+g.getAttribute('data-max'),o=t.getAttribute('data-o');
@@ -501,6 +639,7 @@ box.addEventListener('click',function(e){var t=e.target.closest('[data-open],[da
   if(a==='plan'){plan();return}
   if(a==='fini'){if(!R.fait[CUR.id]){R.fait[CUR.id]=new Date().toISOString().slice(0,10);save();toast('Étape bouclée, bravo !')}
     var idx=A.etapes.indexOf(CUR);if(idx<A.etapes.length-1){etape(A.etapes[idx+1].id)}else{accueil()}return}
+  if(a==='rappels'){R.rappels=t.checked;save();toast(t.checked?'Rappels activés':'Rappels désactivés');return}
   if(a==='copier'){var txt=t.parentNode.querySelector('.at-pt').textContent;
     if(navigator.clipboard){navigator.clipboard.writeText(txt).then(function(){toast('Prompt copié')},function(){toast('Sélectionne le texte pour le copier')})}else{toast('Sélectionne le texte pour le copier')}return}
   if(a==='mxadd'){R.mix.push({nom:'',prix:'',type:'u',q:''});save();remix();return}
@@ -509,6 +648,8 @@ box.addEventListener('click',function(e){var t=e.target.closest('[data-open],[da
 });
 function remix(){var el=box.querySelector('[data-calc="mix"]');if(!el)return;el.innerHTML=mixHtml(calcule());maj()}
 box.addEventListener('input',function(e){var t=e.target;
+  if(t.hasAttribute('data-roue')){R.roue[t.getAttribute('data-roue')]=+t.value;t.nextElementSibling.textContent=t.value;save();maj();return}
+  if(t.hasAttribute('data-sv')){var si=t.getAttribute('data-sv'),o=R.suivi[si]||{};o[t.getAttribute('data-k')]=t.value;R.suivi[si]=o;save();var g=box.querySelector('[data-calc="suivigraph"]');if(g)g.innerHTML=suiviGraph(calcule());return}
   if(t.hasAttribute('data-mk')){var i=+t.closest('[data-mx]').getAttribute('data-mx');R.mix[i][t.getAttribute('data-mk')]=t.value;save();maj();return}
   var id=t.getAttribute('data-f');if(!id)return;
   if(t.hasAttribute('data-i')){var i2=+t.getAttribute('data-i'),arr=Array.isArray(R.v[id])?R.v[id].slice():[];
@@ -795,7 +936,7 @@ if('serviceWorker' in navigator){navigator.serviceWorker.register('/?qg_sw=1',{s
 var membre=C.membre!==false;var hs=location.hash||'',sl=hs.indexOf('#atelier')===0?hs.split('/')[1]:'';if(sl){atCharge=true}
 if(!membre){document.querySelectorAll('#qga .nav button').forEach(function(b){if(b.getAttribute('data-v')!=='v-ateliers')b.style.display='none'});$('qga-sub').textContent='Tes ateliers';aller('v-ateliers')}
 if(membre){renderWeek();renderPipe();load()}
-if(hs.indexOf('#atelier')===0){aller('v-ateliers');if(sl){window.QG_ATELIERS.ouvrir(sl)}}
+if(hs.indexOf('#atelier')===0){aller('v-ateliers');if(sl){window.QG_ATELIERS.ouvrir(sl,hs.split('/')[2])}}
 })();
 </script>
 
