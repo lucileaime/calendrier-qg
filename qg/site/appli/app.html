@@ -389,9 +389,9 @@ $('qga-inst-go').addEventListener('click',function(){if(deferred){deferred.promp
 $('qga-inst-x').addEventListener('click',function(){inst.classList.remove('on');try{localStorage.setItem('qga-inst-x','1')}catch(e){}});
 if('serviceWorker' in navigator){navigator.serviceWorker.register('/?qg_sw=1',{scope:'/appli/'}).catch(function(){})}
 
-var membre=C.membre!==false;
+var membre=C.membre!==false;var hs=location.hash||'',sl=hs.indexOf('#atelier')===0?hs.split('/')[1]:'';if(sl){atCharge=true}
 if(!membre){document.querySelectorAll('#qga .nav button').forEach(function(b){if(b.getAttribute('data-v')!=='v-ateliers')b.style.display='none'});$('qga-sub').textContent='Tes ateliers';aller('v-ateliers')}
 if(membre){renderWeek();renderPipe();load()}
-var hs=location.hash||'';if(hs.indexOf('#atelier')===0){var sl=hs.split('/')[1];if(sl){atCharge=true}aller('v-ateliers');if(sl){window.QG_ATELIERS.ouvrir(sl)}}
+if(hs.indexOf('#atelier')===0){aller('v-ateliers');if(sl){window.QG_ATELIERS.ouvrir(sl)}}
 })();
 </script>
