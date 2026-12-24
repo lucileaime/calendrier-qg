@@ -173,3 +173,11 @@ function qg_at_qg_html() {
         . '<p style="margin:0 0 10px">Le QG des indép’, c’est 3 conseils par semaine dans ton appli, ton pipe de vente, un live par mois, l’entraide entre indépendants, l’annuaire, et tes prochains ateliers au tarif membre. ' . $prix . '.</p>'
         . '<p style="margin:0"><a href="https://qgdesindep.fr/le-qg/" style="color:#FF008F;font-weight:700">Je découvre le QG</a></p></div>';
 }
+
+// Traduction de la période d'essai (offre 3 mois offerts)
+add_filter('gettext', function ($t, $o, $d) {
+    if (stripos($o, 'Free Trial') !== false || stripos($t, 'Free Trial') !== false) {
+        return str_ireplace(array('Free Trial', 'days', 'day'), array('Offert', 'jours', 'jour'), $t);
+    }
+    return $t;
+}, 10, 3);
