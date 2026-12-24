@@ -146,8 +146,9 @@ function qg_ateliers_rappels() {
         $cle = 'm' . current_time('Y-m');
         if ($rappels && $jour === 1 && current_time('Y') === '2027' && current_time('n') > 1 && empty($sent[$cle])) {
             $prec = $mois[(int) current_time('n') - 2];
-            $corps = '<p>C’est le 1er du mois : le bon moment pour noter tes chiffres de ' . $prec . ' dans ton suivi. Ça prend 2 minutes.</p><p>Ton CA, tes clients signés, tes conversations : l’atelier compare avec ton objectif et te dit quoi faire ce mois-ci.</p>';
-            if (qg_at_mail($u, 'Ton suivi de ' . $prec . ' en 2 minutes', 'Ton point du mois', $corps, 'Je remplis mon suivi', home_url('/appli/#atelier/cap-2027/suivi'))) $sent[$cle] = $today;
+            $corps = '<p>C’est le 1er du mois : le bon moment pour noter tes chiffres de ' . $prec . ' dans ton suivi. Prévois un quart d’heure pour rassembler ton CA, tes clients signés et tes conversations.</p><p>Ton CA, tes clients signés, tes conversations : l’atelier compare avec ton objectif et te dit quoi faire ce mois-ci.</p>';
+            if (!(function_exists('qg_est_membre') ? qg_est_membre($u->ID) : true)) $corps .= qg_at_qg_html();
+            if (qg_at_mail($u, 'Ton rendez-vous du mois : ton suivi de ' . $prec, 'Ton point du mois', $corps, 'Je remplis mon suivi', home_url('/appli/#atelier/cap-2027/suivi'))) $sent[$cle] = $today;
         }
         if ($today >= '2027-03-31' && $today <= '2027-04-10' && empty($sent['mars'])) {
             $corps = '<p>Le 1er trimestre est terminé. Ton point d’étape est ouvert dans l’atelier : tu compares tes vrais chiffres à ton objectif et tu ajustes ton plan pour le 2e trimestre.</p><p>Compte 15 minutes. C’est ce qui fait la différence entre un plan qu’on oublie et une année qui avance.</p>';
@@ -162,3 +163,10 @@ add_action('init', function () {
         wp_schedule_event(strtotime('tomorrow 08:00') + 60, 'daily', 'qg_ateliers_rappels');
     }
 });
+
+function qg_at_qg_html() {
+    $prix = current_time('Y-m-d') < '2027-02-01' ? '24 € par mois au tarif fondateur, jusqu’au 31 janvier' : '29 € par mois';
+    return '<div style="background:#E8D4FF;border-radius:18px;padding:18px 20px;margin:22px 0 0"><p style="margin:0 0 8px;font-family:Lexend,Arial,sans-serif;font-weight:700;font-size:17px">Et si tu n’avançais plus seule ?</p>'
+        . '<p style="margin:0 0 10px">Le QG des indép’, c’est 3 conseils par semaine dans ton appli, ton pipe de vente, un live par mois, l’entraide entre indépendants, l’annuaire, et tes prochains ateliers au tarif membre. ' . $prix . '.</p>'
+        . '<p style="margin:0"><a href="https://qgdesindep.fr/le-qg/" style="color:#FF008F;font-weight:700">Je découvre le QG</a></p></div>';
+}

@@ -87,6 +87,8 @@ function accueil(){CUR=null;var n=nbFait(),tot=A.etapes.length,pct=Math.round(n/
   if(A.outils){h+='<div class="sec" style="margin-top:22px">Ta boîte à outils<span>'+A.outils.length+'</span></div>';
     A.outils.forEach(function(o){var lk=ferme(o);h+='<button type="button" class="at-card at-tool'+(lk?' lk':'')+'" data-go="'+o.id+'"><b>'+esc(o.titre)+'</b><small>'+esc(o.resume||'')+'</small><span class="at-go">'+(lk?esc(o.duree):'Ouvrir →')+'</span></button>'})}
   box.innerHTML=h;window.scrollTo(0,0)}
+function qgPromo(){if(C.membre!==false)return '';var px=new Date().toISOString().slice(0,10)<'2027-02-01'?'24 € par mois au tarif fondateur, jusqu’au 31 janvier':'29 € par mois';
+  return '<div class="at-qgp"><div class="k">Le QG des indép’</div><b>Et si tu n’avançais plus seule ?</b><p>Ton plan, c’est le début. Au QG, tu le fais vivre toute l’année avec d’autres indépendants :</p><ul><li>3 conseils par semaine dans ton appli, pour passer à l’action</li><li>ton pipe de vente pour suivre tes prospects</li><li>un live par mois avec moi, et son replay</li><li>l’entraide entre membres et ta fiche dans l’annuaire</li><li>tes prochains ateliers au tarif membre</li></ul><p class="px">'+px+'.</p><a class="btn" href="/le-qg/#tarifs">Je rejoins le QG</a></div>'}
 function ferme(o){if(!o.ouvre)return false;if(C.admin)return false;return new Date().toISOString().slice(0,10)<o.ouvre}
 
 /* ---------- Une étape ---------- */
@@ -115,7 +117,7 @@ function bloc(b){
   if(b.t==='chemin')return '<div class="at-path">'+b.x.map(function(p,i){return '<span>'+esc(p)+'</span>'+(i<b.x.length-1?'<i>→</i>':'')}).join('')+'</div>';
   if(b.t==='messages')return b.x.map(function(c,i){return '<details class="at-cat"'+(i?'':' open')+'><summary>'+esc(c[0])+'<span>'+c[1].length+'</span></summary>'+c[1].map(function(m){return '<div class="at-msg"><b>'+esc(m[0])+'</b><div class="at-pt">'+esc(m[1])+'</div><button type="button" class="btn alt" data-act="copier">Copier</button></div>'}).join('')+'</details>'}).join('');
   if(b.t==='calendrier')return '<div class="at-cal">'+b.x.map(function(m,i){var on=!!R.cal[i];return '<div class="cm'+(on?' on':'')+'"><div class="ch"><b>'+esc(m[0])+'</b><button type="button" data-cal="'+i+'">'+(on?'Temps fort ✓':'+ Temps fort')+'</button></div><ul>'+m[1].map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul><p>'+esc(m[2])+'</p></div>'}).join('')+'</div>';
-  if(b.t==='fin')return '<div class="at-fin"><div class="b1">Ton plan est prêt</div><p>Tu as fait le travail que la plupart des indépendants ne font jamais. Garde ton plan sous les yeux et reviens le comparer à tes vrais chiffres fin mars.</p><button type="button" class="btn" data-act="plan">Voir et imprimer mon plan 2027</button></div>';
+  if(b.t==='fin')return '<div class="at-fin"><div class="b1">Ton plan est prêt</div><p>Tu as fait le travail que la plupart des indépendants ne font jamais. Garde ton plan sous les yeux et reviens le comparer à tes vrais chiffres fin mars.</p><button type="button" class="btn" data-act="plan">Voir et imprimer mon plan 2027</button></div>'+qgPromo();
   return ''}
 function etape(id){if(id==='suivi')return suivi();var idx=-1;A.etapes.forEach(function(e,i){if(e.id===id)idx=i});if(idx<0){var o=null;(A.outils||[]).forEach(function(x){if(x.id===id)o=x});return o?outil(o):accueil()}
   var e=A.etapes[idx];CUR=e;var d=!!R.fait[e.id];
@@ -133,8 +135,8 @@ function outil(o){CUR=o;var h='<button type="button" class="at-back" data-act="a
   else{o.blocs.forEach(function(b){h+=bloc(b)})}
   h+='<div class="at-nav"><button type="button" class="btn alt" data-act="accueil">Retour à l’atelier</button></div>';box.innerHTML=h;maj();window.scrollTo(0,0)}
 function suivi(){CUR={id:'suivi'};var h='<button type="button" class="at-back" data-act="accueil">← '+esc(A.titre)+'</button><div class="at-eh"><div class="k">Tous les mois</div><h2>Ton suivi 2027</h2></div>'
-  +'<p class="at-p">Au début de chaque mois, note les chiffres du mois passé. Pas besoin d’être précise à l’euro près : ce qui compte, c’est de regarder.</p>'
-  +'<div class="at-calc" data-calc="suivigraph"></div><div class="at-calc" data-calc="suivitab"></div>'
+  +'<p class="at-p">Ton rendez-vous du début de mois : un quart d’heure pour rassembler ton CA, tes clients signés et tes conversations du mois passé. Pas besoin d’être précise à l’euro près : ce qui compte, c’est de regarder où tu en es.</p>'
+  +'<div class="at-calc" data-calc="suivigraph"></div>'+qgPromo()+'<div class="at-calc" data-calc="suivitab"></div>'
   +'<label class="at-rap"><input type="checkbox" data-act="rappels"'+(R.rappels?' checked':'')+'> Recevoir un e-mail le 1er de chaque mois pour penser à mon suivi</label>'
   +'<div class="at-nav"><button type="button" class="btn alt" data-act="accueil">Retour à l’atelier</button></div>';box.innerHTML=h;maj();window.scrollTo(0,0)}
 function objMois(i,v){if(i<3){var x=nb(R.v['t1_'+i+'_obj']);return x||v._om||0}var q=Math.floor(i/3),y=nb(R.v['an_'+q+'_obj']);return (y||(v._obj/4))/3}
