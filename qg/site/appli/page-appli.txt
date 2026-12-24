@@ -315,7 +315,7 @@ function dt(s){var p=s.split('-');return new Date(+p[0],+p[1]-1,+p[2])}
 function jour(s){var d=dt(s);return 'lundi '+d.getDate()+' '+MOIS[d.getMonth()]}
 var now=new Date();
 function ouverte(w){if(C.admin)return true;return now>=dt(w.debut)}
-var cur=0;P.semaines.forEach(function(w,i){if(ouverte(w))cur=i});
+var cur=0;P.semaines.forEach(function(w,i){if(now>=dt(w.debut))cur=i});
 function renderWeeks(){var h='';P.semaines.forEach(function(w,i){h+='<button type="button" class="wk'+(i===cur?' on':'')+(ouverte(w)?'':' lock')+'" data-i="'+i+'">Semaine '+(i+1)+'</button>'});$('qga-weeks').innerHTML=h}
 function renderWeek(){renderWeeks();var w=P.semaines[cur],box=$('qga-week');
   if(!ouverte(w)){box.innerHTML='<div class="locked"><div class="l1">Patience, ça arrive</div><div class="l2">Tes 3 conseils de la semaine '+(cur+1)+' se débloquent le '+jour(w.debut)+'.</div></div>';return}
