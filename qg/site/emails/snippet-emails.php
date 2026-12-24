@@ -65,6 +65,7 @@ add_action('user_register', function ($user_id) {
         . '<p><strong>L’espace membres :</strong> <a href="https://qgdesindep.fr/membres/" style="color:' . $r . '">qgdesindep.fr/membres</a><br>'
         . 'Le QG ouvre ses portes le 4 janvier 2027. Tu peux déjà te connecter et compléter ton profil.</p>'
         . '<p><strong>L’appli du QG :</strong> <a href="https://qgdesindep.fr/appli/" style="color:' . $r . '">qgdesindep.fr/appli</a><br>Tes 3 conseils de la semaine et ton pipe de vente. Ouvre-la sur ton téléphone et ajoute-la à ton écran d’accueil.</p>'
+        . '<p><strong>Ta fiche au QG :</strong> <a href="https://qgdesindep.fr/ma-fiche/" style="color:' . $r . '">qgdesindep.fr/ma-fiche</a><br>Remplis-la pour apparaître dans l’annuaire et préparer ta mise en avant dans le Mag.</p>'
         . '<p>Pour voir tes factures ou gérer ton abonnement : <a href="https://qgdesindep.fr/account/" style="color:' . $r . '">mon compte</a>.</p>'
         . '<p>Une question ? Écris-moi à <a href="mailto:qgdesindep@gmail.com" style="color:' . $r . '">qgdesindep@gmail.com</a>.</p>'
         . '<p>À très vite au QG,<br>Lucile</p>'
