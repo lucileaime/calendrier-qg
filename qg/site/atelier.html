@@ -373,6 +373,17 @@ body .wp-site-blocks,body .is-layout-constrained,body main{padding:0!important;m
 .qg #qg-ml-form input[type=email]{font-family:'Lexend',sans-serif;font-size:16px;border:2px solid var(--parme);border-radius:14px;padding:13px 16px;outline:none;color:var(--bleu);background:#fff}
 .qg #qg-ml-form input[type=email]:focus{border-color:var(--rose)}
 .qg #qg-ml-form .hp{position:absolute;left:-9999px;opacity:0;height:0;width:0}
+.qg #idee-form{position:relative;background:rgba(255,245,227,.12);border-radius:26px;padding:26px;display:grid;gap:12px;margin-top:30px;max-width:600px}
+.qg #idee-form .ititle{font-family:'Lexend',Arial,sans-serif;font-weight:700;font-size:19px;color:var(--jaune)}
+.qg #idee-form textarea,.qg #idee-form input:not([type=checkbox]){width:100%;box-sizing:border-box;border:0;border-radius:16px;padding:14px 16px;font-family:'Epilogue',Arial,sans-serif;font-size:16px;background:var(--creme);color:var(--noir);margin:0}
+.qg #idee-form textarea{min-height:120px;resize:vertical}
+.qg #idee-form .irow{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.qg #idee-form .hp{position:absolute;left:-9999px;opacity:0;height:0;width:0;padding:0}
+.qg #idee-form .cons{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;line-height:1.5;font-weight:400;color:var(--creme)}
+.qg #idee-form .cons input{flex:none;width:18px;height:18px;margin:2px 0 0;accent-color:var(--jaune)}
+.qg #idee-form .btn{justify-self:start}
+.qg #idee-form .imsg{margin:0;font-size:15px;color:var(--jaune)}
+@media(max-width:600px){.qg #idee-form{padding:20px}.qg #idee-form .irow{grid-template-columns:1fr}}
 .qg #qg-ml-form .cons{font-size:12.5px;display:flex;gap:8px;align-items:flex-start;text-align:left}
 .qg #qg-ml-form .btn{justify-content:center}
 .qg .mlmsg{margin:0;font-weight:700;color:var(--rose);font-size:15px}
@@ -465,7 +476,7 @@ body .wp-site-blocks,body .is-layout-constrained,body main{padding:0!important;m
   <div class="wrap">
     <a href="/cap-2027/" data-r style="display:grid;grid-template-columns:auto 1fr auto;gap:26px;align-items:center;background:var(--jaune);border-radius:32px;padding:28px 34px;text-decoration:none;color:var(--bleu)">
       <span style="font-family:'Hemis','Lexend',sans-serif;font-size:46px;color:var(--rose);line-height:1">Nouveau</span>
-      <span><b style="display:block;font-family:'Lexend',sans-serif;font-size:24px;line-height:1.2">Atelier Cap 2027 : objectifs et ventes</b><span style="font-size:17px">Ton bilan, ton CA en 3 paliers, tes prix, ton cycle de vente, ton plan et un suivi toute l'année. 39 €, ou 19 € pour les membres.</span></span>
+      <span><b style="display:block;font-family:'Lexend',sans-serif;font-size:24px;line-height:1.2">Atelier Cap 2027 : objectifs et ventes</b><span style="font-size:17px">Ton bilan, ton CA en 3 paliers, tes prix, ton cycle de vente, ton plan et un suivi toute l'année. 39&nbsp;€, ou 19&nbsp;€ pour les membres.</span></span>
       <span class="btn b-bleu">Découvrir <span class="ar">↗</span></span>
     </a>
   </div>
