@@ -3,12 +3,9 @@
 add_action('wp_footer', function () { ?>
 <style id="qg-mobile">
 .qg-burger{display:none}
-html,body{overflow-x:clip}
-#qgf fieldset{min-width:0}
-#qgf input[type=file]{width:100%}
-#qgf input,#qgf textarea,#qgf select{max-width:100%;box-sizing:border-box}
-@media (max-width:900px){
-  /* Menu */
+.qg .nav .qg-menu{display:none}
+@media (max-width:1100px){
+  .qg .nav nav a.lk{display:none}
   .qg .nav .wrap{position:relative}
   .qg .nav nav{gap:10px}
   .qg-burger{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:50%;border:2px solid var(--bleu,#0038FF);background:transparent;color:var(--bleu,#0038FF);cursor:pointer;padding:0;flex:none;margin-left:8px}
@@ -23,7 +20,14 @@ html,body{overflow-x:clip}
   .qg .nav .qg-menu a{display:block;font-family:'Lexend',Arial,sans-serif;font-weight:700;font-size:19px;color:var(--bleu,#0038FF);text-decoration:none;padding:15px 18px;border-radius:18px}
   .qg .nav .qg-menu a:nth-child(odd){background:var(--parme,#E8D4FF)}
   .qg .nav .qg-menu a:nth-child(even){background:#fff}
-
+  .qg .nav .btn{white-space:nowrap}
+}
+@media (min-width:701px) and (max-width:1100px){.qg .nav.open .qg-menu{left:auto;width:360px}}
+html,body{overflow-x:clip}
+#qgf fieldset{min-width:0}
+#qgf input[type=file]{width:100%}
+#qgf input,#qgf textarea,#qgf select{max-width:100%;box-sizing:border-box}
+@media (max-width:900px){
   /* Général : les colonnes ne débordent plus */
   .qg .wrap>*{min-width:0}
   .qg .phero .stage{text-align:left}
