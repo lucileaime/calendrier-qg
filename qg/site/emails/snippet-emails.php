@@ -30,6 +30,8 @@ add_filter('gettext', function ($t, $text, $domain) {
         'Hello %s' => 'Bonjour %s',
         '%s per month until canceled' => '%s par mois, sans engagement de durée',
         '%s per year until canceled' => '%s par an, sans engagement de durée',
+        '%s per six month until canceled' => '%s tous les 6 mois',
+        'per six month until canceled' => 'tous les 6 mois',
         'per month until canceled' => 'par mois, sans engagement de durée',
         'per year until canceled' => 'par an, sans engagement de durée',
         'Purchase Successful!' => 'Paiement validé !',
