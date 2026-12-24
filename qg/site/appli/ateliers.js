@@ -89,6 +89,8 @@ function accueil(){CUR=null;var n=nbFait(),tot=A.etapes.length,pct=Math.round(n/
   box.innerHTML=h;window.scrollTo(0,0)}
 function qgPromo(){if(C.membre!==false)return '';var px=new Date().toISOString().slice(0,10)<'2027-02-01'?'24 € par mois au tarif fondateur, jusqu’au 31 janvier':'29 € par mois';
   return '<div class="at-qgp"><div class="k">Le QG des indép’</div><b>Et si tu n’avançais plus seule ?</b><p>Ton plan, c’est le début. Au QG, tu le fais vivre toute l’année avec d’autres indépendants :</p><ul><li>3 conseils par semaine dans ton appli, pour passer à l’action</li><li>ton pipe de vente pour suivre tes prospects</li><li>un live par mois avec moi, et son replay</li><li>l’entraide entre membres et ta fiche dans l’annuaire</li><li>tes prochains ateliers au tarif membre</li></ul><p class="px">'+px+'.</p><a class="btn" href="/le-qg/#tarifs">Je rejoins le QG</a></div>'}
+function iaCle(t){var s=String(t).toLowerCase(),o='';for(var i=0;i<s.length;i++){var c=s.charAt(i);o+=('abcdefghijklmnopqrstuvwxyz0123456789'.indexOf(c)>=0)?c:'_'}return 'ia_'+o}
+function iaNotes(){var L=[];A.etapes.concat(A.outils||[]).forEach(function(e){e.blocs.forEach(function(b){if(b.t==='prompt'){var v=R.v[iaCle(b.titre)];if(v)L.push([b.titre.split('Prompt IA : ').join(''),v])}})});return L}
 function ferme(o){if(!o.ouvre)return false;if(C.admin)return false;return new Date().toISOString().slice(0,10)<o.ouvre}
 
 /* ---------- Une étape ---------- */
@@ -110,7 +112,7 @@ function bloc(b){
   if(b.t==='astuce')return '<div class="at-tip"><b>Le conseil</b>'+esc(b.x)+'</div>';
   if(b.t==='champ')return champ(b);
   if(b.t==='calc')return '<div class="at-calc" data-calc="'+b.c+'"></div>';
-  if(b.t==='prompt')return '<div class="at-prompt"><b>'+esc(b.titre)+'</b><div class="at-pt" data-tpl="'+esc(b.x)+'"></div><button type="button" class="btn alt" data-act="copier">Copier le prompt</button></div>';
+  if(b.t==='prompt'){var ik=iaCle(b.titre),iv=R.v[ik]||'';return '<div class="at-prompt"><b>'+esc(b.titre)+'</b><div class="at-pt" data-tpl="'+esc(b.x)+'"></div><button type="button" class="btn alt" data-act="copier">Copier le prompt</button><label class="at-ia">Ce que je retiens de la réponse<span>Colle ici la réponse de l’IA, ou note seulement ce que tu gardes. Tout est enregistré et repris dans ton plan.</span><textarea data-f="'+ik+'" rows="'+(iv?6:3)+'" maxlength="6000" placeholder="Les idées que je garde…">'+esc(iv)+'</textarea></label></div>'}
   if(b.t==='retenir')return '<div class="at-ret" data-ret="'+esc(JSON.stringify(b.x))+'"></div>';
   if(b.t==='paliers_def')return '<div class="at-pal">'+b.x.map(function(p,i){return '<div class="p'+i+'"><b>'+esc(p[0])+'</b><span>'+esc(p[1])+'</span></div>'}).join('')+'</div>';
   if(b.t==='sources')return '<div class="at-src">'+b.x.map(function(p,i){return '<div><em>'+(i+1)+'</em><b>'+esc(p[0])+'</b><span>'+esc(p[1])+'</span></div>'}).join('')+'</div>';
@@ -263,6 +265,7 @@ function plan(){var v=calcule(),r=R.v,h='';
   var cal=[];(A.outils||[]).forEach(function(o){o.blocs.forEach(function(b){if(b.t==='calendrier')b.x.forEach(function(m,i){if(R.cal[i])cal.push(m)})})});
   if(cal.length)h+='<h2>Mes temps forts 2027</h2><ul>'+cal.map(function(m){return '<li><b>'+esc(m[0])+'</b> : '+esc(m[2])+'</li>'}).join('')+'</ul>';
   if(Array.isArray(r.regles))h+='<h2>Mes règles 2027</h2><ul>'+li(r.regles)+'</ul>';
+  var ian=iaNotes();if(ian.length)h+='<h2>Mes pistes avec l’IA</h2>'+ian.map(function(x){return '<div class="pl-ia"><b>'+esc(x[0].charAt(0).toUpperCase()+x[0].slice(1))+'</b><p>'+esc(x[1]).split(String.fromCharCode(10)).join('<br>')+'</p></div>'}).join('');
   if(Array.isArray(r.lecons))h+='<h2>Mes leçons de 2026</h2><ul>'+li(r.lecons)+'</ul>';
   h+='<p class="pl-f">Point d’étape prévu le '+esc(dateFr(r.point_mars||'2027-03-31'))+'. Atelier Cap 2027 · Le QG des indép’ · qgdesindep.fr</p></div>';
   var o=$('qgat-plan');o.innerHTML=h;o.classList.add('on');$('qga').style.display='none';document.body.classList.add('qgat-print');window.scrollTo(0,0)}
