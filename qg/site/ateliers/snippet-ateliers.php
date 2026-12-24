@@ -45,7 +45,7 @@ function qg_a_un_atelier($uid = 0) {
 }
 
 // Le tarif membre est réservé aux membres
-add_action('template_redirect', function () {
+add_action('init', function () {
     if (empty($_GET['fluent-cart']) || $_GET['fluent-cart'] !== 'instant_checkout' || empty($_GET['item_id'])) return;
     $item = intval($_GET['item_id']);
     foreach (qg_ateliers() as $slug => $a) {
@@ -53,7 +53,7 @@ add_action('template_redirect', function () {
         if (!is_user_logged_in()) { wp_safe_redirect(wp_login_url(home_url($a['page'] . '?membre=1'))); exit; }
         if (!function_exists('qg_est_membre') || !qg_est_membre()) { wp_safe_redirect(home_url($a['page'] . '?tarif=public#prix')); exit; }
     }
-}, 1);
+}, 0);
 
 add_action('rest_api_init', function () {
     register_rest_route('qg/v1', '/ateliers', array(
