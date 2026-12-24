@@ -178,8 +178,79 @@ add_action('rest_api_init', function () {
                 $ph = get_post_meta($id, 'photo', true); if ($ph) $lignes[] = 'photo : ' . $ph;
                 foreach ((array) get_post_meta($id, 'mag_photos', true) as $u) if ($u) $lignes[] = 'photo mag : ' . $u;
                 $lignes[] = 'Accord Mag et réseaux : ' . (get_post_meta($id, 'mag_ok', true) ? 'oui' : 'non');
-                wp_mail('qgdesindep@gmail.com', ($nouveau ? 'Nouvelle fiche membre à valider : ' : 'Fiche membre mise à jour : ') . $titre, implode(PHP_EOL, $lignes) . PHP_EOL . PHP_EOL . ($nouveau ? 'A valider dans WordPress, menu Fiches annuaire (statut « En attente »).' : 'La fiche est déjà en ligne, les changements sont visibles.'));
+                wp_mail('qgdesindep@gmail.com', ($nouveau ? 'Nouvelle fiche membre à valider : ' : 'Fiche membre mise à jour : ') . $titre, implode(PHP_EOL, $lignes) . PHP_EOL . PHP_EOL . ($nouveau ? 'Aperçu et validation en un clic : ' . home_url('/?qg_apercu=' . $id) : 'La fiche est déjà en ligne, les changements sont visibles. Aperçu : ' . home_url('/?qg_apercu=' . $id)));
                 return array('ok' => true, 'statut' => get_post_status($id));
             }),
     ));
 });
+
+
+// Aperçu d'une fiche annuaire avant publication (administratrice) : /?qg_apercu=ID
+add_filter('post_row_actions', function ($actions, $post) {
+    if ($post->post_type === 'qg_fiche') {
+        $actions = array('qg_apercu' => '<a href="' . esc_url(home_url('/?qg_apercu=' . $post->ID)) . '" style="font-weight:600">Aperçu et validation</a>') + $actions;
+    }
+    return $actions;
+}, 10, 2);
+add_action('template_redirect', function () {
+    if (empty($_GET['qg_apercu'])) return;
+    if (!current_user_can('manage_options')) { auth_redirect(); exit; }
+    $id = intval($_GET['qg_apercu']);
+    $p = get_post($id);
+    if (!$p || $p->post_type !== 'qg_fiche') { wp_die('Fiche introuvable.'); }
+    $msg = '';
+    if (!empty($_POST['qg_action']) && wp_verify_nonce($_POST['_qgn'], 'qg_apercu_' . $id)) {
+        if ($_POST['qg_action'] === 'publier') { wp_update_post(array('ID' => $id, 'post_status' => 'publish')); $msg = 'La fiche est publiée dans l’annuaire.'; }
+        if ($_POST['qg_action'] === 'retirer') { wp_update_post(array('ID' => $id, 'post_status' => 'pending')); $msg = 'La fiche est retirée de l’annuaire (en attente).'; }
+        $p = get_post($id);
+    }
+    $m = function ($k) use ($id) { return get_post_meta($id, $k, true); };
+    $type = $m('type') ? $m('type') : 'simple';
+    $nom = $m('prenom');
+    $statut = $p->post_status === 'publish' ? 'En ligne dans l’annuaire' : 'En attente de validation';
+    $liens = '';
+    foreach (array('google' => 'Fiche Google', 'instagram' => 'Instagram', 'facebook' => 'Facebook', 'linkedin' => 'LinkedIn', 'tiktok' => 'TikTok') as $k => $l) {
+        if ($m($k)) $liens .= '<a href="' . esc_url($m($k)) . '" target="_blank" rel="noopener">' . $l . ' ↗</a>';
+    }
+    $coord = '';
+    if ($m('adresse')) $coord .= '<span>' . esc_html($m('adresse')) . '</span>';
+    if ($m('tel')) $coord .= '<a href="tel:' . esc_attr(str_replace(' ', '', $m('tel'))) . '">' . esc_html($m('tel')) . '</a>';
+    if ($m('email_pro')) $coord .= '<a href="mailto:' . esc_attr($m('email_pro')) . '">' . esc_html($m('email_pro')) . '</a>';
+    if ($type === 'membre') {
+        $carte = '<div class="fiche"><span class="mb">Membre du QG</span>'
+            . ($m('photo') ? '<img class="av" src="' . esc_url($m('photo')) . '" alt="">' : '<div class="av av2">' . esc_html(mb_substr($nom ? $nom : '?', 0, 1)) . '</div>')
+            . '<h3>' . esc_html($nom) . '</h3><div class="meta">' . esc_html($m('metier')) . ' · ' . esc_html($m('ville')) . '</div><p>' . esc_html($m('texte')) . '</p>'
+            . ($coord ? '<div class="fcoord">' . $coord . '</div>' : '') . ($liens ? '<div class="flinks">' . $liens . '</div>' : '')
+            . ($m('lien') ? '<a class="btn b-bleu" style="padding:12px 20px;font-size:15px" href="' . esc_url($m('lien')) . '" target="_blank" rel="noopener">Voir son site <span class="ar">↗</span></a>' : '')
+            . '</div>';
+    } else {
+        $carte = '<div class="fiche"><h3>' . esc_html($nom) . '</h3><div class="meta">' . esc_html($m('metier')) . ' · ' . esc_html($m('ville')) . '</div>'
+            . ($m('texte') ? '<p>' . esc_html($m('texte')) . '</p>' : '') . ($m('lien') ? '<a class="lk" href="' . esc_url($m('lien')) . '" target="_blank" rel="noopener">Voir son activité ↗</a>' : '')
+            . '<p class="note">Fiche simple : elle s’affiche en ligne dans la liste « Les autres indépendants ».</p></div>';
+    }
+    $mag = '';
+    foreach (array('mag_histoire' => 'Son histoire', 'mag_unique' => 'Ce qui rend son travail unique', 'mag_client' => 'Son client idéal', 'mag_actu' => 'Actualité ou offre à mettre en avant') as $k => $l) {
+        if ($m($k)) $mag .= '<h4>' . $l . '</h4><p>' . nl2br(esc_html($m($k))) . '</p>';
+    }
+    $photos = '';
+    foreach ((array) $m('mag_photos') as $u) if ($u) $photos .= '<a href="' . esc_url($u) . '" target="_blank"><img src="' . esc_url($u) . '" alt=""></a>';
+    if ($photos) $mag .= '<h4>Photos</h4><div class="gal">' . $photos . '</div>';
+    if ($mag) $mag .= '<p class="ok">Accord pour le Mag et les réseaux : <b>' . ($m('mag_ok') ? 'oui' : 'non') . '</b></p>';
+    $n = wp_nonce_field('qg_apercu_' . $id, '_qgn', true, false);
+    $btn = $p->post_status === 'publish'
+        ? '<button class="btn alt" name="qg_action" value="retirer">Retirer de l’annuaire</button>'
+        : '<button class="btn b-rose" name="qg_action" value="publier">Publier dans l’annuaire</button>';
+    header('Content-Type: text/html; charset=utf-8');
+    echo '<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Aperçu de la fiche · ' . esc_html($nom) . '</title>'
+    . '<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;500;600&family=Lexend:wght@400;600;700;800&display=swap" rel="stylesheet">'
+    . '<style>@font-face{font-family:Hemis;src:url(/wp-content/uploads/2026/12/Hemis.otf)}body{margin:0;background:#FFF5E3}.qg{--bleu:#0038FF;--rose:#FF008F;--jaune:#FFED00;--parme:#E8D4FF;--creme:#FFF5E3;--noir:#16161D;font-family:Epilogue,Arial,sans-serif;color:var(--noir);max-width:760px;margin:0 auto;padding:30px 18px 60px;line-height:1.55}.qg *{box-sizing:border-box}.qg h1{font-family:Lexend,Arial,sans-serif;font-weight:800;color:var(--bleu);font-size:30px;margin:0 0 6px}.qg .st{display:inline-block;background:var(--parme);color:var(--bleu);font-family:Lexend,Arial,sans-serif;font-weight:700;font-size:13px;border-radius:999px;padding:6px 14px;margin-bottom:22px}.qg .msg{background:var(--jaune);color:var(--bleu);font-weight:700;border-radius:18px;padding:12px 16px;margin-bottom:18px}.qg .lab{font-family:Lexend,Arial,sans-serif;font-weight:700;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--rose);margin:26px 0 10px}.qg .fiche p{margin:0 0 12px}.qg .fiche .lk{font-family:Lexend,sans-serif;font-weight:700;color:var(--rose);text-decoration:none}.qg .note{font-size:13px;opacity:.6}.qg .box{background:#fff;border-radius:28px;padding:24px 26px}.qg h4{font-family:Lexend,Arial,sans-serif;color:var(--bleu);margin:16px 0 4px;font-size:16px}.qg .box h4:first-child{margin-top:0}.qg .gal{display:flex;gap:10px;flex-wrap:wrap}.qg .gal img{width:120px;height:120px;object-fit:cover;border-radius:16px}.qg .acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}.qg .b-rose{background:var(--rose);color:#fff}.qg .alt{background:#fff;color:var(--bleu);border:2px solid var(--bleu)}.qg a.back{color:var(--bleu);font-family:Lexend,sans-serif;font-weight:600;font-size:14px;text-decoration:none}'
+    . '.qg .fiche{background:#fff;border-radius:28px;padding:28px;transition:transform .25s,box-shadow .3s}.qg .fiche:hover{transform:translateY(-6px);box-shadow:0 24px 40px rgba(0,56,255,.12)}.qg .fiche .av{width:64px;height:64px;border-radius:50%;object-fit:cover;margin-bottom:14px}.qg .fiche h3{color:var(--bleu);font-size:21px;margin-bottom:4px}.qg .fiche .flinks{display:flex;flex-wrap:wrap;gap:6px 14px;margin:4px 0 12px}.qg .fiche .flinks a{font-family:\'Lexend\',sans-serif;font-weight:700;font-size:14px;color:var(--rose);text-decoration:none}.qg .fiche .fcoord{display:flex;flex-direction:column;gap:2px;font-size:14px;margin:0 0 10px}.qg .fiche .fcoord a{color:var(--bleu);text-decoration:none}.qg .fiche .meta{font-family:\'Lexend\',Arial,sans-serif;font-weight:600;color:var(--rose);font-size:14px;margin-bottom:10px}.qg .fiche{position:relative}.qg .fiche .mb{position:absolute;top:18px;right:18px;background:var(--jaune);color:var(--bleu);font-family:\'Lexend\',sans-serif;font-weight:800;font-size:11px;padding:5px 10px;border-radius:999px}.qg .av2{display:flex;align-items:center;justify-content:center;background:var(--parme);color:var(--bleu);font-family:\'Hemis\',\'Lexend\',sans-serif;font-size:30px}' . '</style></head><body><div class="qg">'
+    . '<a class="back" href="' . esc_url(admin_url('edit.php?post_type=qg_fiche')) . '">← Toutes les fiches</a>'
+    . '<h1 style="margin-top:14px">Aperçu de la fiche</h1><span class="st">' . $statut . '</span>'
+    . ($msg ? '<div class="msg">' . $msg . '</div>' : '')
+    . '<div class="lab">Comme dans l’annuaire</div><div style="max-width:380px">' . $carte . '</div>'
+    . ($mag ? '<div class="lab">Pour le Mag et les réseaux</div><div class="box">' . $mag . '</div>' : '')
+    . '<form method="post" class="acts">' . $n . $btn . '<a class="btn alt" href="' . esc_url(get_edit_post_link($id, 'raw')) . '">Modifier dans WordPress</a></form>'
+    . '</div></body></html>';
+    exit;
+}, 4);
