@@ -1,6 +1,6 @@
 <?php
 // QG : affichage téléphone (menu + corrections de mise en page)
-add_action('wp_head', function () { ?>
+add_action('wp_footer', function () { ?>
 <style id="qg-mobile">
 .qg-burger{display:none}
 #qgf fieldset{min-width:0}
