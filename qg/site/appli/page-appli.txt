@@ -406,7 +406,7 @@ function calcule(){var v={},r=R.v;
   var pp=nb(r.px_prix),ph=nb(r.px_heures);v._treel=ph>0?pp/ph:0;v.taux_reel=v._treel?fmt(v._treel):'';v.px_nom=r.px_nom||'';v.px_prix=pp?fmt(pp):'';v.px_heures=ph?(Math.round(ph*10)/10).toLocaleString('fr-FR'):'';
   v._ventes=ventes;
   var cnt={};Object.keys(R.semaine).forEach(function(k){var x=R.semaine[k];cnt[x]=(cnt[x]||0)+1});v._sem=cnt;
-  v.semaine_resume=SEM.filter(function(s){return cnt[s[0]]}).map(function(s){return cnt[s[0]]+' demi-journée'+(cnt[s[0]]>1?'s':'')+' '+s[2]}).join(', ');
+  v.semaine_resume=SEM.filter(function(s){return cnt[s[0]]}).map(function(s){return cnt[s[0]]+' demi-journée'+(cnt[s[0]]+0>1?'s':'')+' '+s[2]}).join(', ');
   var t1=0;for(var q=0;q<3;q++){var sm=R.suivi[q];if(sm)t1+=nb(sm.ca)}v._t1=t1;v.ca_t1=fmt(t1);
   return v}
 function remplir(s,v){Object.keys(v).forEach(function(k){if(k.charAt(0)!=='_'){var x=v[k];s=s.split('{'+k+'}').join(x===''?'…':x)}});return s}
