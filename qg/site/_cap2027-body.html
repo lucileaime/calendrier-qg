@@ -55,6 +55,20 @@
 .qg .cpsteps .c5{background:var(--orange);color:var(--creme)}.qg .cpsteps .c5 .n,.qg .cpsteps .c5 .du{color:var(--jaune)}
 .qg .cpsteps .c6{background:var(--bleu);color:var(--creme)}.qg .cpsteps .c6 .n,.qg .cpsteps .c6 .du{color:var(--rose)}
 .qg .cpsteps .c1 .got,.qg .cpsteps .c6 .got{color:var(--jaune)}
+.qg .cpsteps .c3 .got,.qg .cpsteps .c5 .got{color:#fff}
+.qg .cpyear{background:var(--bleu);color:var(--creme)}
+.qg .cpyear h2{color:var(--creme)}.qg .cpyear .h{color:var(--jaune)}.qg .cpyear .kick{color:var(--jaune)}
+.qg .cpyear .yg{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:20px;margin-top:44px}
+.qg .cpyear .yg div{border-radius:30px;padding:28px}
+.qg .cpyear .y1{background:var(--jaune);color:var(--bleu)}.qg .cpyear .y2{background:var(--rose);color:#fff}.qg .cpyear .y3{background:var(--parme);color:var(--bleu)}
+.qg .cpyear .yk{font-family:'Lexend',sans-serif;font-weight:700;font-size:13px;letter-spacing:.1em;text-transform:uppercase}
+.qg .cpyear .yg b{display:block;font-family:'Hemis','Lexend',sans-serif;font-weight:400;font-size:36px;line-height:1.1;margin:8px 0 10px}
+.qg .cpyear .yg p{margin:0;font-size:16px;line-height:1.5}
+.qg .cpyear .tools{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:24px}
+.qg .cpyear .tools div{display:flex;gap:16px;align-items:center;border:2px solid rgba(255,245,227,.3);border-radius:26px;padding:20px 24px}
+.qg .cpyear .tools b{font-family:'Lexend',sans-serif;font-weight:800;font-size:54px;color:var(--jaune);line-height:1}
+.qg .cpyear .tools span{font-size:15px;line-height:1.45}
+@media(max-width:900px){.qg .cpyear .yg,.qg .cpyear .tools{grid-template-columns:1fr}}
 .qg .cpget{background:var(--parme)}
 .qg .cpget .g{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
 .qg .cpget .i{background:#fff;border-radius:26px;padding:24px}
@@ -99,18 +113,18 @@
     <div>
       <div class="kick" data-r>Atelier en ligne · à ton rythme</div>
       <h1 data-r="2">Cap 2027 <span class="h">objectifs et ventes</span></h1>
-      <p class="lead" data-r="3">Ton objectif de chiffre d'affaires en 3 paliers, le nombre de clients qu'il te faut vraiment, ton cycle de vente et ton plan pour les signer, mois après mois.</p>
+      <p class="lead" data-r="3">Ton bilan, ton objectif de chiffre d'affaires en 3 paliers, tes prix, ton cycle de vente et ton plan pour signer tes clients. Puis un suivi mois par mois, toute l'année, pour ne jamais perdre le cap.</p>
       <div class="cpbuy" data-r="4">
         <a class="btn b-rose" href="https://qgdesindep.fr/?fluent-cart=instant_checkout&item_id=3&quantity=1">Je prépare mon année · 39 € <span class="ar">↗</span></a>
         <a class="mb" href="https://qgdesindep.fr/appli/#ateliers">Membre du QG ? 19 € dans ton appli</a>
       </div>
-      <div class="meta" data-r="4"><span>6 étapes de 20 min</span><span>Accès immédiat</span><span>Téléphone et ordinateur</span></div>
+      <div class="meta" data-r="4"><span>9 étapes guidées</span><span>Boîte à outils</span><span>Suivi toute l'année</span><span>Accès immédiat</span></div>
     </div>
     <div class="cpmock" data-r="2">
       <div class="ph2"><div class="scr">
-        <div class="k1">Étape 2 sur 6 · 25 min</div>
+        <div class="k1">Étape 3 sur 9 · 25 min</div>
         <div class="t1">Ton CA 2027 en 3 paliers</div>
-        <div class="dots"><i class="o"></i><i class="o"></i><i class="c"></i><i></i><i></i><i></i><i></i></div>
+        <div class="dots"><i class="o"></i><i class="o"></i><i class="o"></i><i class="c"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
         <div class="pk a"><small>Palier 1 · Je tiens</small><b>33 600 €</b><span>soit 3 055 € par mois travaillé</span></div>
         <div class="pk"><small>Palier 2 · Je respire</small><b>48 800 €</b><span>soit 4 436 € par mois travaillé</span></div>
         <div class="pk c"><small>Palier 3 · Je décolle</small><b>63 440 €</b><span>soit 5 767 € par mois travaillé</span></div>
@@ -139,16 +153,39 @@
   <div class="wrap">
     <div class="center narrow">
       <div class="kick" data-r>Le programme</div>
-      <h2 data-r="2">6 étapes pour <span class="h">signer en 2027</span></h2>
-      <p data-r="3" style="font-size:19px">Une étape d'environ 20 minutes à la fois. Tu peux tout faire d'un coup, ou une étape par jour.</p>
+      <h2 data-r="2">9 étapes pour <span class="h">signer en 2027</span></h2>
+      <p data-r="3" style="font-size:19px">De 15 à 25 minutes par étape. Tu peux tout faire d'un coup, ou une étape par jour.</p>
     </div>
     <div class="cpsteps">
-      <div class="s c1" data-r><div class="top"><span class="n">1</span><span class="du">20 min</span></div><b>Ton bilan 2026, chiffres en main</b><p>Ton CA, ton nombre de clients, ton panier moyen, et surtout : d'où sont vraiment venus tes clients.</p><span class="got">ton panier moyen et les canaux qui signent</span></div>
-      <div class="s c2" data-r="2"><div class="top"><span class="n">2</span><span class="du">25 min</span></div><b>Ton CA 2027 en 3 paliers</b><p>Je tiens, je respire, je décolle. Ton objectif part de ta vie, de tes frais et de tes cotisations. Pas d'un chiffre rond.</p><span class="got">tes 3 paliers, à l'année et au mois</span></div>
-      <div class="s c3" data-r="3"><div class="top"><span class="n">3</span><span class="du">20 min</span></div><b>Tes offres : combien en vendre</b><p>Ton objectif devient un nombre de ventes. Tu vois tout de suite s'il te manque quelque chose, et quel levier actionner.</p><span class="got">ton plan de ventes, offre par offre</span></div>
-      <div class="s c4" data-r><div class="top"><span class="n">4</span><span class="du">25 min</span></div><b>Ton cycle de vente</b><p>Le temps entre « elle me découvre » et « elle me paie ». Et le nombre exact de conversations à lancer chaque semaine.</p><span class="got">tes conversations à lancer chaque semaine</span></div>
-      <div class="s c5" data-r="2"><div class="top"><span class="n">5</span><span class="du">25 min</span></div><b>Signer tes clients : ta routine</b><p>Tes 3 canaux, ton créneau fixe, tes actions de la semaine, ton message de relance et tes réponses aux objections.</p><span class="got">ta routine de vente, prête à suivre</span></div>
-      <div class="s c6" data-r="3"><div class="top"><span class="n">6</span><span class="du">20 min</span></div><b>Ton plan 2027</b><p>Ton 1er trimestre mois par mois, ton année en 4 trimestres, tes règles. Sur une page, à imprimer.</p><span class="got">ton plan 2027 sur une page</span></div>
+      <div class="s c1" data-r="1"><div class="top"><span class="n">1</span><span class="du">20 min</span></div><b>Ton bilan 2026, chiffres en main</b><p>Ton CA, ton nombre de clients, ton panier moyen, et surtout : d'où sont vraiment venus tes clients.</p><span class="got">ton panier moyen et les canaux qui signent</span></div>
+      <div class="s c2" data-r="2"><div class="top"><span class="n">2</span><span class="du">15 min</span></div><b>Ton bilan perso : énergie et équilibre</b><p>La roue de ton année sur 6 domaines, ce qui t'a rechargée et ce qui t'a vidée. Pour une année qui rapporte sans t'épuiser.</p><span class="got">ta roue 2026 et ce que tu protèges en 2027</span></div>
+      <div class="s c3" data-r="3"><div class="top"><span class="n">3</span><span class="du">25 min</span></div><b>Ton CA 2027 en 3 paliers</b><p>Je tiens, je respire, je décolle. Ton objectif part de ta vie, de tes frais et de tes cotisations. Pas d'un chiffre rond.</p><span class="got">tes 3 paliers, à l'année et au mois</span></div>
+      <div class="s c4" data-r="1"><div class="top"><span class="n">4</span><span class="du">20 min</span></div><b>Tes prix : es-tu assez chère ?</b><p>Ton vrai taux horaire, le prix minimum pour atteindre ton objectif, et le simulateur de hausse de prix.</p><span class="got">ton prix juste et ta décision prix 2027</span></div>
+      <div class="s c5" data-r="2"><div class="top"><span class="n">5</span><span class="du">20 min</span></div><b>Tes offres : combien en vendre</b><p>Ton objectif devient un nombre de ventes. Tu vois tout de suite s'il te manque quelque chose, et quel levier actionner.</p><span class="got">ton plan de ventes, offre par offre</span></div>
+      <div class="s c6" data-r="3"><div class="top"><span class="n">6</span><span class="du">25 min</span></div><b>Ton cycle de vente</b><p>Le temps entre « elle me découvre » et « elle me paie ». Et le nombre exact de conversations à lancer chaque semaine.</p><span class="got">tes conversations à lancer chaque semaine</span></div>
+      <div class="s c2" data-r="1"><div class="top"><span class="n">7</span><span class="du">25 min</span></div><b>Signer tes clients : ta routine</b><p>Tes 3 canaux, ton créneau fixe, tes actions de la semaine, ton message de relance et tes réponses aux objections.</p><span class="got">ta routine de vente, prête à suivre</span></div>
+      <div class="s c4" data-r="2"><div class="top"><span class="n">8</span><span class="du">15 min</span></div><b>Ta semaine type</b><p>Tes demi-journées entre production, vente, com, admin et repos. Pour que ton plan rentre vraiment dans ton agenda.</p><span class="got">une semaine qui laisse sa place à la vente</span></div>
+      <div class="s c5" data-r="3"><div class="top"><span class="n">9</span><span class="du">20 min</span></div><b>Ton plan 2027</b><p>Ton 1er trimestre mois par mois, ton année en 4 trimestres, tes temps forts et tes règles. À imprimer.</p><span class="got">ton plan 2027 complet, en PDF</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec cpyear">
+  <div class="wrap">
+    <div class="center narrow">
+      <div class="kick" data-r>Et après ton plan</div>
+      <h2 data-r="2">L'atelier <span class="h">reste avec toi</span> toute l'année</h2>
+      <p data-r="3" style="font-size:19px">Un plan qu'on range dans un tiroir ne sert à rien. Cap 2027 t'accompagne jusqu'en décembre.</p>
+    </div>
+    <div class="yg">
+      <div class="y1" data-r><span class="yk">Chaque mois</span><b>Ton suivi mensuel</b><p>Tu notes ton CA, tes clients signés et tes conversations. Le graphique compare avec ton objectif et l'atelier te dit quoi faire le mois suivant pour rattraper ou garder ton rythme.</p></div>
+      <div class="y2" data-r="2"><span class="yk">Le 1er du mois</span><b>Un e-mail de rappel</b><p>Pour ne pas oublier ton point du mois. Deux minutes, et tu sais où tu en es.</p></div>
+      <div class="y3" data-r="3"><span class="yk">Fin mars</span><b>Ton point d'étape</b><p>Le bilan guidé de ton 1er trimestre, pour ajuster ton plan avant le printemps.</p></div>
+    </div>
+    <div class="tools">
+      <div data-r><b>20</b><span>messages prêts à copier : relance, réactivation, recommandation, avis, prospection, objections, hausse de prix</span></div>
+      <div data-r="2"><b>12</b><span>mois de calendrier commercial 2027, avec les dates clés et une idée d'action pour chaque mois</span></div>
+      <div data-r="3"><b>20</b><span>prompts IA au total, déjà remplis avec tes réponses, à coller dans ChatGPT ou Claude</span></div>
     </div>
   </div>
 </section>
@@ -214,7 +251,7 @@
       <h2 data-r="2">Prépare 2027 <span class="h">pour le prix d'un resto</span></h2>
     </div>
     <div class="g">
-      <div class="c" data-r><span class="tg">Atelier Cap 2027</span><div class="pr">39 €</div><p>Les 6 étapes, les calculateurs, les prompts IA et ton plan 2027. Accès immédiat dans l'appli, sur téléphone et ordinateur.</p><a class="btn b-rose" href="https://qgdesindep.fr/?fluent-cart=instant_checkout&item_id=3&quantity=1">Je prépare mon année <span class="ar">↗</span></a></div>
+      <div class="c" data-r><span class="tg">Atelier Cap 2027</span><div class="pr">39 €</div><p>Les 9 étapes, les calculateurs, la boîte à outils, ton plan 2027 et ton suivi toute l'année. Accès immédiat dans l'appli, sur téléphone et ordinateur.</p><a class="btn b-rose" href="https://qgdesindep.fr/?fluent-cart=instant_checkout&item_id=3&quantity=1">Je prépare mon année <span class="ar">↗</span></a></div>
       <div class="c m" data-r="2"><span class="tg">Membres du QG</span><div class="pr">19 €<s>39 €</s></div><p>Le même atelier, au tarif membre. Connecte-toi à ton appli : il t'attend dans l'onglet Ateliers, avec ton tarif.</p><a class="btn b-bleu" href="https://qgdesindep.fr/appli/#ateliers">Je suis membre, je me connecte <span class="ar">↗</span></a></div>
     </div>
     <p class="note" data-r>En vente jusqu'au 31 mars 2027. Prix HT, TVA non applicable, article 293 B du CGI. Paiement sécurisé par PayPal ou carte bancaire.</p>
@@ -228,7 +265,7 @@
       <h2 data-r="2">Avant de <span class="h">te lancer</span></h2>
     </div>
     <div class="cpfaq">
-      <details data-r><summary>Combien de temps ça prend ?</summary><p>Environ 2 heures en tout, découpées en 6 étapes d'une vingtaine de minutes. Tu peux tout faire d'un coup ou une étape par jour.</p></details>
+      <details data-r><summary>Combien de temps ça prend ?</summary><p>Environ 3 heures en tout, découpées en 9 étapes de 15 à 25 minutes. Tu peux tout faire d'un coup ou une étape par jour. Ensuite, 2 minutes par mois pour ton suivi.</p></details>
       <details data-r><summary>Je débute, c'est pour moi ?</summary><p>Oui. Si tu n'as pas encore de chiffres de 2026, tu mets des estimations. L'atelier t'aide quand même à poser ton objectif et ton plan de vente.</p></details>
       <details data-r><summary>Ça marche pour mon métier ?</summary><p>L'atelier est pensé pour tous les indépendants : services, produits, artisanat, bien-être, création. Tu remplis avec tes offres et tes prix.</p></details>
       <details data-r><summary>Comment j'accède à l'atelier ?</summary><p>Juste après ton paiement, tu reçois un e-mail avec tes accès. L'atelier est dans l'appli du QG, onglet Ateliers, sur ton téléphone comme sur ton ordinateur.</p></details>
@@ -242,7 +279,7 @@
   <div class="wrap">
     <img class="d2" src="https://lucileaime.fr/identite/fleur-orange.webp" alt="">
     <h2 data-r>2027, <span class="h">tu la prépares maintenant</span></h2>
-    <p data-r="2" style="font-size:19px;max-width:620px;margin:0 auto 28px">Deux heures pour savoir combien tu veux gagner, combien de clients il te faut et quoi faire chaque semaine pour les signer.</p>
+    <p data-r="2" style="font-size:19px;max-width:620px;margin:0 auto 28px">Trois heures pour savoir combien tu veux gagner, à quel prix vendre, combien de clients il te faut et quoi faire chaque semaine pour les signer. Puis un suivi pour tenir le cap toute l'année.</p>
     <div class="cpbuy" data-r="3" style="justify-content:center">
       <a class="btn b-rose" href="https://qgdesindep.fr/?fluent-cart=instant_checkout&item_id=3&quantity=1">Je prépare mon année · 39 € <span class="ar">↗</span></a>
       <a class="mb" href="https://qgdesindep.fr/appli/#ateliers">Membre du QG ? 19 € dans ton appli</a>
