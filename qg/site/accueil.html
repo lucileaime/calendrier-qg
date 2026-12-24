@@ -547,36 +547,55 @@ setTimeout(function(){if(!touched){if(!acts[0].classList.contains('done')){acts[
 
 <style>
 .qg .capx{padding:40px 0 10px}
-.qg .capx .box{display:grid;grid-template-columns:1.1fr 1fr;gap:44px;align-items:center;background:var(--bleu);color:var(--creme);border-radius:48px;padding:54px 56px}
-.qg .capx .nw{font-family:'Hemis','Lexend',sans-serif;color:var(--jaune);font-size:44px;line-height:1}
-.qg .capx h2{font-family:'Lexend',Arial,sans-serif;font-weight:800;font-size:40px;line-height:1.12;margin:14px 0 16px;color:var(--creme)}
-.qg .capx h2 .h{color:var(--jaune)}
+.qg .capx .box{position:relative;overflow:hidden;display:grid;grid-template-columns:1.1fr 1fr;gap:44px;align-items:center;background:var(--bleu) url(https://lucileaime.github.io/calendrier-qg/qg/grain-bleu.jpg) center/cover;color:var(--creme);border-radius:48px;padding:58px 56px}
+.qg .capx .ba{font-family:'Hemis','Lexend',sans-serif;color:var(--jaune);font-size:64px;line-height:.95}
+.qg .capx .an{font-family:'Lexend',Arial,sans-serif;font-weight:800;font-size:112px;line-height:.9;letter-spacing:-3px;color:var(--creme);margin:4px 0 10px}
+.qg .capx .fu{font-family:'Lexend',Arial,sans-serif;font-weight:700;font-size:26px;line-height:1.2;margin:0 0 18px}
+.qg .capx .fu .h{color:var(--rose);font-size:1.35em}
 .qg .capx p{font-size:18px;margin:0 0 26px;max-width:520px}
-.qg .capx .px{font-family:'Lexend',Arial,sans-serif;font-size:16px;margin-top:18px;opacity:.9}
+.qg .capx p b{color:var(--jaune)}
+.qg .capx .px{font-family:'Lexend',Arial,sans-serif;font-size:16px;margin-top:18px;opacity:.92}
 .qg .capx .px b{color:var(--jaune);font-size:22px}
-.qg .capx ol{list-style:none;margin:0;padding:0;display:grid;gap:12px;counter-reset:c}
-.qg .capx li{counter-increment:c;display:flex;gap:16px;align-items:center;background:var(--creme);color:var(--bleu);border-radius:20px;padding:15px 20px;font-family:'Lexend',Arial,sans-serif;font-weight:600;font-size:17px;line-height:1.3}
-.qg .capx li:before{content:counter(c);flex:none;width:34px;height:34px;border-radius:50%;background:var(--rose);color:var(--creme);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px}
-.qg .capx li:nth-child(2):before{background:var(--orange)}.qg .capx li:nth-child(3):before{background:var(--bleu)}.qg .capx li:nth-child(4):before{background:var(--rose)}.qg .capx li:nth-child(5):before{background:var(--orange)}
-@media(max-width:860px){.qg .capx .box{grid-template-columns:1fr;padding:38px 24px;border-radius:32px;gap:28px}.qg .capx h2{font-size:30px}}
+.qg .capx .cd{position:relative}
+.qg .capx .cdt{font-family:'Lexend',Arial,sans-serif;font-weight:700;font-size:14px;letter-spacing:2px;text-transform:uppercase;margin:0 0 14px;color:var(--parme)}
+.qg .capx ol{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.qg .capx li{display:flex;gap:16px;align-items:center;background:var(--creme);color:var(--bleu);border-radius:20px;padding:13px 20px;font-family:'Lexend',Arial,sans-serif;font-weight:600;font-size:17px;line-height:1.3}
+.qg .capx li i{flex:none;font-style:normal;width:36px;height:36px;border-radius:50%;background:var(--rose);color:var(--creme);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:17px}
+.qg .capx li:nth-child(2) i{background:var(--orange)}.qg .capx li:nth-child(4) i{background:var(--orange)}.qg .capx li:nth-child(3) i,.qg .capx li:nth-child(5) i{background:var(--bleu)}
+.qg .capx li.go{background:var(--jaune);font-weight:800;font-size:19px}
+.qg .capx li.go i{background:var(--bleu);font-size:0}
+.qg .capx li.go i svg{width:20px;height:20px}
+.qg .capx .rk{position:absolute;top:26px;right:30px;width:92px;animation:qg-rk 3.2s ease-in-out infinite}
+.qg .capx .st{position:absolute;width:44px;pointer-events:none}
+.qg .capx .st1{left:46%;top:30px}.qg .capx .st2{left:26px;bottom:24px;width:36px}
+@keyframes qg-rk{0%,100%{transform:translate(0,0) rotate(8deg)}50%{transform:translate(4px,-12px) rotate(8deg)}}
+@media(max-width:860px){.qg .capx .box{grid-template-columns:1fr;padding:40px 24px 34px;border-radius:32px;gap:30px}.qg .capx .ba{font-size:46px}.qg .capx .an{font-size:78px}.qg .capx .fu{font-size:21px}.qg .capx .rk{width:64px;top:22px;right:18px}.qg .capx .st1{display:none}}
 </style>
 <section class="sec capx" id="cap-2027">
   <div class="wrap">
     <div class="box">
+      <svg class="rk" viewBox="0 0 100 160" aria-hidden="true"><path d="M50 4C72 24 78 58 74 104H26C22 58 28 24 50 4Z" fill="#FFF5E3"/><path d="M26 82 8 112l18 4Zm48 0 18 30-18 4Z" fill="#FF008F"/><circle cx="50" cy="58" r="14" fill="#FF008F"/><circle cx="50" cy="58" r="8" fill="#0038FF"/><path d="M36 104h28l-6 12H42Z" fill="#FF008F"/><path d="M42 118h16l-8 38Z" fill="#F72900"/><path d="M46 118h8l-4 22Z" fill="#FFED00"/></svg>
+      <img class="st st1" src="https://lucileaime.fr/identite/etoile-jaune.webp" alt="">
+      <img class="st st2" src="https://lucileaime.fr/identite/etoile-rose.webp" alt="">
       <div>
-        <div class="nw" data-r>Nouveau</div>
-        <h2 data-r="2">Le premier atelier en ligne : <span class="h">Cap 2027</span></h2>
-        <p data-r="3">Fixe tes objectifs, comprends comment tu signes tes clients et repars avec ton plan pour l'année. À ton rythme, dans l'appli, avec un suivi chaque mois pour garder le cap.</p>
-        <a class="btn b-jaune" href="/cap-2027/" data-r="4">Je découvre l'atelier <span class="ar">↗</span></a>
+        <div class="ba" data-r>Bonne année</div>
+        <div class="an" data-r="2">2027</div>
+        <div class="fu" data-r="2">Nouvelle année, <span class="h">objectif fusée</span></div>
+        <p data-r="3">Prépare ton décollage avec <b>Cap 2027</b>, le premier atelier en ligne du QG. Tu fixes tes objectifs, tu comprends comment tu signes tes clients et tu repars avec ton plan. À ton rythme, dans l'appli, avec un suivi chaque mois.</p>
+        <a class="btn b-jaune" href="/cap-2027/" data-r="4">Je prépare mon décollage <span class="ar">↗</span></a>
         <div class="px" data-r="4"><b>39 €</b> · 19 € pour les membres du QG · en vente jusqu'au 31 mars</div>
       </div>
-      <ol data-r="3">
-        <li>Ton bilan 2026, chiffres et ressenti</li>
-        <li>Ton objectif de CA en 3 paliers</li>
-        <li>Tes prix, recalculés au plus juste</li>
-        <li>Ton cycle de vente : combien de contacts pour signer</li>
-        <li>Ton plan 2027, prêt à imprimer</li>
-      </ol>
+      <div class="cd" data-r="3">
+        <div class="cdt">Compte à rebours</div>
+        <ol>
+          <li><i>5</i>Ton bilan 2026, chiffres et ressenti</li>
+          <li><i>4</i>Ton objectif de CA en 3 paliers</li>
+          <li><i>3</i>Tes prix, recalculés au plus juste</li>
+          <li><i>2</i>Ton cycle de vente : combien de contacts pour signer</li>
+          <li><i>1</i>Ton plan 2027, prêt à imprimer</li>
+          <li class="go"><i><svg viewBox="0 0 24 24"><path d="M12 2c4 3 5 8 4 13H8C7 10 8 5 12 2Z" fill="#FFF5E3"/><path d="M10 16h4l-2 6Z" fill="#FFED00"/></svg></i>Décollage</li>
+        </ol>
+      </div>
     </div>
   </div>
 </section>
