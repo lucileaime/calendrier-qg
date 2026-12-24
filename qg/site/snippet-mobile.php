@@ -23,6 +23,13 @@ add_action('wp_footer', function () { ?>
   .qg .nav .btn{white-space:nowrap}
 }
 @media (min-width:701px) and (max-width:1100px){.qg .nav.open .qg-menu{left:auto;width:360px}}
+.qg .btn.qg-tex{background-size:cover;background-position:center}
+.qg .btn.qg-tex.b-bleu{background:var(--bleu) url(https://lucileaime.github.io/calendrier-qg/qg/grain-bleu.jpg) center/cover}
+.qg .btn.qg-tex.b-rose{background:var(--rose) url(https://lucileaime.github.io/calendrier-qg/qg/grain-rose.jpg) center/cover}
+.qg .btn.qg-tex.b-jaune{background:var(--jaune) url(https://lucileaime.github.io/calendrier-qg/qg/grain-creme.jpg) center/cover;background-blend-mode:multiply}
+.qg .btn.qg-tex.b-bleu:hover{background:var(--rose) url(https://lucileaime.github.io/calendrier-qg/qg/grain-rose.jpg) center/cover}
+.qg .btn.qg-tex.b-rose:hover{background:var(--bleu) url(https://lucileaime.github.io/calendrier-qg/qg/grain-bleu.jpg) center/cover}
+.qg .btn.qg-tex.b-jaune:hover{background:var(--creme) url(https://lucileaime.github.io/calendrier-qg/qg/grain-creme.jpg) center/cover;background-blend-mode:normal}
 html,body{overflow-x:clip}
 .qg .fan .hint2{left:0;right:0;margin-left:auto;margin-right:auto;width:max-content;max-width:calc(100% - 32px)}
 #qgf fieldset{min-width:0}
@@ -108,6 +115,13 @@ html,body{overflow-x:clip}
 
 add_action('wp_footer', function () { ?>
 <script id="qg-mobile-js">
+(function(){
+  document.querySelectorAll('.qg .btn').forEach(function(b){
+    var t=(b.textContent||'').toLowerCase();
+    if(t.indexOf('rejoin')>-1){b.classList.add('qg-tex')}
+    else if(t.indexOf('je prends ma place')>-1){b.classList.add('qg-tex')}
+  });
+})();
 (function(){
   var navs=document.querySelectorAll('.qg header.nav');
   navs.forEach(function(h){

@@ -424,9 +424,9 @@ body .wp-site-blocks,body .is-layout-constrained,body main{padding:0!important;m
 .qg .leaf .pg{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;background:#fff;box-shadow:0 20px 40px rgba(0,0,0,.25)}
 .qg .leaf .pg img{width:100%;height:100%;object-fit:cover}
 .qg .leaf .front{border-radius:0 12px 12px 0}
-.qg .leaf .front::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.18),transparent 8%)}
+.qg .leaf .front::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.18),transparent 8%)}
 .qg .leaf .back{transform:rotateY(180deg);border-radius:12px 0 0 12px}
-.qg .leaf .back::after{content:'';position:absolute;inset:0;background:linear-gradient(270deg,rgba(0,0,0,.18),transparent 8%)}
+.qg .leaf .back::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(270deg,rgba(0,0,0,.18),transparent 8%)}
 .qg .leaf .curl{position:absolute;right:0;bottom:0;width:60px;height:60px;background:linear-gradient(135deg,transparent 50%,rgba(255,245,227,.95) 50%);border-radius:0 0 12px 0;transition:all .3s;z-index:2}
 .qg .leaf:hover .curl{width:90px;height:90px}
 .qg .leaf.flip .curl{display:none}
