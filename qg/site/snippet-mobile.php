@@ -3,7 +3,9 @@
 add_action('wp_footer', function () { ?>
 <style id="qg-mobile">
 .qg-burger{display:none}
+html,body{overflow-x:clip}
 #qgf fieldset{min-width:0}
+#qgf input[type=file]{width:100%}
 #qgf input,#qgf textarea,#qgf select{max-width:100%;box-sizing:border-box}
 @media (max-width:900px){
   /* Menu */
