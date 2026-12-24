@@ -1,0 +1,131 @@
+<!-- wp:html -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;500;600&family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:'Hemis';src:url('/wp-content/uploads/2026/12/Hemis.otf') format('opentype');font-display:swap}
+html,body{margin:0;background:#FFF5E3}
+body .wp-site-blocks,body .is-layout-constrained,body main{padding:0!important;margin:0!important;max-width:none!important}
+header.wp-block-template-part,footer.wp-block-template-part{display:none!important}
+#qgf{--bleu:#0038FF;--rose:#FF008F;--jaune:#FFED00;--orange:#F72900;--parme:#E8D4FF;--creme:#FFF5E3;--noir:#16161D;font-family:'Epilogue',Arial,sans-serif;color:var(--noir);background:var(--creme);max-width:640px;margin:0 auto;padding:24px 18px 60px;box-sizing:border-box}
+#qgf *{box-sizing:border-box}
+#qgf .top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px}
+#qgf .top a{font-family:'Lexend',Arial,sans-serif;font-weight:600;font-size:14px;color:var(--bleu);text-decoration:none}
+#qgf .top img{width:58px}
+#qgf h1{font-family:'Lexend',Arial,sans-serif;font-weight:800;font-size:30px;color:var(--bleu);margin:8px 0 6px;line-height:1.1}
+#qgf h1 span{font-family:'Hemis','Lexend',Arial,sans-serif;font-weight:400;color:var(--rose)}
+#qgf .intro{font-size:16px;line-height:1.55;margin:0 0 18px}
+#qgf .statut{display:none;border-radius:18px;padding:12px 16px;font-size:14px;margin-bottom:16px;background:var(--parme);color:var(--bleu)}
+#qgf .statut.on{display:block}
+#qgf fieldset{border:0;background:#fff;border-radius:22px;padding:20px 18px;margin:0 0 16px}
+#qgf legend{font-family:'Lexend',Arial,sans-serif;font-weight:700;font-size:19px;color:var(--bleu);padding:0;float:left;width:100%;margin-bottom:4px}
+#qgf .lg2{clear:both;font-size:14px;opacity:.75;margin:0 0 14px}
+#qgf label{display:block;font-family:'Lexend',Arial,sans-serif;font-weight:600;font-size:14px;margin:14px 0 6px}
+#qgf label small{font-family:'Epilogue',Arial,sans-serif;font-weight:400;opacity:.6}
+#qgf input[type=text],#qgf input[type=url],#qgf input[type=email],#qgf input[type=tel],#qgf textarea{width:100%;border:2px solid var(--parme);border-radius:14px;padding:12px 14px;font-family:inherit;font-size:16px;background:#fff;color:var(--noir)}
+#qgf textarea{min-height:96px;resize:vertical}
+#qgf input:focus,#qgf textarea:focus{outline:none;border-color:var(--bleu)}
+#qgf .row{display:flex;gap:12px}
+#qgf .row>div{flex:1;min-width:0}
+#qgf .ph{display:flex;align-items:center;gap:14px;margin-top:6px}
+#qgf .ph .pv{flex:none;width:84px;height:84px;border-radius:50%;background:var(--creme) center/cover no-repeat;border:2px solid var(--parme)}
+#qgf .ph input{font-size:14px}
+#qgf .gal{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+#qgf .gal img{width:70px;height:70px;object-fit:cover;border-radius:12px}
+#qgf .cnt{font-size:12px;opacity:.6;text-align:right;margin-top:4px}
+#qgf .ck{display:flex;gap:10px;align-items:flex-start;font-family:'Epilogue',Arial,sans-serif;font-weight:400;font-size:14px;line-height:1.45;margin-top:14px}
+#qgf .ck input{flex:none;width:20px;height:20px;margin-top:1px;accent-color:#0038FF}
+#qgf .btn{display:block;width:100%;border:0;border-radius:40px;padding:16px 18px;font-family:'Lexend',Arial,sans-serif;font-weight:700;font-size:16px;background:var(--rose);color:#fff;cursor:pointer}
+#qgf .btn[disabled]{opacity:.6}
+#qgf .msg{text-align:center;font-weight:600;margin-top:12px;color:var(--bleu);min-height:22px}
+@media (max-width:480px){#qgf .row{flex-direction:column;gap:0}}
+</style>
+
+<div id="qgf">
+  <div class="top"><a href="/appli/">← Retour à l’appli</a><img src="https://qgdesindep.fr/wp-content/uploads/2026/12/logo-QG-des-indep-rose.png" alt="Le QG des indép’"></div>
+  <h1>Ma fiche <span>au QG</span></h1>
+  <p class="intro">Remplis ta fiche une fois : elle sert à ta place dans l’annuaire, et à préparer ton article dans le Mag ou ta mise en avant sur les réseaux du QG. Tu peux revenir la modifier quand tu veux.</p>
+  <div class="statut" id="qgf-statut"></div>
+
+  <form id="qgf-form" autocomplete="on">
+    <fieldset>
+      <legend>Ta fiche dans l’annuaire</legend>
+      <p class="lg2">Ce que les visiteurs verront dans l’annuaire des indépendants.</p>
+      <label>Ta photo ou ton logo <small>(JPG ou PNG, 8 Mo maximum)</small></label>
+      <div class="ph"><span class="pv" id="qgf-pv"></span><input type="file" name="photo" accept="image/jpeg,image/png,image/webp"></div>
+      <label for="f-prenom">Ton nom ou le nom de ton entreprise *</label>
+      <input type="text" id="f-prenom" name="prenom" required maxlength="80">
+      <div class="row">
+        <div><label for="f-metier">Ton métier *</label><input type="text" id="f-metier" name="metier" required maxlength="80" placeholder="Fleuriste, plombier, coach..."></div>
+        <div><label for="f-ville">Ta ville *</label><input type="text" id="f-ville" name="ville" required maxlength="80"></div>
+      </div>
+      <label for="f-texte">Ta présentation <small>(300 caractères)</small></label>
+      <textarea id="f-texte" name="texte" maxlength="300" placeholder="Ce que tu fais, pour qui, et ce qui te rend différent."></textarea>
+      <div class="cnt"><span id="qgf-cnt">0</span>/300</div>
+      <label for="f-lien">Ton site internet</label>
+      <input type="url" id="f-lien" name="lien" placeholder="https://">
+      <label for="f-google">Ta fiche Google</label>
+      <input type="url" id="f-google" name="google" placeholder="https://">
+      <div class="row">
+        <div><label for="f-instagram">Instagram</label><input type="url" id="f-instagram" name="instagram" placeholder="https://instagram.com/..."></div>
+        <div><label for="f-facebook">Facebook</label><input type="url" id="f-facebook" name="facebook" placeholder="https://facebook.com/..."></div>
+      </div>
+      <div class="row">
+        <div><label for="f-linkedin">LinkedIn</label><input type="url" id="f-linkedin" name="linkedin" placeholder="https://linkedin.com/in/..."></div>
+        <div><label for="f-tiktok">TikTok</label><input type="url" id="f-tiktok" name="tiktok" placeholder="https://tiktok.com/@..."></div>
+      </div>
+      <div class="row">
+        <div><label for="f-tel">Téléphone pro</label><input type="tel" id="f-tel" name="tel" maxlength="30"></div>
+        <div><label for="f-email_pro">E-mail pro</label><input type="email" id="f-email_pro" name="email_pro"></div>
+      </div>
+      <label for="f-adresse">Adresse <small>(facultatif, si tu reçois tes clients)</small></label>
+      <input type="text" id="f-adresse" name="adresse" maxlength="160">
+      <label class="ck"><input type="checkbox" name="consent" value="1" required> J’accepte que ces informations soient publiées dans l’annuaire du QG des indép’. Je peux les modifier ou demander leur suppression à tout moment.</label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Pour le Mag et les réseaux</legend>
+      <p class="lg2">Ces réponses m’aident à préparer ton article dans le Mag ou ta mise en avant sur les réseaux du QG. Réponds simplement, comme si tu me parlais.</p>
+      <label for="f-mag_histoire">Ton histoire en quelques lignes</label>
+      <textarea id="f-mag_histoire" name="mag_histoire" maxlength="1500" placeholder="Comment tu as commencé, ce qui t’a amené à ce métier."></textarea>
+      <label for="f-mag_unique">Ce qui rend ton travail unique</label>
+      <textarea id="f-mag_unique" name="mag_unique" maxlength="1500"></textarea>
+      <label for="f-mag_client">Ton client idéal</label>
+      <textarea id="f-mag_client" name="mag_client" maxlength="1500" placeholder="Qui tu aides, et quel problème tu règles pour lui."></textarea>
+      <label for="f-mag_actu">Une actualité ou une offre à mettre en avant</label>
+      <textarea id="f-mag_actu" name="mag_actu" maxlength="1500"></textarea>
+      <label>Tes photos pour l’article <small>(jusqu’à 3 : ton travail, ton lieu, toi)</small></label>
+      <input type="file" name="mag_photo_1" accept="image/jpeg,image/png,image/webp">
+      <input type="file" name="mag_photo_2" accept="image/jpeg,image/png,image/webp" style="margin-top:6px">
+      <input type="file" name="mag_photo_3" accept="image/jpeg,image/png,image/webp" style="margin-top:6px">
+      <div class="gal" id="qgf-gal"></div>
+      <label class="ck"><input type="checkbox" name="mag_ok" value="1"> J’accepte que ces informations et mes photos soient utilisées pour un article dans le Mag et pour des publications sur les réseaux du QG des indép’.</label>
+    </fieldset>
+
+    <button class="btn" type="submit" id="qgf-go">Enregistrer ma fiche</button>
+    <div class="msg" id="qgf-msg"></div>
+  </form>
+</div>
+
+<script>
+(function(){
+var C=window.QG_APP||{},F=document.getElementById('qgf-form'),M=document.getElementById('qgf-msg'),S=document.getElementById('qgf-statut');
+var TXT={'pending':'Ta fiche est bien reçue. Je la vérifie avant de la mettre en ligne dans l’annuaire.','publish':'Ta fiche est en ligne dans l’annuaire. Tu peux la modifier ici à tout moment.'};
+function statut(s){if(TXT[s]){S.textContent=TXT[s];S.classList.add('on')}}
+F.texte.addEventListener('input',function(){document.getElementById('qgf-cnt').textContent=F.texte.value.length});
+F.photo.addEventListener('change',function(){var f=F.photo.files[0];if(f){document.getElementById('qgf-pv').style.backgroundImage='url('+URL.createObjectURL(f)+')'}});
+fetch('/wp-json/qg/v1/ma-fiche',{credentials:'same-origin',headers:{'X-WP-Nonce':C.nonce}}).then(function(r){return r.ok?r.json():null}).then(function(d){if(!d)return;
+  ['prenom','metier','ville','texte','lien','google','instagram','facebook','linkedin','tiktok','tel','email_pro','adresse','mag_histoire','mag_unique','mag_client','mag_actu'].forEach(function(k){if(d[k]){F[k].value=d[k]}});
+  if(!d.email_pro){if(d.email_compte){F.email_pro.value=d.email_compte}}
+  if(d.photo){document.getElementById('qgf-pv').style.backgroundImage='url('+d.photo+')'}
+  if(d.mag_photos){var g='';d.mag_photos.forEach(function(u){if(u){g+='<img src="'+u+'" alt="">'}});document.getElementById('qgf-gal').innerHTML=g}
+  if(d.statut!=='aucune'){F.consent.checked=true}
+  if(d.mag_ok){F.mag_ok.checked=true}
+  document.getElementById('qgf-cnt').textContent=F.texte.value.length;statut(d.statut)}).catch(function(){});
+F.addEventListener('submit',function(e){e.preventDefault();var b=document.getElementById('qgf-go');b.disabled=true;M.textContent='Enregistrement en cours...';
+  var fd=new FormData(F);['photo','mag_photo_1','mag_photo_2','mag_photo_3'].forEach(function(k){var f=F[k].files[0];if(!f){fd.delete(k)}else{if(f.size>8388608){fd.delete(k);M.textContent='Une photo dépasse 8 Mo, elle n’a pas été envoyée.'}}});
+  fetch('/wp-json/qg/v1/ma-fiche',{method:'POST',credentials:'same-origin',headers:{'X-WP-Nonce':C.nonce},body:fd}).then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j}})}).then(function(x){b.disabled=false;
+    if(x.ok){M.textContent='C’est enregistré, merci !';statut(x.j.statut);['photo','mag_photo_1','mag_photo_2','mag_photo_3'].forEach(function(k){F[k].value=''});window.scrollTo({top:0,behavior:'smooth'})}
+    else{M.textContent=(x.j?x.j.message:'')||'Une erreur est survenue, réessaie.'}}).catch(function(){b.disabled=false;M.textContent='Une erreur est survenue, réessaie.'})});
+})();
+</script>
+
+<!-- /wp:html -->

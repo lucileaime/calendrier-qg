@@ -16,7 +16,7 @@ function qg_est_membre($uid = 0) {
 }
 
 function qg_est_appli() {
-    return is_page('appli');
+    return is_page('appli') || is_page('ma-fiche');
 }
 
 add_action('template_redirect', function () {
@@ -91,6 +91,95 @@ add_action('rest_api_init', function () {
                     if ($v) update_option('qg_icone_' . $s, $v);
                 }
                 return array('ok' => true);
+            }),
+    ));
+});
+
+
+// Ma fiche : annuaire + infos pour le Mag et les réseaux (membres)
+function qg_ma_fiche_id($uid) {
+    $p = get_posts(array('post_type' => 'qg_fiche', 'post_status' => array('publish', 'pending', 'draft', 'private'), 'numberposts' => 1, 'meta_key' => 'user_id', 'meta_value' => $uid));
+    return $p ? $p[0]->ID : 0;
+}
+function qg_fiche_champs() {
+    return array(
+        'prenom' => 'text', 'metier' => 'text', 'ville' => 'text', 'texte' => 'textarea', 'lien' => 'url',
+        'google' => 'url', 'instagram' => 'url', 'facebook' => 'url', 'linkedin' => 'url', 'tiktok' => 'url',
+        'tel' => 'text', 'email_pro' => 'email', 'adresse' => 'text',
+        'mag_histoire' => 'textarea', 'mag_unique' => 'textarea', 'mag_client' => 'textarea', 'mag_actu' => 'textarea',
+    );
+}
+add_action('rest_api_init', function () {
+    register_rest_route('qg/v1', '/ma-fiche', array(
+        array('methods' => 'GET', 'permission_callback' => function () { return qg_est_membre(); },
+            'callback' => function () {
+                $uid = get_current_user_id();
+                $id = qg_ma_fiche_id($uid);
+                $u = wp_get_current_user();
+                $out = array('statut' => $id ? get_post_status($id) : 'aucune', 'email_compte' => $u->user_email);
+                foreach (qg_fiche_champs() as $k => $t) $out[$k] = $id ? get_post_meta($id, $k, true) : '';
+                $out['photo'] = $id ? get_post_meta($id, 'photo', true) : '';
+                $out['mag_photos'] = $id ? (array) get_post_meta($id, 'mag_photos', true) : array();
+                $out['mag_ok'] = $id ? get_post_meta($id, 'mag_ok', true) : '';
+                return $out;
+            }),
+        array('methods' => 'POST', 'permission_callback' => function () { return qg_est_membre(); },
+            'callback' => function ($req) {
+                $uid = get_current_user_id();
+                $p = $req->get_params();
+                if (empty($p['prenom']) || empty($p['metier']) || empty($p['ville'])) return new WP_Error('champs', 'Ton nom, ton métier et ta ville sont obligatoires.', array('status' => 400));
+                if (empty($p['consent'])) return new WP_Error('champs', 'Coche la case pour accepter la publication de ta fiche.', array('status' => 400));
+                $id = qg_ma_fiche_id($uid);
+                $nouveau = !$id;
+                $titre = sanitize_text_field($p['prenom']) . ' - ' . sanitize_text_field($p['metier']) . ' - ' . sanitize_text_field($p['ville']);
+                if ($nouveau) {
+                    $id = wp_insert_post(array('post_type' => 'qg_fiche', 'post_status' => 'pending', 'post_title' => $titre));
+                    update_post_meta($id, 'user_id', $uid);
+                } else {
+                    wp_update_post(array('ID' => $id, 'post_title' => $titre));
+                }
+                update_post_meta($id, 'type', 'membre');
+                update_post_meta($id, 'email', wp_get_current_user()->user_email);
+                foreach (qg_fiche_champs() as $k => $t) {
+                    $v = isset($p[$k]) ? $p[$k] : '';
+                    if ($t === 'url') $v = esc_url_raw($v);
+                    elseif ($t === 'email') $v = sanitize_email($v);
+                    elseif ($t === 'textarea') $v = mb_substr(sanitize_textarea_field($v), 0, 1500);
+                    else $v = sanitize_text_field($v);
+                    if ($k === 'texte') $v = mb_substr($v, 0, 300);
+                    update_post_meta($id, $k, $v);
+                }
+                update_post_meta($id, 'consentement', current_time('mysql'));
+                update_post_meta($id, 'mag_ok', empty($p['mag_ok']) ? '' : current_time('mysql'));
+                $files = $req->get_file_params();
+                if (!empty($files)) {
+                    require_once ABSPATH . 'wp-admin/includes/file.php';
+                    require_once ABSPATH . 'wp-admin/includes/media.php';
+                    require_once ABSPATH . 'wp-admin/includes/image.php';
+                    $ok = array('image/jpeg', 'image/png', 'image/webp');
+                    $up = function ($key) use ($files, $ok) {
+                        if (empty($files[$key]['tmp_name']) || $files[$key]['error'] !== 0) return '';
+                        if ($files[$key]['size'] > 8 * 1024 * 1024) return '';
+                        $ft = wp_check_filetype_and_ext($files[$key]['tmp_name'], $files[$key]['name']);
+                        if (!in_array($ft['type'], $ok, true)) return '';
+                        $_FILES[$key] = $files[$key];
+                        $att = media_handle_upload($key, 0);
+                        return is_wp_error($att) ? '' : wp_get_attachment_url($att);
+                    };
+                    $ph = $up('photo');
+                    if ($ph) update_post_meta($id, 'photo', $ph);
+                    $mp = (array) get_post_meta($id, 'mag_photos', true);
+                    $mp = array_values(array_filter($mp));
+                    foreach (array('mag_photo_1', 'mag_photo_2', 'mag_photo_3') as $k) { $u = $up($k); if ($u) $mp[] = $u; }
+                    update_post_meta($id, 'mag_photos', array_slice($mp, -6));
+                }
+                $lignes = array();
+                foreach (qg_fiche_champs() as $k => $t) { $v = get_post_meta($id, $k, true); if ($v) $lignes[] = $k . ' : ' . $v; }
+                $ph = get_post_meta($id, 'photo', true); if ($ph) $lignes[] = 'photo : ' . $ph;
+                foreach ((array) get_post_meta($id, 'mag_photos', true) as $u) if ($u) $lignes[] = 'photo mag : ' . $u;
+                $lignes[] = 'Accord Mag et réseaux : ' . (get_post_meta($id, 'mag_ok', true) ? 'oui' : 'non');
+                wp_mail('qgdesindep@gmail.com', ($nouveau ? 'Nouvelle fiche membre à valider : ' : 'Fiche membre mise à jour : ') . $titre, implode(PHP_EOL, $lignes) . PHP_EOL . PHP_EOL . ($nouveau ? 'A valider dans WordPress, menu Fiches annuaire (statut « En attente »).' : 'La fiche est déjà en ligne, les changements sont visibles.'));
+                return array('ok' => true, 'statut' => get_post_status($id));
             }),
     ));
 });
