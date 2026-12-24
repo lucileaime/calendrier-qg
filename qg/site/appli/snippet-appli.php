@@ -47,6 +47,7 @@ add_action('template_redirect', function () {
         exit;
     }
     if (!qg_est_appli()) return;
+    nocache_headers();
     if (!is_user_logged_in()) { wp_safe_redirect(wp_login_url(home_url('/appli/'))); exit; }
     $membre = qg_est_membre();
     if (is_page('ma-fiche')) { if (!$membre) { wp_safe_redirect(home_url('/le-qg/?appli=1#tarifs')); exit; } }

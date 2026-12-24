@@ -5,6 +5,7 @@ var CHECK='<svg viewBox="0 0 24 24" fill="none" stroke="#FFF5E3" stroke-width="3
 var MOIS=['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'];
 function esc(t){var d=document.createElement('div');d.textContent=t==null?'':String(t);return d.innerHTML.split('"').join('&quot;')}
 function nb(v){if(v==null)return 0;var s=String(v).split(' ').join('').split(' ').join('').split(' ').join('').split(',').join('.');var n=parseFloat(s);return isNaN(n)?0:n}
+function dateFr(s){var p=String(s).split('-');if(p.length<3)return s;return (+p[2])+' '+MOIS[(+p[1])-1].toLowerCase()+' '+p[0]}
 function fmt(n){return Math.round(n).toLocaleString('fr-FR')}
 function toast(m){var t=$('qga-toast');if(!t)return;t.textContent=m;t.classList.add('on');clearTimeout(toast.k);toast.k=setTimeout(function(){t.classList.remove('on')},1900)}
 function api(path,opt){opt=opt||{};opt.credentials='same-origin';opt.headers=opt.headers||{};opt.headers['X-WP-Nonce']=C.nonce;return fetch('/wp-json/qg/v1/'+path,opt).then(function(r){return r.ok?r.json():null})}
@@ -24,7 +25,7 @@ function calcule(){var v={},r=R.v;
   var p3=p2*(1+amb/100);v._p=[p1,p2,p3];v.p1=fmt(p1);v.p2=fmt(p2);v.p3=fmt(p3);
   var pc=String(val('palier_choisi')||'Palier 2');var ip=pc.indexOf('Palier 1')===0?0:(pc.indexOf('Palier 3')===0?2:1);
   var obj=v._p[ip];v._obj=obj;v.objectif=obj?fmt(obj):'';v.palier_choisi=pc;v._om=obj/mt;v.objectif_mois=obj?fmt(obj/mt):'';
-  if(ca>0){if(obj>0){var ev=Math.round((obj/ca-1)*100);v.evolution=(ev>=0?'+':'')+ev+' % par rapport à 2026'}else{v.evolution=''}}else{v.evolution='ta première année complète'}
+  if(ca>0){if(obj>0){var ev=Math.round((obj/ca-1)*100);v.evolution=(ev>=0?'+':'')+ev+' %'}else{v.evolution=''}}else{v.evolution='ta première année complète'}
   var mix=R.mix||[],tot=0,ventes=0,offres=[];
   mix.forEach(function(o){var px=nb(o.prix);if(o.type==='m'){tot+=px*nb(o.cl)*nb(o.mo);ventes+=nb(o.cl)}else{tot+=px*nb(o.q);ventes+=nb(o.q)}if(o.nom)offres.push(o.nom+(px?' ('+fmt(px)+' €'+(o.type==='m'?' par mois':'')+')':''))});
   v._tot=tot;v.total_mix=fmt(tot);v._ecart=Math.max(0,obj-tot);v.ecart=fmt(v._ecart);v.offres=offres.join(', ');v.offre1=mix.length?(mix[0].nom||''):'';
@@ -112,7 +113,7 @@ function carte(t,n,s,cls){return '<div class="at-k'+(cls?' '+cls:'')+'"><small>'
 function calcHtml(c,v){
   if(c==='panier'){return v._panier?carte('Ton panier moyen 2026',v.panier+' €','Ce que t’a rapporté un client en moyenne sur l’année.'):'<div class="at-vide">Remplis ton CA et ton nombre de clients : ton panier moyen s’affiche ici.</div>'}
   if(c==='paliers'){if(!v._p[0])return '<div class="at-vide">Remplis tes chiffres : tes 3 paliers se calculent ici.</div>';
-    var n=['Je tiens','Je respire','Je décolle'];return '<div class="at-paliers">'+v._p.map(function(p,i){return carte('Palier '+(i+1)+' · '+n[i],fmt(p)+' €','soit '+fmt(p/v._mt)+' € par mois travaillé','pp'+i)}).join('')+'</div>'+(v.evolution?'<div class="at-note">Ton objectif officiel : <b>'+v.objectif+' €</b>, '+esc(v.evolution)+'.</div>':'')}
+    var n=['Je tiens','Je respire','Je décolle'];return '<div class="at-paliers">'+v._p.map(function(p,i){return carte('Palier '+(i+1)+' · '+n[i],fmt(p)+' €','soit '+fmt(p/v._mt)+' € par mois travaillé','pp'+i)}).join('')+'</div>'+(v.evolution?'<div class="at-note">Ton objectif officiel : <b>'+v.objectif+' €</b>'+(v.ca2026?', soit '+esc(v.evolution)+' par rapport à 2026.':'.')+'</div>':'')}
   if(c==='mix'){return mixHtml(v)}
   if(c==='entonnoir'){if(!v._cm)return '<div class="at-vide">Fais d’abord les étapes 2 et 3 : ton plan de conversations s’affiche ici.</div>';
     return '<div class="at-fun"><div class="f1"><b>'+v.conv_semaine+'</b><span>conversations à lancer chaque semaine</span></div><div class="f2"><b>'+v.devis_mois+'</b><span>devis ou rendez-vous par mois</span></div><div class="f3"><b>'+v.clients_mois+'</b><span>clients signés par mois</span></div></div><div class="at-note">Calcul : '+v.clients_mois+' clients par mois, avec '+v.tx_sign+' signatures sur 10 devis et '+v.tx_rdv+' devis sur 10 conversations.</div>'}
@@ -171,7 +172,7 @@ function plan(){var v=calcule(),r=R.v,h='';
   h+='<div class="pl"><div class="pl-h"><img src="https://qgdesindep.fr/wp-content/uploads/2026/12/logo-QG-des-indep-rose.png" alt=""><div><div class="k">Cap 2027</div><h1>Mon plan 2027'+(C.prenom?' · '+esc(C.prenom):'')+'</h1></div></div>';
   if(r.pourquoi)h+='<p class="pl-q">« '+esc(r.pourquoi)+' »</p>';
   h+='<h2>Mon objectif</h2><div class="pl-g3">'+['Je tiens','Je respire','Je décolle'].map(function(n,i){return '<div class="'+(fmt(v._p[i])===v.objectif?'on':'')+'"><small>Palier '+(i+1)+' · '+n+'</small><b>'+fmt(v._p[i])+' €</b></div>'}).join('')+'</div>';
-  h+='<p>Objectif officiel : <b>'+(v.objectif||'…')+' €</b> ('+esc(v.palier_choisi)+'), soit <b>'+(v.objectif_mois||'…')+' € par mois</b> sur '+v.mois_travail+' mois.'+(v.evolution?' '+esc(v.evolution.charAt(0).toUpperCase()+v.evolution.slice(1))+'.':'')+'</p>';
+  h+='<p>Objectif officiel : <b>'+(v.objectif||'…')+' €</b> ('+esc(v.palier_choisi)+'), soit <b>'+(v.objectif_mois||'…')+' € par mois</b> sur '+v.mois_travail+' mois.'+(v.ca2026?' Soit '+esc(v.evolution)+' par rapport à 2026.':'')+'</p>';
   h+='<h2>Mes chiffres clés</h2><div class="pl-g3"><div><small>Clients par mois</small><b>'+(v.clients_mois||'…')+'</b></div><div><small>Devis ou RDV par mois</small><b>'+(v.devis_mois||'…')+'</b></div><div><small>Conversations par semaine</small><b>'+(v.conv_semaine||'…')+'</b></div></div>';
   if(R.mix.length)h+='<h2>Mes offres</h2><ul>'+R.mix.map(function(o){return '<li><b>'+esc(o.nom||'Offre')+'</b> · '+fmt(nb(o.prix))+' €'+(o.type==='m'?' par mois · '+fmt(nb(o.cl))+' abonnés sur '+fmt(nb(o.mo))+' mois':' · '+fmt(nb(o.q))+' ventes')+'</li>'}).join('')+'</ul><p>Total prévu : <b>'+v.total_mix+' €</b>.'+(r.levier?' Mon levier : '+esc(r.levier)+'.':'')+(r.levier_detail?' '+esc(r.levier_detail):'')+'</p>';
   h+='<h2>Ma routine pour signer</h2><p><b>Canaux :</b> '+esc(v.canaux2027||'…')+'<br><b>Créneau :</b> '+esc(v.creneau||'…')+'<br><b>Chaque semaine :</b> '+esc(v.actions||'…')+'</p>';
@@ -182,8 +183,8 @@ function plan(){var v=calcule(),r=R.v,h='';
   if(fs){h+='<p>'+saisonSum().split('<div class="at-note">').join('').split('</div>').join(' ')+'</p>'}
   if(Array.isArray(r.regles))h+='<h2>Mes règles 2027</h2><ul>'+li(r.regles)+'</ul>';
   if(Array.isArray(r.lecons))h+='<h2>Mes leçons de 2026</h2><ul>'+li(r.lecons)+'</ul>';
-  h+='<p class="pl-f">Point d’étape prévu le '+esc(r.point_mars||'31 mars 2027')+'. Atelier Cap 2027 · Le QG des indép’ · qgdesindep.fr</p></div>';
-  var o=$('qgat-plan');o.innerHTML=h;o.classList.add('on');document.body.classList.add('qgat-print');window.scrollTo(0,0)}
+  h+='<p class="pl-f">Point d’étape prévu le '+esc(dateFr(r.point_mars||'2027-03-31'))+'. Atelier Cap 2027 · Le QG des indép’ · qgdesindep.fr</p></div>';
+  var o=$('qgat-plan');o.innerHTML=h;o.classList.add('on');$('qga').style.display='none';document.body.classList.add('qgat-print');window.scrollTo(0,0)}
 
 /* ---------- Événements ---------- */
 box.addEventListener('click',function(e){var t=e.target.closest('[data-open],[data-go],[data-act],[data-o],[data-ms]');if(!t)return;
@@ -216,7 +217,7 @@ box.addEventListener('input',function(e){var t=e.target;
   save();maj();placeholdersT()});
 $('qgat-plan').addEventListener('click',function(e){var t=e.target.closest('[data-act]');if(!t)return;var a=t.getAttribute('data-act');
   if(a==='print'){window.print();return}
-  if(a==='planx'){$('qgat-plan').classList.remove('on');document.body.classList.remove('qgat-print')}});
+  if(a==='planx'){$('qgat-plan').classList.remove('on');$('qga').style.display='';document.body.classList.remove('qgat-print')}});
 
 window.QG_ATELIERS={liste:liste,ouvrir:ouvrir};
 })();
