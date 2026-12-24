@@ -482,6 +482,45 @@ body .wp-site-blocks,body .is-layout-constrained,body main{padding:0!important;m
   </div>
 </section>
 
+<style>
+.qg .a2x{padding:20px 0 30px}
+.qg .a2x .box{position:relative;overflow:hidden;display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center;background:var(--rose) url(https://lucileaime.github.io/calendrier-qg/qg/grain-rose.jpg) center/cover;color:var(--creme);border-radius:44px;padding:50px 54px}
+.qg .a2x .kk{font-family:'Lexend',Arial,sans-serif;font-weight:700;letter-spacing:.16em;font-size:13px;text-transform:uppercase;color:var(--jaune);margin-bottom:14px}
+.qg .a2x h2{font-family:'Lexend',Arial,sans-serif;font-weight:800;font-size:clamp(32px,4vw,50px);line-height:1.05;margin:0 0 16px;color:var(--creme)}
+.qg .a2x h2 .h{color:var(--jaune)}
+.qg .a2x p{font-size:18px;margin:0 0 24px;max-width:540px}
+.qg .a2x .bt{display:flex;flex-wrap:wrap;gap:12px}
+.qg .a2x .b-out{background:transparent;color:var(--creme)!important;border:2px solid rgba(255,245,227,.7)}
+.qg .a2x .b-out:hover{background:rgba(255,245,227,.15)}
+.qg .a2x ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.qg .a2x li{background:var(--creme);color:var(--bleu);border-radius:18px;padding:14px 18px;font-family:'Lexend',Arial,sans-serif;font-weight:700;font-size:16px;display:flex;gap:12px;align-items:center}
+.qg .a2x li i{font-style:normal;flex:none;width:30px;height:30px;border-radius:50%;background:var(--bleu);color:var(--creme);display:flex;align-items:center;justify-content:center;font-size:14px}
+.qg .a2x .st{position:absolute;width:50px;right:24px;top:20px;animation:qg-spin 12s linear infinite}
+@media(max-width:860px){.qg .a2x .box{grid-template-columns:1fr;padding:38px 24px;border-radius:32px;gap:26px}.qg .a2x .st{width:38px;right:14px;top:14px}}
+</style>
+<section class="sec a2x" id="accompagnement">
+  <div class="wrap">
+    <div class="box" data-r>
+      <img class="st" src="https://lucileaime.fr/identite/etoile-jaune.webp" alt="">
+      <div>
+        <div class="kk">Accompagnement sur mesure</div>
+        <h2>Aime², la Méthode Aime <span class="h">en individuel</span></h2>
+        <p>Pour booster tes résultats, décrocher la lune et atteindre tes objectifs. On travaille ensemble, sur ton activité : tes offres, ta vente et ta communication, avec un plan qui évolue mois après mois.</p>
+        <div class="bt">
+          <a class="btn b-jaune" href="/accompagnement/">Je découvre Aime² <span class="ar">↗</span></a>
+          <a class="btn b-out" href="https://wa.me/33762279415?text=Bonjour%20Lucile%2C%20je%20viens%20du%20QG%20des%20ind%C3%A9p%27%20et%20j%27aimerais%20en%20savoir%20plus%20sur%20Aime%C2%B2%2C%20ton%20accompagnement%20individuel." target="_blank" rel="noopener">On en parle sur WhatsApp</a>
+        </div>
+      </div>
+      <ul>
+        <li><i>1:1</i>Une séance tous les 15 jours</li>
+        <li><i>5/7</i>Un suivi WhatsApp en semaine</li>
+        <li><i>✓</i>Un compte-rendu après chaque séance</li>
+        <li><i>+</i>Un plan 100 % sur mesure</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
 <section class="sec shop2" id="formations" style="padding:20px 0 40px">
   <div class="wrap">
     <div class="fbox">
@@ -495,7 +534,7 @@ body .wp-site-blocks,body .is-layout-constrained,body main{padding:0!important;m
       <div class="tickets" data-r="2">
         <div class="tk t1"><div class="tk-l"><small>Formation</small><b>Janvier</b></div><div class="tk-r"><span>Finançable par tes fonds de formation</span><span>Tarif membre du QG</span></div><div class="stamp2">BIENTÔT</div></div>
         <div class="tk t2"><div class="tk-l"><small>Atelier</small><b>En groupe</b></div><div class="tk-r"><span>Pour passer à l'action</span><span>Tarif membre du QG</span></div></div>
-        <div class="tk t3"><div class="tk-l"><small>Accompagnement</small><b>Individuel</b></div><div class="tk-r"><span>Avec moi, sur ton activité</span><span>Tarif membre du QG</span></div></div>
+        <a class="tk t3" href="/accompagnement/" style="text-decoration:none"><div class="tk-l"><small>Accompagnement</small><b>Individuel</b></div><div class="tk-r"><span>Avec moi, sur ton activité</span><span>Tarif membre du QG</span></div></a>
       </div>
     </div>
   </div>
